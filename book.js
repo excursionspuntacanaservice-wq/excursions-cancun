@@ -1,3 +1,12 @@
+/* Video de portada (igual que Saona): carga el clip según pantalla; respeta ahorro de datos y movimiento reducido. */
+(function () {
+  try {
+    var c = navigator.connection; if ((c && c.saveData) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var v = document.querySelector(matchMedia('(max-width:760px)').matches ? '.hv-m' : '.hv-d'); if (!v) return;
+    v.src = v.dataset.src; v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true });
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
+  } catch (e) {}
+})();
 /* Reserva Cancún: total en vivo + envío al checkout (Make → Stripe) cuando EIM_CFG.checkout esté configurado. */
 (function () {
   'use strict';

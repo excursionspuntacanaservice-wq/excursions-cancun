@@ -198,7 +198,7 @@ def page_home(lang):
     gal = "".join(pic(s, ALT[lang][s], pre, "g", sizes="(min-width:900px) 25vw, 50vw") for s in GALLERY)
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
     out += f"""<main id="main">
-<section class="hero">{pic('catamaran-aerial', ALT[lang]['catamaran-aerial'], pre, 'hero-img', eager=True)}
+<section class="hero"><div class="hero-media" aria-hidden="true"><picture class="hero-img"><source media="(max-width:760px)" srcset="{pre}img/hero_mob_poster.jpg"><img src="{pre}img/hero_desk_poster.jpg" alt="" fetchpriority="high"></picture><video class="hv hv-d" data-src="{pre}media/hero_desk.mp4?v=1" muted playsinline loop preload="none"></video><video class="hv hv-m" data-src="{pre}media/hero_mob.mp4?v=1" muted playsinline loop preload="none"></video></div>
 <div class="wrap hero-in"><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p><p class="hero-p"><b>${ADULT}</b> {t['per']} · {t['kids']}</p><a class="btn btn-lg" href="#reservar">{t['book']}</a></div></section>
 <div class="wrap"><ul class="trust">{trust}</ul></div>
 <div class="wrap tb"><div class="tb-main">

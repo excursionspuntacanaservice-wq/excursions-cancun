@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /thanks.html
+Disallow: /es/gracias.html
+Sitemap: https://excursionsislamujeres.com/sitemap.xml

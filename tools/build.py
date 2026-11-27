@@ -1,0 +1,270 @@
+#!/usr/bin/env python3
+"""Genera la web estática de Excursions Isla Mujeres (Cancún) en EN (raíz) y ES (/es/).
+
+Uso:  python3 tools/build.py
+Cambia DOMAIN / BRAND / WHATSAPP / EMAIL / precios aquí y vuelve a correr.
+"""
+import json, os, html
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# ---- datos del negocio (editar aquí) ----
+DOMAIN = "excursionsislamujeres.com"      # PROPUESTO, aún sin comprar
+BRAND = "Excursions Isla Mujeres"
+LEGAL = "CASTILLO GLOBAL LLC"
+EMAIL = f"info@{DOMAIN}"
+WHATSAPP = ""                               # número de México de Sofía Cancún (pendiente)
+ADULT, CHILD = 99, 69                       # niño 5–11: $69 pendiente del sí de Carlos
+DEPARTURES = [
+    ("norte-0830", "Punta Norte", "8:30"),
+    ("perlas-1000", "Las Perlas", "10:00"),
+    ("norte-1130", "Punta Norte", "11:30"),
+    ("perlas-1300", "Las Perlas", "13:00"),
+    ("norte-1430", "Punta Norte", "14:30"),
+]
+
+T = {
+ "en": {
+  "dir": "", "home": "index.html", "price": "isla-mujeres-tour-price.html", "how": "how-to-book-and-pay.html",
+  "thanks": "thanks.html", "terms": "terms.html",
+  "title": "Isla Mujeres Catamaran Tour from Cancún – $99 Full Experience",
+  "desc": "Catamaran to Isla Mujeres from Cancún: Privilege bar on board, box lunch, 25-minute snorkel with gear and 2.5 hours free on the island. $99 per adult.",
+  "h1": "Isla Mujeres catamaran tour from Cancún",
+  "lead": "Sail to Isla Mujeres, snorkel in turquoise water and get 2.5 hours free on the island. Pay online and get your ticket by email.",
+  "per": "per adult", "kids": f"Kids 5–11 ${CHILD} · 0–4 free",
+  "book": "Book now", "skip": "Skip to content", "nav_tour": "The tour", "nav_inc": "What's included", "nav_faq": "Questions", "nav_price": "Price",
+  "lang_other": "Español",
+  "trust": [("Pickup in Cancún", "Hotels and Airbnbs"), ("Free cancellation", "Up to 24 h before"), ("Pay online", "Secure Stripe checkout"), ("Ticket by email", "Right after paying")],
+  "inc_h": "What's included", "inc": ["Catamaran to Isla Mujeres", "Privilege bar on board", "Box lunch on board", "25-minute snorkel stop with gear", "2.5 hours free time on Isla Mujeres", "Bilingual host", "Dock fee"],
+  "exc_h": "Not included", "exc": ["Entry to IXI Beach club ($5, optional)", "Photos", "Tips"],
+  "good_h": "Good to know", "good": ["Snorkeling is for ages 10 to 60.", "Check in 30 minutes before your departure.", "Bring swimwear, towel, sunscreen and cash for extras."],
+  "dep_h": "Departure times", "dep_p": "Pick the marina and time that suit you. We send the exact pickup time from your hotel with your ticket.",
+  "gal_h": "What the day looks like", "vid_h": "Watch the tour",
+  "f_date": "Date", "f_dep": "Departure", "f_ad": "Adults", "f_ch": "Kids 5–11", "f_inf": "Kids 0–4 (free)", "f_hotel": "Hotel or Airbnb address in Cancún", "f_hotel_ph": "e.g. Hyatt Ziva Cancún", "f_email": "Email",
+  "f_total": "Total", "f_hint": "Last step: card, name and phone on Stripe's secure page. Ticket by email right after paying.",
+  "f_soon": f"Online booking opens very soon. Write to {EMAIL} and we'll reserve your spot.",
+  "f_err": "Please fill in date, departure, hotel and email.",
+  "faq_h": "Questions",
+  "faq": [
+   ("How much is the Isla Mujeres catamaran tour?", f"${ADULT} per adult and ${CHILD} per child aged 5 to 11. Children 0 to 4 go free."),
+   ("What is included?", "Catamaran to Isla Mujeres, Privilege bar on board, box lunch, a 25-minute snorkel stop with gear, 2.5 hours free on the island, a bilingual host and the dock fee."),
+   ("Where does the catamaran leave from?", "From Las Perlas (10:00 and 13:00) or Punta Norte (8:30, 11:30 and 14:30) in Cancún. Check in 30 minutes before."),
+   ("Do you pick me up at my hotel?", "Yes, at hotels and Airbnbs in Cancún. Your exact pickup time comes with your ticket."),
+   ("Can I cancel?", "Yes. Free cancellation up to 24 hours before the tour, with a full refund."),
+   ("How do I pay?", "Online with card, Apple Pay or Google Pay on Stripe's secure page. 100% prepaid, no cash on the day."),
+   ("Can kids snorkel?", "Snorkeling is for ages 10 to 60. Younger kids enjoy the boat and the island."),
+  ],
+  "foot_pay": "Payments processed securely by Stripe.", "foot_help": "Help", "foot_terms": "Terms and cancellation",
+  "price_title": "Isla Mujeres Tour Price from Cancún – $99 per adult",
+  "price_desc": f"Isla Mujeres Full Experience catamaran: ${ADULT} per adult, ${CHILD} kids 5–11, 0–4 free. What is included and not included.",
+  "price_h1": "Isla Mujeres tour price", "price_tbl": [("Adult (12+)", f"${ADULT}"), ("Child 5–11", f"${CHILD}"), ("Child 0–4", "Free")],
+  "how_title": "How to Book and Pay – Isla Mujeres Tour", "how_desc": "Book the Isla Mujeres catamaran online in 2 minutes: pick date and departure, pay on Stripe, get your ticket by email.",
+  "how_h1": "How to book and pay", "how_steps": ["Choose your date, departure time and number of people.", "Enter your hotel or Airbnb address in Cancún and your email.", "Pay on Stripe's secure page with card, Apple Pay or Google Pay.", "Get your ticket by email with your pickup time."],
+  "thanks_title": "Payment received – your ticket is on its way", "thanks_h1": "Payment received. Thank you!", "thanks_p": "Your ticket with your pickup time arrives by email in a few minutes. Check your spam folder if you don't see it.",
+  "terms_title": "Terms and cancellation", "terms_h1": "Terms and cancellation",
+  "terms_p": [f"{BRAND} is a trade name of {LEGAL}, a Wyoming LLC.", "Tours are 100% prepaid online through Stripe.", "Free cancellation up to 24 hours before the tour, with a full refund to the same card. Cancellations within 24 hours are not refundable.", "If the port authority closes the port for weather, you choose a new date or get a full refund.", "Snorkeling is for ages 10 to 60."],
+  "back": "Back to the tour",
+ },
+ "es": {
+  "dir": "es/", "home": "index.html", "price": "precio-tour-isla-mujeres.html", "how": "como-reservar-y-pagar.html",
+  "thanks": "gracias.html", "terms": "terminos.html",
+  "title": "Tour a Isla Mujeres en catamarán desde Cancún – $99 Full Experience",
+  "desc": "Catamarán a Isla Mujeres desde Cancún: barra Privilege a bordo, box lunch, snorkel de 25 minutos con equipo y 2.5 horas libres en la isla. $99 por adulto.",
+  "h1": "Tour a Isla Mujeres en catamarán desde Cancún",
+  "lead": "Navega a Isla Mujeres, haz snorkel en agua turquesa y disfruta 2.5 horas libres en la isla. Pagas en línea y recibes tu ticket por correo.",
+  "per": "por adulto", "kids": f"Niños 5–11 ${CHILD} · 0–4 gratis",
+  "book": "Reservar", "skip": "Ir al contenido", "nav_tour": "El tour", "nav_inc": "Qué incluye", "nav_faq": "Preguntas", "nav_price": "Precio",
+  "lang_other": "English",
+  "trust": [("Recogida en Cancún", "Hoteles y Airbnb"), ("Cancelación gratis", "Hasta 24 h antes"), ("Pago en línea", "Seguro con Stripe"), ("Ticket por correo", "Al momento de pagar")],
+  "inc_h": "Qué incluye", "inc": ["Catamarán a Isla Mujeres", "Barra Privilege a bordo", "Box lunch a bordo", "Parada de snorkel de 25 minutos con equipo", "2.5 horas libres en Isla Mujeres", "Anfitrión bilingüe", "Cargo de muelle"],
+  "exc_h": "No incluye", "exc": ["Entrada al club de playa IXI ($5, opcional)", "Fotos", "Propinas"],
+  "good_h": "Bueno saber", "good": ["El snorkel es para edades de 10 a 60 años.", "Llega 30 minutos antes de tu salida.", "Lleva traje de baño, toalla, bloqueador y efectivo para extras."],
+  "dep_h": "Horarios de salida", "dep_p": "Elige la marina y la hora que te convenga. Te mandamos la hora exacta de recogida en tu hotel junto con tu ticket.",
+  "gal_h": "Así es el día", "vid_h": "Mira el tour",
+  "f_date": "Fecha", "f_dep": "Salida", "f_ad": "Adultos", "f_ch": "Niños 5–11", "f_inf": "Niños 0–4 (gratis)", "f_hotel": "Hotel o dirección del Airbnb en Cancún", "f_hotel_ph": "ej. Hyatt Ziva Cancún", "f_email": "Correo (ahí te llega tu ticket)",
+  "f_total": "Total", "f_hint": "Último paso: tarjeta, nombre y teléfono en la página segura de Stripe. Ticket por correo al pagar.",
+  "f_soon": f"La reserva en línea abre muy pronto. Escríbenos a {EMAIL} y te apartamos el lugar.",
+  "f_err": "Completa fecha, salida, hotel y correo.",
+  "faq_h": "Preguntas",
+  "faq": [
+   ("¿Cuánto cuesta el tour a Isla Mujeres en catamarán?", f"${ADULT} por adulto y ${CHILD} por niño de 5 a 11 años. Niños de 0 a 4 van gratis."),
+   ("¿Qué incluye?", "Catamarán a Isla Mujeres, barra Privilege a bordo, box lunch, parada de snorkel de 25 minutos con equipo, 2.5 horas libres en la isla, anfitrión bilingüe y cargo de muelle."),
+   ("¿De dónde sale el catamarán?", "De Las Perlas (10:00 y 13:00) o de Punta Norte (8:30, 11:30 y 14:30) en Cancún. Llega 30 minutos antes."),
+   ("¿Me recogen en mi hotel?", "Sí, en hoteles y Airbnb de Cancún. La hora exacta de recogida llega con tu ticket."),
+   ("¿Puedo cancelar?", "Sí. Cancelación gratis hasta 24 horas antes del tour, con reembolso completo."),
+   ("¿Cómo pago?", "En línea con tarjeta, Apple Pay o Google Pay en la página segura de Stripe. Prepago 100 %, sin efectivo el día del tour."),
+   ("¿Los niños pueden hacer snorkel?", "El snorkel es para edades de 10 a 60 años. Los más pequeños disfrutan el barco y la isla."),
+  ],
+  "foot_pay": "Pagos procesados de forma segura por Stripe.", "foot_help": "Ayuda", "foot_terms": "Términos y cancelación",
+  "price_title": "Precio del tour a Isla Mujeres desde Cancún – $99 por adulto",
+  "price_desc": f"Catamarán Isla Mujeres Full Experience: ${ADULT} por adulto, ${CHILD} niños 5–11, 0–4 gratis. Qué incluye y qué no.",
+  "price_h1": "Precio del tour a Isla Mujeres", "price_tbl": [("Adulto (12+)", f"${ADULT}"), ("Niño 5–11", f"${CHILD}"), ("Niño 0–4", "Gratis")],
+  "how_title": "Cómo reservar y pagar – Tour a Isla Mujeres", "how_desc": "Reserva el catamarán a Isla Mujeres en 2 minutos: eliges fecha y salida, pagas en Stripe y recibes tu ticket por correo.",
+  "how_h1": "Cómo reservar y pagar", "how_steps": ["Elige fecha, hora de salida y número de personas.", "Escribe tu hotel o la dirección de tu Airbnb en Cancún y tu correo.", "Paga en la página segura de Stripe con tarjeta, Apple Pay o Google Pay.", "Recibe tu ticket por correo con tu hora de recogida."],
+  "thanks_title": "Pago recibido – tu ticket va en camino", "thanks_h1": "Pago recibido. ¡Gracias!", "thanks_p": "Tu ticket con la hora de recogida llega por correo en unos minutos. Revisa spam si no lo ves.",
+  "terms_title": "Términos y cancelación", "terms_h1": "Términos y cancelación",
+  "terms_p": [f"{BRAND} es un nombre comercial de {LEGAL}, una LLC de Wyoming.", "Los tours se pagan 100 % por adelantado en línea con Stripe.", "Cancelación gratis hasta 24 horas antes del tour, con reembolso completo a la misma tarjeta. Las cancelaciones dentro de las 24 horas no se reembolsan.", "Si capitanía de puerto cierra el puerto por clima, eliges otra fecha o te devolvemos todo.", "El snorkel es para edades de 10 a 60 años."],
+  "back": "Volver al tour",
+ },
+}
+
+GALLERY = ["catamaran-top", "cheers-on-deck", "isla-mujeres-beach", "jump-snorkel", "snorkel-family", "sun-deck", "sailing-couple", "box-lunch"]
+ALT = {
+ "en": {"catamaran-aerial": "Catamaran sailing in turquoise water near Isla Mujeres", "catamaran-top": "Catamaran from above on the way to Isla Mujeres", "cheers-on-deck": "Couple toasting on the catamaran deck", "isla-mujeres-beach": "Couple walking on the beach in Isla Mujeres", "jump-snorkel": "Guest jumping into the sea at the snorkel stop", "snorkel-family": "Family with life vests ready to snorkel", "sun-deck": "Guests relaxing on the catamaran sun deck", "sailing-couple": "Couple sailing on the catamaran", "box-lunch": "Guest eating the box lunch on board"},
+ "es": {"catamaran-aerial": "Catamarán navegando en agua turquesa cerca de Isla Mujeres", "catamaran-top": "Catamarán visto desde arriba rumbo a Isla Mujeres", "cheers-on-deck": "Pareja brindando en la cubierta del catamarán", "isla-mujeres-beach": "Pareja caminando en la playa de Isla Mujeres", "jump-snorkel": "Persona saltando al mar en la parada de snorkel", "snorkel-family": "Familia con chalecos lista para el snorkel", "sun-deck": "Personas descansando en la cubierta del catamarán", "sailing-couple": "Pareja navegando en el catamarán", "box-lunch": "Persona comiendo el box lunch a bordo"},
+}
+
+e = html.escape
+
+
+def pic(slug, alt, pre, cls="", eager=False, sizes="100vw"):
+    lz = 'fetchpriority="high"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<picture class="{cls}"><source type="image/webp" srcset="{pre}img/{slug}-800.webp 800w, {pre}img/{slug}-1600.webp 1600w" sizes="{sizes}">'
+            f'<img src="{pre}img/{slug}-1600.jpg" alt="{e(alt)}" {lz}></picture>')
+
+
+def url(lang, page):
+    d = T[lang]["dir"]
+    p = "" if page == "index.html" else page
+    return f"https://{DOMAIN}/{d}{p}"
+
+
+def head(lang, key_page, title, desc, other_page, extra_ld=None):
+    t = T[lang]
+    pre = "../" if lang == "es" else ""
+    other = "es" if lang == "en" else "en"
+    ld = {"@context": "https://schema.org", "@graph": [{"@type": "TravelAgency", "name": BRAND, "url": f"https://{DOMAIN}/", "email": EMAIL, "legalName": LEGAL, "areaServed": ["Cancún", "Isla Mujeres"]}]}
+    if extra_ld:
+        ld["@graph"] += extra_ld
+    return f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url(lang, key_page)}">
+<link rel="alternate" hreflang="{lang}" href="{url(lang, key_page)}"><link rel="alternate" hreflang="{other}" href="{url(other, other_page)}"><link rel="alternate" hreflang="x-default" href="{url('en', key_page if lang == 'en' else other_page)}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url(lang, key_page)}"><meta property="og:image" content="https://{DOMAIN}/img/catamaran-aerial-1600.jpg">
+<meta name="theme-color" content="#0E2A3A"><link rel="preload" href="{pre}fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{pre}site.css?v=1"><script src="{pre}cfg.js?v=1" defer></script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head><body><a class="skip" href="#main">{t['skip']}</a>
+<header class="hdr"><div class="wrap hdr-in"><a class="logo" href="{pre}{t['dir']}index.html">{BRAND}</a>
+<nav><a href="{pre}{t['dir']}index.html#incluye">{t['nav_inc']}</a><a href="{pre}{t['dir']}{t['price']}">{t['nav_price']}</a><a href="{pre}{t['dir']}index.html#faq">{t['nav_faq']}</a>
+<a class="lang" href="{pre}{T[other]['dir']}{other_page}" hreflang="{other}">{t['lang_other']}</a><a class="btn btn-sm" href="{pre}{t['dir']}index.html#reservar">{t['book']}</a></nav></div></header>
+"""
+
+
+def foot(lang):
+    t = T[lang]
+    pre = "../" if lang == "es" else ""
+    d = pre + t["dir"]
+    return f"""<footer class="ftr"><div class="wrap ftr-in"><div><p class="ftr-b">{BRAND}</p><p><b>{LEGAL}</b> dba {BRAND}<br><a href="mailto:{EMAIL}">{EMAIL}</a><br>{t['foot_pay']}</p></div>
+<div><p class="ftr-b">{t['foot_help']}</p><ul><li><a href="{d}{t['price']}">{t['nav_price']}</a></li><li><a href="{d}{t['how']}">{t['how_h1']}</a></li><li><a href="{d}{t['terms']}">{t['foot_terms']}</a></li><li><a href="{d}index.html#faq">{t['nav_faq']}</a></li></ul></div></div></footer>
+<script src="{pre}book.js?v=1" defer></script></body></html>
+"""
+
+
+def form(lang):
+    t = T[lang]
+    opts = "".join(f'<option value="{k}">{e(m)} · {h}</option>' for k, m, h in DEPARTURES)
+    return f"""<form class="bk" id="reservar" novalidate data-lang="{lang}" data-adult="{ADULT}" data-child="{CHILD}" data-tour="Isla Mujeres Full Experience">
+<div class="bk-top"><p class="bk-price"><b>${ADULT}</b> <span>{t['per']}</span></p><p class="bk-kids">{t['kids']}</p></div>
+<label class="fld"><span>{t['f_date']}</span><input type="date" name="date" required></label>
+<label class="fld"><span>{t['f_dep']}</span><select name="departure" required><option value="">—</option>{opts}</select></label>
+<div class="row3"><label class="fld"><span>{t['f_ad']}</span><input type="number" name="adults" min="1" max="30" value="2" inputmode="numeric"></label>
+<label class="fld"><span>{t['f_ch']}</span><input type="number" name="children" min="0" max="20" value="0" inputmode="numeric"></label>
+<label class="fld"><span>{t['f_inf']}</span><input type="number" name="infants" min="0" max="10" value="0" inputmode="numeric"></label></div>
+<label class="fld"><span>{t['f_hotel']}</span><input name="hotel" maxlength="100" placeholder="{e(t['f_hotel_ph'])}" required autocomplete="off"></label>
+<label class="fld"><span>{t['f_email']}</span><input type="email" name="email" maxlength="80" required autocomplete="email"></label>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<p class="total">{t['f_total']}: <b data-total>${ADULT * 2}</b></p>
+<p class="hint">{t['f_hint']}</p>
+<button class="btn btn-lg btn-block" type="submit">{t['book']}</button>
+<p class="msg" role="alert" hidden data-soon="{e(t['f_soon'])}" data-err="{e(t['f_err'])}"></p>
+</form>"""
+
+
+def page_home(lang):
+    t = T[lang]
+    pre = "../" if lang == "es" else ""
+    other_home = "index.html"
+    faq_ld = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in t["faq"]]}
+    trip_ld = {"@type": "TouristTrip", "name": "Isla Mujeres Full Experience", "description": t["desc"], "touristType": "Leisure",
+               "offers": [{"@type": "Offer", "price": str(ADULT), "priceCurrency": "USD", "url": url(lang, "index.html"), "availability": "https://schema.org/InStock"}]}
+    out = head(lang, "index.html", t["title"], t["desc"], other_home, [trip_ld, faq_ld])
+    trust = "".join(f'<li><b>{a}</b><span>{b}</span></li>' for a, b in t["trust"])
+    inc = "".join(f"<li>{x}</li>" for x in t["inc"])
+    exc = "".join(f"<li>{x}</li>" for x in t["exc"])
+    good = "".join(f"<li>{x}</li>" for x in t["good"])
+    deps = "".join(f"<li><b>{h}</b> · {m}</li>" for _, m, h in DEPARTURES)
+    gal = "".join(pic(s, ALT[lang][s], pre, "g", sizes="(min-width:900px) 25vw, 50vw") for s in GALLERY)
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in t["faq"])
+    out += f"""<main id="main">
+<section class="hero">{pic('catamaran-aerial', ALT[lang]['catamaran-aerial'], pre, 'hero-img', eager=True)}
+<div class="wrap hero-in"><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p><p class="hero-p"><b>${ADULT}</b> {t['per']} · {t['kids']}</p><a class="btn btn-lg" href="#reservar">{t['book']}</a></div></section>
+<div class="wrap"><ul class="trust">{trust}</ul></div>
+<div class="wrap tb"><div class="tb-main">
+<section id="incluye"><h2>{t['inc_h']}</h2><ul class="chk">{inc}</ul><h3>{t['exc_h']}</h3><ul class="x">{exc}</ul></section>
+<section><h2>{t['dep_h']}</h2><p>{t['dep_p']}</p><ul class="deps">{deps}</ul></section>
+<section><h2>{t['gal_h']}</h2><div class="gal">{gal}</div></section>
+<section><h2>{t['vid_h']}</h2><video class="vid" controls muted playsinline preload="none" poster="{pre}img/video-poster.jpg"><source src="{pre}media/full-experience.mp4" type="video/mp4"></video></section>
+<section><h2>{t['good_h']}</h2><ul class="dot">{good}</ul></section>
+<section id="faq"><h2>{t['faq_h']}</h2><div class="faq">{faq}</div></section>
+</div><aside class="tb-side">{form(lang)}</aside></div>
+</main>
+<div class="mbar"><p><b>${ADULT}</b> {t['per']}</p><a class="btn" href="#reservar">{t['book']}</a></div>
+"""
+    return out + foot(lang)
+
+
+def simple(lang, key, other_key, title, desc, body):
+    t = T[lang]
+    out = head(lang, t[key], title, desc, T["es" if lang == "en" else "en"][other_key])
+    pre = "../" if lang == "es" else ""
+    out += f'<main id="main" class="wrap narrow page">{body}<p><a class="btn" href="{pre}{t["dir"]}index.html#reservar">{t["book"]}</a> <a href="{pre}{t["dir"]}index.html">{t["back"]}</a></p></main>'
+    return out + foot(lang)
+
+
+def write(rel, s):
+    p = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8") as f:
+        f.write(s)
+
+
+def build():
+    sitemap = []
+    for lang in ("en", "es"):
+        t = T[lang]
+        d = t["dir"]
+        write(d + "index.html", page_home(lang))
+        rows = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in t["price_tbl"])
+        inc = "".join(f"<li>{x}</li>" for x in t["inc"])
+        exc = "".join(f"<li>{x}</li>" for x in t["exc"])
+        write(d + t["price"], simple(lang, "price", "price", t["price_title"], t["price_desc"],
+              f"<h1>{t['price_h1']}</h1><table class='ptbl'>{rows}</table><h2>{t['inc_h']}</h2><ul class='chk'>{inc}</ul><h2>{t['exc_h']}</h2><ul class='x'>{exc}</ul>"))
+        steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
+        write(d + t["how"], simple(lang, "how", "how", t["how_title"], t["how_desc"], f"<h1>{t['how_h1']}</h1><ol class='steps'>{steps}</ol>"))
+        terms = "".join(f"<p>{x}</p>" for x in t["terms_p"])
+        write(d + t["terms"], simple(lang, "terms", "terms", t["terms_title"], t["terms_title"], f"<h1>{t['terms_h1']}</h1>{terms}"))
+        write(d + t["thanks"], simple(lang, "thanks", "thanks", t["thanks_title"], t["thanks_title"], f"<h1>{t['thanks_h1']}</h1><p>{t['thanks_p']}</p>").replace("<head>", '<head><meta name="robots" content="noindex">', 1))
+        for k in ("home", "price", "how", "terms"):
+            sitemap.append(url(lang, t[k]))
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in sitemap) + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /es/gracias.html\nSitemap: https://{DOMAIN}/sitemap.xml\n")
+    en, es = T["en"], T["es"]
+    llms = [f"# {BRAND}", "", f"> {en['desc']}", "", "## Tour: Isla Mujeres Full Experience (catamaran from Cancún)",
+            f"- Price: ${ADULT} per adult (12+), ${CHILD} child 5–11, 0–4 free. USD, 100% prepaid online with Stripe.",
+            "- Included: " + "; ".join(en["inc"]) + ".", "- Not included: " + "; ".join(en["exc"]) + ".",
+            "- Departures: " + "; ".join(f"{m} {h}" for _, m, h in DEPARTURES) + ". Check in 30 minutes before.",
+            "- Pickup: hotels and Airbnbs in Cancún; exact pickup time sent with the ticket.",
+            "- Snorkeling ages 10–60.", "- Free cancellation up to 24 hours before.", f"- Contact: {EMAIL}", "",
+            "## Pages", f"- [Tour and booking]({url('en', 'index.html')})", f"- [Price]({url('en', en['price'])})", f"- [How to book and pay]({url('en', en['how'])})",
+            f"- [Tour en español]({url('es', 'index.html')})", f"- [Precio]({url('es', es['price'])})", ""]
+    write("llms.txt", "\n".join(llms))
+    write("404.html", simple("en", "terms", "terms", "Page not found", "Page not found", "<h1>Page not found</h1>").replace("<head>", '<head><meta name="robots" content="noindex">', 1))
+    write("cfg.js", "/* Configuración Cancún. CHECKOUT vacío = reserva en línea aún no abierta (muestra aviso). */\n"
+          "window.EIM_CFG={checkout:'',whatsapp:'" + WHATSAPP + "'};\n")
+
+
+if __name__ == "__main__":
+    build()
+    print("ok")

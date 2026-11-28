@@ -14,7 +14,7 @@ import policies as POL
 import guides as G
 
 ROOT = B.ROOT
-V = "c1128c"
+V = "c1128i"
 DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
 DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
 ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",
@@ -177,3 +177,5 @@ def build():
 if __name__ == "__main__":
     sm = build()
     print("páginas", len(sm))
+    import i18n  # FR/PT/DE/IT/PL de las páginas que venden (después del inglés)
+    i18n.main()

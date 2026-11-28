@@ -98,6 +98,11 @@ def port_app(s, hs):
     s = sub(s, "Escríbenos por WhatsApp (enlace abajo) y te enviamos el link de pago seguro al momento.", "Escríbenos a info@excursionscancun.net y te enviamos el link de pago seguro al momento.")
     s = sub(s, "Try again in a minute or message us on WhatsApp.", "Try again in a minute or email info@excursionscancun.net.")
     s = sub(s, "Inténtalo en un minuto o escríbenos por WhatsApp.", "Inténtalo en un minuto o escríbenos a info@excursionscancun.net.")
+    # 5) textos del formulario en FR/PT/DE/IT/PL (páginas de tools/i18n.py); S de Punta Cana solo trae en/es
+    sx = json.load(open(os.path.join(ROOT, "tools", "app_s_i18n.json"), encoding="utf-8"))
+    s = sub(s, "  var PL = lg(document.documentElement.lang);\n",
+            "  (function (x) { for (var l in x) S[l] = x[l]; })(" + json.dumps(sx, ensure_ascii=False) + ");\n  var PL = lg(document.documentElement.lang);\n")
+    s = sub(s, "var L = lg(form.dataset.lang), T = S[L];", "var L = lg(form.dataset.lang), T = S[L] || S.en;")
     for bad in ["hook.us2.make.com", "18299621705", "AW-18525941849"]:
         assert bad not in s.replace("AW-18525941849/' + label", ""), bad
     return s

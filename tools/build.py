@@ -9,8 +9,8 @@ import json, os, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # ---- datos del negocio (editar aquí) ----
-DOMAIN = "excursionsislamujeres.com"      # PROPUESTO, aún sin comprar
-BRAND = "Excursions Isla Mujeres"
+DOMAIN = "excursionscancun.net"           # elegido 27-nov, en el carrito de Namecheap (falta pago de Carlos)
+BRAND = "Excursions Cancún"
 LEGAL = "CASTILLO GLOBAL LLC"
 EMAIL = f"info@{DOMAIN}"
 WHATSAPP = ""                               # número de México de Sofía Cancún (pendiente)

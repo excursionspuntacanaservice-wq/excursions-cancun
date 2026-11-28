@@ -5,6 +5,7 @@ Solo cambian los datos: Isla Mujeres, Cancún, precios y hoteles de la API de Jo
 Nada inventado: sin reseñas (aún no hay clientes en Cancún), sin hora de regreso (pendiente de Joel).
 """
 import policies as POL
+import guides as G
 import html, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -133,7 +134,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items)
     faq_ask = (f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_p"]}</p><a class="btn btn-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{WA_SVG}<span>{k["ask_wa"]}</span></a></div>' if c["wa"] else
                f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_mail"]}</p><a class="btn btn-sea" href="mailto:{c["email"]}">{c["email"]}</a></div>')
-    guides = " · ".join(f'<a href="{d}{p}">{n}</a>' for p, n in [(t["price"], t["price_h1"]), (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"]), (t["how"], t["how_h1"])])
+    guides = " · ".join(f'<a href="{d}{p}">{n}</a>' for p, n in [(t["price"], t["price_h1"]), (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"]), (t["how"], t["how_h1"])] + [(G.SLUG[lang][k], G.NAME[lang][k]) for k in ("kids", "deps", "where", "ferry")])
     hero_vid = (f'<div class="hero-media" aria-hidden="true"><video class="hv hv-d" data-src="{pre}media/hero_desk.mp4?v={c["v"]}" muted playsinline loop preload="none"></video>'
                 f'<video class="hv hv-m" data-src="{pre}media/hero_mob.mp4?v={c["v"]}" muted playsinline loop preload="none"></video></div>')
     mbar_wa = (f'<a class="btn btn-wa mbar-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener" aria-label="{k["ask_wa"]}">{WA_SVG}</a>' if c["wa"] else "")

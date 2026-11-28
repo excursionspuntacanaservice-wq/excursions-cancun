@@ -11,6 +11,7 @@ import build as B          # datos: T, H, TOP, ALT, GALLERY, precios, dominio
 import pc_tpl as P
 from texts_k import K
 import policies as POL
+import guides as G
 
 ROOT = B.ROOT
 V = "c1128c"
@@ -139,6 +140,18 @@ def build():
               f"<h1>{t['price_h1']}</h1><div class=\"tbl\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"x\">{exc}</ul>"))
         steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
         write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], f"<h1>{t['how_h1']}</h1><ol class=\"steps\">{steps}</ol>"))
+        # guías SEO/AEO (con niños, horarios, dónde reservar, catamarán o ferry)
+        by_z = {}
+        for n, z, tm in hs:
+            by_z.setdefault(z, []).append(tm)
+        def rng(ts):
+            ts = sorted([x for x in ts if x], key=lambda s: (s.endswith("PM"), int(s.split(":")[0]) % 12, s))
+            return "—" if not ts else (ts[0] if ts[0] == ts[-1] else f"{ts[0].replace(' AM', '').replace(' PM', '')}–{ts[-1]}")
+        zdr = [(zname(z, lang), [rng([tm[i] for tm in by_z[z]]) for i in range(5)]) for z in ZONE_ORDER if z in by_z]
+        lk = {"pick": h["pick_page"], "day": h["day_page"], "price": t["price"], "cancel": POL.SLUG[lang]["cancel"], "about": POL.SLUG[lang]["about"]}
+        for key, (gtitle, gdesc, gbody) in G.pages(lang, B.BRAND, B.ADULT, B.CHILD, DEP_LABELS, zdr, lk).items():
+            write(d + G.SLUG[lang][key], P.plain_page(c, lang, G.SLUG[lang][key], G.SLUG[other][key], gtitle, gdesc, gbody))
+            sm.append(url(lang, G.SLUG[lang][key]))
         # políticas (términos, cancelación y reembolso, privacidad, quiénes somos) — requisito de Stripe
         pol = POL.pages(lang, B.BRAND, B.LEGAL, B.EMAIL, B.ADULT, B.CHILD, lambda k: POL.SLUG[lang][k])
         for key, (ptitle, pdesc, pbody) in pol.items():

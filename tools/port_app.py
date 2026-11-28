@@ -103,6 +103,9 @@ def port_app(s, hs):
     s = sub(s, "  var PL = lg(document.documentElement.lang);\n",
             "  (function (x) { for (var l in x) S[l] = x[l]; })(" + json.dumps(sx, ensure_ascii=False) + ");\n  var PL = lg(document.documentElement.lang);\n")
     s = sub(s, "var L = lg(form.dataset.lang), T = S[L];", "var L = lg(form.dataset.lang), T = S[L] || S.en;")
+    # 7) página de gracias de Cancún (gracias.html) y referencia de reserva de Cancún
+    s = s.replace("/thanks\\.html$/.test(location.pathname)", "/(thanks|gracias)\\.html$/.test(location.pathname)")
+    s = s.replace("/^EPC-[0-9]{12}-[0-9]{1,3}$/", "/^[A-Z]{2,4}-[0-9A-Z]{4,16}(-[0-9]{1,3})?$/")
     for bad in ["hook.us2.make.com", "18299621705", "AW-18525941849"]:
         assert bad not in s.replace("AW-18525941849/' + label", ""), bad
     return s

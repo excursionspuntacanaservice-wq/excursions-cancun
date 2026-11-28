@@ -6,7 +6,8 @@ Nada inventado: sin reseñas (aún no hay clientes en Cancún), sin hora de regr
 """
 import policies as POL
 import guides as G
-import html, json, os
+import html, json, os, re
+import art as AR
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ICONS = [v for _, v in json.load(open(os.path.join(HERE, "pc_icons.json")))]
@@ -65,7 +66,7 @@ def footer(c, lang, ofn):
         ("index.html#faq", t["nav_faq"]), (t["how"], t["how_h1"]), (t["price"], t["price_h1"]),
         (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"])])
     legal_ = "".join(f'<li><a href="{d}{POL.SLUG[lang][k]}">{POL.NAME[lang][k]}</a></li>' for k in ("cancel", "terms", "privacy", "about"))
-    return f"""<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-brand"><picture><source type="image/webp" srcset="{pre}img/logo.webp"><img src="{pre}img/logo.png" alt="" width="90" height="80" loading="lazy" decoding="async"></picture><p class="ftr-legal"><b>{c['legal']}</b> dba {c['brand']}<br><a href="mailto:{c['email']}">{c['email']}</a><br>{t['foot_pay']}</p></div>
+    return f"""<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-brand"><picture><source type="image/webp" srcset="{pre}img/logo.webp"><img src="{pre}img/logo.png" alt="" width="90" height="80" loading="lazy" decoding="async"></picture><p>{AR.L[lang]['tag']}</p><p class="ftr-legal"><b>{c['legal']}</b> dba {c['brand']}<br><a href="mailto:{c['email']}">{c['email']}</a><br>{t['foot_pay']}</p></div>
 <div><h2 class="ftr-h">Tours</h2><ul>{tours}</ul></div>
 <div><h2 class="ftr-h">{t['foot_help']}</h2><ul>{help_}{wa_li}</ul></div>
 <div><h2 class="ftr-h">{'Policies' if lang == 'en' else 'Políticas'}</h2><ul>{legal_}</ul><p class="ftr-legal">{t['foot_usd']}</p><p class="ftr-legal"><a href="{pre}{c['t'][other]['dir']}{ofn}" hreflang="{other}" lang="{other}">{t['lang_other']}</a></p></div></div></footer>
@@ -181,11 +182,15 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     return out + footer(c, lang, ofn)
 
 
-def plain_page(c, lang, fn, ofn, title, desc, body, ld=None, noindex=False):
+def plain_page(c, lang, fn, ofn, title, desc, body, ld=None, noindex=False, art=None):
     t = c["t"][lang]
     pre = "../" if lang == "es" else ""
     d = pre + t["dir"]
     ld = ld or [c["agency"]]
+    if art is not None and art.get("faq"):
+        ld = ld + [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in art["faq"]]}]
     out = head(c, lang, fn, ofn, title, desc, ld, noindex).replace("<body>", '<body class="art-pg">', 1) + header(c, lang, ofn)
+    if art is not None:  # plantilla de artículo de Punta Cana
+        return out + '<main id="main">' + AR.wrap(lang, d, body, art.get("kick", ""), art.get("crumb", ""), art.get("more"), art.get("faq"), c["adult"]) + "</main>" + footer(c, lang, ofn)
     out += f"""<main id="main"><div class="wrap narrow page">{body}<p class="pg-cta"><a class="btn btn-sea btn-lg" href="{d}index.html#bk-side">{t['book']} · ${c['adult']}</a> <a href="{d}index.html">{t['back']}</a></p></div></main>"""
     return out + footer(c, lang, ofn)

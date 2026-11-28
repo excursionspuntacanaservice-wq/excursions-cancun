@@ -951,12 +951,12 @@
     el.addEventListener('click', function () { try { revT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { revT.scrollIntoView(); } ev('deadtap_stars'); }); });
 
   // pagó: Sofia deja de recordarle la reserva a medias
-  if (/thanks\.html$/.test(location.pathname)) { try { localStorage.setItem('sf_paid', String(Date.now())); } catch (err) {} }
+  if (/(thanks|gracias)\.html$/.test(location.pathname)) { try { localStorage.setItem('sf_paid', String(Date.now())); } catch (err) {} }
   // página de gracias: "¿Cómo nos encontraste?" (un toque, una vez). Va a Clarity y a la pestaña "Clics WhatsApp" del Sheet (boton = "encuesta: ...").
   var fnd = $('[data-found]');
   if (fnd) {
     var fref = '';
-    try { var fq = new URLSearchParams(window.location.search).get('ref'); if (fq && /^EPC-[0-9]{12}-[0-9]{1,3}$/.test(fq)) fref = fq; } catch (err) {}
+    try { var fq = new URLSearchParams(window.location.search).get('ref'); if (fq && /^[A-Z]{2,4}-[0-9A-Z]{4,16}(-[0-9]{1,3})?$/.test(fq)) fref = fq; } catch (err) {}
     var fdone = false; try { fdone = !!localStorage.getItem('epc_found_' + (fref || 'x')); } catch (err) {}
     if (fdone) fnd.hidden = true;
     fnd.addEventListener('click', function (e) {
@@ -978,7 +978,7 @@
     var q = new URLSearchParams(window.location.search);
     if (q.get('cancelled') === '1') { var n = $('[data-cancelled]'); if (n) { n.textContent = X(PL, 'El pago no se completó, así que el tour todavía no está reservado. Puedes intentarlo de nuevo o escribirnos.', 'Your payment wasn\u2019t completed, so the tour isn\u2019t booked yet. You can try again or message us.'); n.hidden = false; } }
     var ref = q.get('ref'), box = $('[data-ref]');
-    if (ref && box && /^EPC-[0-9]{12}-[0-9]{1,3}$/.test(ref)) { $('b', box).textContent = ref; box.hidden = false; }
+    if (ref && box && /^[A-Z]{2,4}-[0-9A-Z]{4,16}(-[0-9]{1,3})?$/.test(ref)) { $('b', box).textContent = ref; box.hidden = false; }
   } catch (err) { /* old browser: notices stay hidden */ }
 
   // hero video: the photo shows first; only the video that fits the screen is downloaded, after the page has loaded,

@@ -279,7 +279,7 @@ H = {
  "en": {
   "pick_page": "isla-mujeres-pickup-by-hotel.html", "day_page": "isla-mujeres-tour-itinerary.html", "hotel_pre": "isla-mujeres-catamaran-from-",
   "pick_title": "Isla Mujeres Catamaran: Pickup by Hotel in Cancún", "pick_desc": "Hotels with pickup for the Isla Mujeres catamaran: Cancún Hotel Zone, downtown, Playa Mujeres, Costa Mujeres and Puerto Morelos.",
-  "pick_h1": "Pickup by hotel", "pick_p": "We pick you up at your hotel lobby or at the closest pickup point. Your exact pickup time comes with your ticket and depends on the departure you choose. Not on the list or staying at an Airbnb? Write the address when you book and we confirm the closest point.",
+  "pick_h1": "Pickup time for Isla Mujeres at your hotel", "pick_p": "We pick you up at your hotel lobby or at the closest pickup point. Your exact pickup time comes with your ticket and depends on the departure you choose. Not on the list or staying at an Airbnb? Write the address when you book and we confirm the closest point.",
   "time_by_dep": "Pickup time by departure", "dep": "Departure", "pickup": "Pickup",
   "hotel_title": "Isla Mujeres Catamaran from {h} – $99 with Pickup", "hotel_desc": "Isla Mujeres catamaran tour with pickup at {h}: Privilege bar, box lunch, snorkel and 2.5 hours on the island. $99 per adult.",
   "hotel_h1": "Isla Mujeres catamaran from {h}", "hotel_p": "Pickup at {h} ({z}). Pick your departure, pay online and get your ticket with the exact pickup time by email.",
@@ -295,7 +295,7 @@ H = {
  "es": {
   "pick_page": "recogida-isla-mujeres-por-hotel.html", "day_page": "itinerario-tour-isla-mujeres.html", "hotel_pre": "catamaran-isla-mujeres-desde-",
   "pick_title": "Catamarán a Isla Mujeres: recogida por hotel en Cancún", "pick_desc": "Hoteles con recogida para el catamarán a Isla Mujeres: Zona Hotelera, centro de Cancún, Playa Mujeres, Costa Mujeres y Puerto Morelos.",
-  "pick_h1": "Recogida por hotel", "pick_p": "Te recogemos en el lobby de tu hotel o en el punto de recogida más cercano. La hora exacta llega con tu ticket y depende de la salida que elijas. ¿No ves tu hotel o estás en un Airbnb? Escribe la dirección al reservar y te confirmamos el punto más cercano.",
+  "pick_h1": "Hora de recogida para Isla Mujeres en tu hotel", "pick_p": "Te recogemos en el lobby de tu hotel o en el punto de recogida más cercano. La hora exacta llega con tu ticket y depende de la salida que elijas. ¿No ves tu hotel o estás en un Airbnb? Escribe la dirección al reservar y te confirmamos el punto más cercano.",
   "time_by_dep": "Hora de recogida por salida", "dep": "Salida", "pickup": "Recogida",
   "hotel_title": "Catamarán a Isla Mujeres desde {h} – $99 con recogida", "hotel_desc": "Tour en catamarán a Isla Mujeres con recogida en {h}: barra Privilege, box lunch, snorkel y 2.5 horas en la isla. $99 por adulto.",
   "hotel_h1": "Catamarán a Isla Mujeres desde {h}", "hotel_p": "Recogida en {h} ({z}). Eliges la salida, pagas en línea y te llega el ticket con la hora exacta de recogida por correo.",

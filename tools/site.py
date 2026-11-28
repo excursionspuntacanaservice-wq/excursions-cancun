@@ -13,9 +13,10 @@ from texts_k import K
 import policies as POL
 import dark as DK
 import guides as G
+import art as AR
 
 ROOT = B.ROOT
-V = "c1128j"
+V = "c1128k"
 DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
 DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
 ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",
@@ -95,6 +96,15 @@ def build():
         t, h, k = B.T[lang], B.H[lang], c["k"][lang]
         d = t["dir"]
         other = "es" if lang == "en" else "en"
+        lk_all = [(t["price"], t["price_h1"]), (h["day_page"], h["nav_day"]), (h["pick_page"], h["nav_pick"])] + \
+                 [(G.SLUG[lang][x], G.NAME[lang][x]) for x in ("deps", "kids", "where", "ferry")] + \
+                 [(t["how"], t["how_h1"]), (POL.SLUG[lang]["about"], POL.NAME[lang]["about"]), (POL.SLUG[lang]["cancel"], POL.NAME[lang]["cancel"])]
+        fmt = {"brand": B.BRAND, "legal": B.LEGAL, "email": B.EMAIL}
+
+        def A(key, fn, lang=lang, k=k, lk_all=lk_all, fmt=fmt):
+            kick, crumb, idx = AR.META[lang][key]
+            faq = [k["faq"][i] for i in idx] + [(q.format(**fmt), a.format(**fmt)) for q, a in AR.FAQ[lang].get(key, [])]
+            return {"kick": kick, "crumb": crumb, "more": [x for x in lk_all if x[0] != fn], "faq": faq}
         # tour (portada)
         ld = [c["agency"], trip_ld(c, lang, "index.html", "Isla Mujeres Full Experience"), faq_ld(k["faq"])]
         write(d + "index.html", P.tour_page(c, lang, "index.html", "index.html", t["title"], t["desc"], ld))
@@ -126,7 +136,8 @@ def build():
                 rows += f"<tr><th scope=\"row\">{lab}</th>" + "".join(f"<td class=\"tm\">{x or '—'}</td>" for x in tm) + "</tr>"
             heads = "".join(f"<th scope=\"col\">{dl.split(' · ')[0]}</th>" for dl in DEP_LABELS)
             body += f"<h2>{zname(z, lang)}</h2><div class=\"tbl\"><table><thead><tr><th scope=\"col\">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div>"
-        write(d + h["pick_page"], P.plain_page(c, lang, h["pick_page"], B.H[other]["pick_page"], h["pick_title"], h["pick_desc"], body))
+        body += AR.extra(lang, "pick", B.ADULT, B.CHILD, None)
+        write(d + h["pick_page"], P.plain_page(c, lang, h["pick_page"], B.H[other]["pick_page"], h["pick_title"], h["pick_desc"], body, art=A("pick", h["pick_page"])))
         sm.append(url(lang, h["pick_page"]))
         # cómo es el día
         iti = "".join(f'<li><span class="iti-t">{tt}</span><span class="iti-i">{ic}</span><div class="iti-c"><b>{a}</b><span>{b}</span></div></li>' for ic, (tt, a, b) in zip(P.I_ITI + P.I_ITI, k["iti"]))
@@ -134,7 +145,7 @@ def build():
         inc = "".join(f"<li>{x}</li>" for x in t["inc"])
         exc = "".join(f"<li>{x}</li>" for x in t["exc"])
         body = f"<h1>{h['day_h1']}</h1><ol class=\"iti\">{iti}</ol><p class=\"hint\">{h['day_note']}</p><h2>{t['dep_h']}</h2><ul class=\"deps\">{deps}</ul><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>"
-        write(d + h["day_page"], P.plain_page(c, lang, h["day_page"], B.H[other]["day_page"], h["day_title"], h["day_desc"], body))
+        write(d + h["day_page"], P.plain_page(c, lang, h["day_page"], B.H[other]["day_page"], h["day_title"], h["day_desc"], body, art=A("day", h["day_page"])))
         sm.append(url(lang, h["day_page"]))
         # precio, cómo reservar, términos, gracias
         rows = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in t["price_tbl"])
@@ -142,9 +153,9 @@ def build():
         crow = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td><td>{x}</td></tr>" for a, b, x in t["cmp"])
         cmp = f'<h2 id="medio-o-completo">{t["cmp_h"]}</h2><p>{t["cmp_p"]}</p><div class="tbl kv"><table><thead><tr>{cth}</tr></thead><tbody>{crow}</tbody></table></div><p class="hint">{t["cmp_n"]}</p>'
         write(d + t["price"], P.plain_page(c, lang, t["price"], B.T[other]["price"], t["price_title"], t["price_desc"],
-              f"<h1>{t['price_h1']}</h1><div class=\"tbl kv\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>" + cmp))
+              f"<h1>{t['price_h1']}</h1><div class=\"tbl kv\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>" + cmp, art=A("price", t["price"])))
         steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
-        write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], f"<h1>{t['how_h1']}</h1><ol class=\"steps\">{steps}</ol>"))
+        write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], AR.HOW[lang](B.EMAIL, steps), art=A("how", t["how"])))
         # guías SEO/AEO (con niños, horarios, dónde reservar, catamarán o ferry)
         by_z = {}
         for n, z, tm in hs:
@@ -155,7 +166,7 @@ def build():
         zdr = [(zname(z, lang), [rng([tm[i] for tm in by_z[z]]) for i in range(5)]) for z in ZONE_ORDER if z in by_z]
         lk = {"pick": h["pick_page"], "day": h["day_page"], "price": t["price"], "cancel": POL.SLUG[lang]["cancel"], "about": POL.SLUG[lang]["about"]}
         for key, (gtitle, gdesc, gbody) in G.pages(lang, B.BRAND, B.ADULT, B.CHILD, DEP_LABELS, zdr, lk).items():
-            write(d + G.SLUG[lang][key], P.plain_page(c, lang, G.SLUG[lang][key], G.SLUG[other][key], gtitle, gdesc, gbody))
+            write(d + G.SLUG[lang][key], P.plain_page(c, lang, G.SLUG[lang][key], G.SLUG[other][key], gtitle, gdesc, gbody + AR.extra(lang, key, B.ADULT, B.CHILD, None), art=A(key, G.SLUG[lang][key])))
             sm.append(url(lang, G.SLUG[lang][key]))
         # políticas (términos, cancelación y reembolso, privacidad, quiénes somos) — requisito de Stripe
         pol = POL.pages(lang, B.BRAND, B.LEGAL, B.EMAIL, B.ADULT, B.CHILD, lambda k: POL.SLUG[lang][k])
@@ -163,15 +174,27 @@ def build():
             if key in ("privacy", "terms", "cancel"):  # diseño oscuro igual que Punta Cana
                 write(d + POL.SLUG[lang][key], DK.page(lang, POL.SLUG[lang][key], POL.SLUG[other][key], ptitle, pdesc, pbody, POL.SLUG[lang], B.BRAND, B.LEGAL, B.DOMAIN))
             else:
-                write(d + POL.SLUG[lang][key], P.plain_page(c, lang, POL.SLUG[lang][key], POL.SLUG[other][key], ptitle, pdesc, pbody))
+                write(d + POL.SLUG[lang][key], P.plain_page(c, lang, POL.SLUG[lang][key], POL.SLUG[other][key], ptitle, pdesc, pbody, art=A(key, POL.SLUG[lang][key])))
             sm.append(url(lang, POL.SLUG[lang][key]))
-        write(d + t["thanks"], P.plain_page(c, lang, t["thanks"], B.T[other]["thanks"], t["thanks_title"], t["thanks_title"], f"<h1>{t['thanks_h1']}</h1><p>{t['thanks_p']}</p>", noindex=True))
+        # gracias: como la de Punta Cana (referencia, "¿Cómo nos encontraste?", botones)
+        fo = [("chatgpt", "ChatGPT"), ("google", "Google"), ("instagram", "Instagram"), ("friend", "A friend" if lang == "en" else "Un amigo"), ("other", "Other" if lang == "en" else "Otro")]
+        thx = (f'<main id="main" class="thx"><div class="wrap narrow"><h1>{t["thanks_h1"]}</h1><p class="intro big">{t["thanks_p"]}</p>'
+               f'<p class="ref" data-ref hidden>{"Booking reference" if lang == "en" else "Referencia de reserva"}: <b class="sel"></b></p>'
+               f'<div class="found" data-found><p class="found-q">{"How did you find us?" if lang == "en" else "¿Cómo nos encontraste?"}</p><div class="found-o">'
+               + "".join(f'<button type="button" class="btn btn-ghost btn-sm" data-v="{v}">{n}</button>' for v, n in fo)
+               + f'</div><p class="found-ok" hidden>{"Thank you! It really helps." if lang == "en" else "¡Gracias! Nos ayuda mucho."}</p></div>'
+               f'<div class="final-b"><a class="btn btn-sea btn-lg" href="mailto:{B.EMAIL}">{"Questions? Email us" if lang == "en" else "¿Preguntas? Escríbenos"}</a><a class="btn btn-ghost btn-lg" href="index.html">{t["back"]}</a></div></div></main>')
+        pg = P.plain_page(c, lang, t["thanks"], B.T[other]["thanks"], t["thanks_title"], t["thanks_title"], "", noindex=True)
+        pg = re.sub(r'<main id="main">.*?</main>', lambda _m: thx, pg, count=1, flags=re.S)
+        write(d + t["thanks"], pg)
         sm += [url(lang, t["price"]), url(lang, t["how"])]
     # hoteles que ya no están en la tabla de recogidas de producción: redirigir a la tabla por hotel
     for lang, fn in (("en", "isla-mujeres-catamaran-from-riu-caribe.html"), ("es", "catamaran-isla-mujeres-desde-riu-caribe.html")):
         dest = url(lang, B.H[lang]["pick_page"])
         write(B.T[lang]["dir"] + fn, f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>Redirect</title><meta name="robots" content="noindex"><link rel="canonical" href="{dest}"><meta http-equiv="refresh" content="0; url={dest}"></head><body><a href="{dest}">{dest}</a></body></html>\n')
-    write("404.html", P.plain_page(c, "en", "404.html", "index.html", "Page not found", "Page not found", "<h1>Page not found</h1>", noindex=True))
+    # 404: como Punta Cana, muestra la portada (base / para que las rutas relativas sirvan en cualquier URL)
+    p404 = P.tour_page(c, "en", "index.html", "index.html", B.T["en"]["title"], B.T["en"]["desc"], [c["agency"]])
+    write("404.html", p404.replace("<head>", '<head><base href="/"><meta name="robots" content="noindex">', 1))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in sm) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /es/gracias.html\nSitemap: https://{B.DOMAIN}/sitemap.xml\n")
     write("cfg.js", "/* Configuración Cancún. checkout vacío = reserva en línea aún no abierta (muestra aviso). whatsapp vacío = se ocultan botones de WhatsApp. */\n"

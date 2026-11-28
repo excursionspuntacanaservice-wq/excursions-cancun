@@ -234,7 +234,7 @@ def write(rel, s):
 import re, unicodedata
 
 # Horas de recogida por hotel: SOLO se publican cuando estén verificadas con la llave de producción.
-TIMES_VERIFIED = False
+TIMES_VERIFIED = True
 PICKUP_FILE = os.path.join(ROOT, "data", "pickups.json")   # [{zone, name, times{salida: recogida}}]
 
 ZONES = {  # zona de la API -> (EN, ES)

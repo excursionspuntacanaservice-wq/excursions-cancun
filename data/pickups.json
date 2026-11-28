@@ -1,1992 +1,4122 @@
 [
-{
-"zone": "Cancun",
-"name": "Nh Cancun Airport",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "City Express Aeropuerto  (central De Abasto)",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hotel Pendiente Cancún",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Tu Mirada Al Mar",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Moon Palace Sunrise (arenas)",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Moon Palace Nizuc",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Moon Palace Grand",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Residence By Marriot Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Nizuc Resorts & Spa",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "The Westin Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Club Regina",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "The Westin Regina",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Club Med",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Sun Palace",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Bellevue Beach Paradise",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Bel Air Collection Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Cancun Plaza",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Gr Caribe Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Royal Solaris Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Solymar",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Gr Solaris Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Crown Paradise Club",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Iberostar Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Seadust // Great Parnassus",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Royal Islander",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Now Emerald Cancun Resort Y Spa",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Ocean View Aparment",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Suites Brisas Pluma",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Oleo Cancun Playa",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Bsea Cancun Plaza",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Condominios Brisas",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Emporio Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Grand Oasis Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Fiesta Americana Condesa",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Paradisus Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Jw Marriott",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hard Rock Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Secrets The Vine Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Sandos Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Golden Parnasus",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "The Ritz Carlton// Kempinski Hotel Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Royal Sands",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Omni Cancun// Wyndham Grand",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hilton Mar Caribe",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Casa Turquesa",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Villas Las Cupulas Pluma",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Occidental Tucancun Beach",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Marriott Cancun Resort",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Live Aqua",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Westin Laguna Mar",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Park Royal Cancun // Golden Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Beach Palace",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Nyx Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hyatt Zilara Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Grand Park Royal Cancun Caribe",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Me Cancun By Melia",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Villas Marlin",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Canopy Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Wyndham Alltra // Sunscape Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Flamingo Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Le Blanc",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Bay View Grand Porto Fino",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Royal Sunset",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Ocean Dream",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Royalton Suites Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Sunset Royal",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Salvia Condominios",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hyatt Ziva Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Aloft Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Fiesta Americana Coral Beach",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Riu Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Dreams Sands Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Senor Frogs Hostel // Mayan Monkey",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Riu Palace Las Americas",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Mayafair",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Krystal Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Royal Lagoon",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Carisa Y Palma",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Krystal Altitude Grand Punta Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Fiesta Americana Villas Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Presidente Intercontinental",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Riu Palace Peninsula",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Riu Caribe",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Melia Casa Maya",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Dos Playas",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Sunset Marina",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Beach Scape",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "The Royal Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Selina Cancun Hotel Zone",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Oasis Grand Caribbean",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Oasis Palm Beach",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Grand Royal Lagoon",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Real Inn Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Oasis Grand Sens",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Occidental Costa Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Amare //soul Breathless Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Aquamarina Beach",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Ocean Spa",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Temptation Resort",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Suites Sina",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Laguna Suites",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Imperial Laguna",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hotel Boutique Casa Maraf",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Green 16",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Ocean View Cancun //holiday Inn Arenas",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Cancun Bay Resorts",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Holiday Inn",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Imperial Las Perlas",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Calypso",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Sotavento",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Fairfield Suites Marriot (la Salle)",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Four Points By Sheraton",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Oficina Tui Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hampton Inn By Hilton",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Fairfield Suites Centro (av Tulum)",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Krystal Urban",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Fuente Malecon (fiesta Inn)",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Ibis Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Plaza Kokai",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "One Cancun Centro",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "City Express Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Wyndham Garden Cancun (quinta Inn)",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Oasis Smart",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Renaissance Cancun Resort & Marina",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Oasis Urban",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Llegan Directo",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Custom_meeting_point",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Amstar Oficinas Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Selina Centro",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Riu Palace Kukulkan",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Cyan Hotel And Spa",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Mondrian Residence Cancun //vivid Hyatt Grand Island",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Ava Resort Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Club Regina",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Club Regina",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hotel Terra Caribe",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Grand City Hotel",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hotel Xbalanque",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hotel Adhara Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Hotel Avani Cancun Airport",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Sls Puerto Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "City Express , Grand Outlet (moon Palace)",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Secrets Mirabel Cancun Resort",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Akuazul Cancun",
-"times": {}
-},
-{
-"zone": "Cancun",
-"name": "Oficinas Cancun Sailing",
-"times": {}
-},
-{
-"zone": "Cancun Centro",
-"name": "Oficinas Best Day Cancun",
-"times": {}
-},
-{
-"zone": "Costa Mujeres",
-"name": "Ocean Allure Costa Mujeres",
-"times": {}
-},
-{
-"zone": "Costa Mujeres",
-"name": "Majestic Mirage Costa Mujeres",
-"times": {}
-},
-{
-"zone": "Costa Mujeres",
-"name": "St Regis Costa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 15 Esquina Calle 2 Oficinas De Easy Tours",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Centro Maya (starbucks)",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "City Express Pdc",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "City Express Suites Pdc",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Playacar Palace",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Plaza Antigua",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Wyndham Garden Pdc",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Juarez",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 2",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 4",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 6",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 8 (banorte)",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 10",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 12",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Coco Bongo",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 14 Bis",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 14 Norte",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 16",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 20",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 22",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 24",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 26",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 28",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 30",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 32",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 34",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "5ta Con 34 Bodeguita",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 38 Oxxo",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 40",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 42",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Av. Colosio",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 44",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av 10 Con Calle 46",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con 48",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 50",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 52",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 54",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 56",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 58",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 60",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 62",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 66",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 68",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 70",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 72",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 74",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av.10 Con Calle 76",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 80",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 82",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 86",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 88",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av 10 Con Calle 90",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av.10 Con 92",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 96",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 100",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 102",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 110",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Calle 112",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Av. 10 Con Ctm",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Oficinas Tui ( Plaza Riviera Enter 1 Piso)",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "The Fives Downtown Hotel & Residences",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Hilton P.d.c / Vivid Playa Del Carmen",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Hotel Adventura Mexicana",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "One Playa Del Carmen",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Porto Real // Wyndham Alltra Pdc",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Pueblito Escondido",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "The Elements Condominios",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "The Yucatan Resort Playa Del Carmen",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Viceroy",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Aldea Thai",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Fiesta Inn Playa",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Gran Coral Residencial",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Grand Coral Maya",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Holiday Inn Playa Del Carmen",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Hotel Hm",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Hyatt Vivid Pdc",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Magic Express",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Marea Azul Pluma",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Scotiabank Constituyentes",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "The Reef 28",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Mahekal",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Fonda Argentina Pdc",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Reef Coco Beach / Reef Cocobay",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Bahia Principe Hacienda Isabel",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Devossion By Live Aqua Playa Del Carmen",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "Amstar Oficinas Playa Del Carmen",
-"times": {}
-},
-{
-"zone": "Playa Del Carmen",
-"name": "St. Regis Kanai Resort",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Riu Palace Costa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Riu Dunamar",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Majestic Elegance Playa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Planet Hollywood Beach Resort",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Palladium Costa G. P.",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Catalonia Costa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Palladium Costa Travel Club",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Palladium Costa Trs",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Excellence Playa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Villas Del Palmar",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Beloved/amada Playa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Finest Playa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Atelier Playa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "All Ritmo (pto. Juarez)",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Secrets Playa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Dreams Playa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Dreams Vista //hyatt Vivid  Cancun",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Oxxo Ultramar",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Amara Cancun",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Riu Latino Costa",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Hotel Garza Blanca",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Secrets Playa Blanca",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Sls Playa Mujeres",
-"times": {}
-},
-{
-"zone": "Playa Mujeres",
-"name": "Excellence Coral Playa Mujeres",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Oxxo Pakal",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Riu Lupita",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Hacienda Vista Real// Eurostar",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Sandos Playacar",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Iberostar Tucan",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Iberostar Quetzal",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Riu Yucatan",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Riu Palace Mexico",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Riu Tequila",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Plaza Playacar",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Viva Wyndham Maya",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Riu Playacar",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Royal Hideaway",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Viva Azteca",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Allegro Playacar",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Riu Palace Riviera Maya",
-"times": {}
-},
-{
-"zone": "Playacar",
-"name": "Reef Playacar",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Grand Residence Riviera Cancun",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Dreams Jade//now Jade",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Marina El Cid",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Ventus At Marina El Cid",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Hacienda Morelos",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Hotel Gota Del Sal",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "The Fives Oceanfront Pto. Morelos",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Chedraui Pto Morelos Puente Fed.",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Desire Riviera Maya Pearl (pto Morelos)",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Dreams Sapphire// Now Sapphire",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Excellence Riviera",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Dreams Riviera",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Ocean Coral & Turquesa",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Haven Riviera Cancun",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Dreams Natura Resort And Spa",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Royalton Riviera",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Hilton Cancun (riv)",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Hotel Sensira",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Zoetry Paraiso De La Bonita",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Azul Sensatori (bahia Petempich)",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Desire Resorts (petempich)",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Palmar Beach Resort (antes Azul Sensatori)",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Breathless Riviera// Secrets Riviera",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Dreams Pto Morelos (antes Hyatt Ziva Riviera)",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Ammaris Beach Club",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Sensira /crown Paradise Club Riviera Maya",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "The Beach Residence/mia Bahia Petempich",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Margarita Ville ( Island. Adultos, Breathless)",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Waldorf Astoria",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Royalton Splash",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Margarita Ville Island Riviera Cancun (familiar, Sensira)",
-"times": {}
-},
-{
-"zone": "Puerto Morelos",
-"name": "Iberostar Selection Riviera Cancun (bahia Petempich)",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Catalonia Royal Tulum",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Serenity Eco Luxury",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Barcelo Maya Beach",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Barcelo Maya Palace",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Barcelo Maya Tropical",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Barcelo Maya Colonial",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Barcelo Maya Caribe",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Barcelo Maya Riviera Adultos",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Subway Puerto Aventuras",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Dreams Puerto Aventuras",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Catalonia Riviera Maya",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Catalonia Yucatan",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Hard Rock (aventuras Palace)",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Hard Rock Riviera Maya Hacienda (rojo)",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Hard Rock Riviera Lobby Heaven (azul)",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Omni Pto. Aventuras",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Flamenco Xcaret // Occidental Xcaret",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Hotel Xcaret Arte",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Hotel Xcaret Mexico",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Residence Inn Marriot Pdc",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Oxxo Akumal (mar Azul)",
-"times": {}
-},
-{
-"zone": "Riviera Kantenah",
-"name": "Bahia Principe Glorieta Del Caballito",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Bahia Principe Sian Kaan",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Oasis Riviera Maya (tulum)",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Secrets Akumal",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Bahia Principe Akumal",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Bahia Principe Coba",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Bahia Principe Tulum",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Akumal Bay Beach Resort",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Sirenis",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Sunscape Akumal",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Oasis Tulum",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Palladium Colonial",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Dorado Seaside",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Unico Riviera Maya",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "El Dorado Seaside Suites",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Hotel Siente Tulum",
-"times": {}
-},
-{
-"zone": "Riviera Maya",
-"name": "Bahia Principe Tequila",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Hotel Mvngata",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Princess Yucatan",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Paradisus Esmeralda",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Royal Haciendas",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Sandos Caracol Nature Resort",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Princess Sunset",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Princess Riviera",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Princess Pluma",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Paradisus La Perla",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Ocean Riviera Paradise Pluma",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Petite Laffite",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Maya Coba Banyan Tree",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Rosewood Mayacoba",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Le Reve",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Ocean Riviera Paradise",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Fairmont Mayakoba",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "The Fives Beach (coca Cola)",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Oxxo De La Coca Cola",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Gran Velas",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Secrets Capri// Hyatt Zilara Riviera Maya",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Haciendas Tres Rios",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Ocean Maya Royal H10",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Blue Bay Esmeralda Pluma",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Blue Bay Grand Esmeralda",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Secrets Capri Pluma",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "H10 Ocean Maya Royal Pluma",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Blue Diamond",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Mayakoba Andaz",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Iberostar Paraiso Maya",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "El Dorado Maroma",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Catalonia Playa Maroma",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Iberostar Paraiso Del Mar",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Secrets Maroma Beach",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Iberostar Paraiso Lindo",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Iberostar Paraiso Beach",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Iberostar Paraiso Grand (joia)",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Senses Riviera Maya By Artisan",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Mayan Palace Lobby Central",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Nickelodeon Hotel",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Valentin Imperial",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Dorado Royale",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Generation Riviera",
-"times": {}
-},
-{
-"zone": "Riviera Puerto Aventuras",
-"name": "Secrets Moxche //corasol",
-"times": {}
-},
-{
-"zone": "Riviera Tulum",
-"name": "Super Aki Tulum",
-"times": {}
-},
-{
-"zone": "Riviera Tulum",
-"name": "Dreams Tulum",
-"times": {}
-},
-{
-"zone": "Riviera Tulum",
-"name": "Vr Club (pavo Real)",
-"times": {}
-},
-{
-"zone": "Riviera Tulum",
-"name": "Hotel Conrad Tulum",
-"times": {}
-},
-{
-"zone": "Riviera Tulum",
-"name": "Hilton Tulum",
-"times": {}
-},
-{
-"zone": "Zona Hotelera Cancun",
-"name": "Riu Ventura",
-"times": {}
-},
-{
-"zone": "Zona Tulum",
-"name": "Meeting Point Por Confirmar",
-"times": {}
-},
-{
-"zone": "Zona Tulum",
-"name": "Secrets Tulum",
-"times": {}
-}
+ {
+  "zone": "Cancun",
+  "name": "Nh Cancun Airport",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "07:50",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "City Express Aeropuerto  (central De Abasto)",
+  "times": {
+   "08:30": "06:55",
+   "10:00": "07:55",
+   "11:30": "09:40",
+   "13:00": "10:55",
+   "14:30": "12:40"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hotel Pendiente Cancún",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "11:00",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Tu Mirada Al Mar",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Moon Palace Sunrise (arenas)",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Moon Palace Nizuc",
+  "times": {
+   "08:30": "07:05",
+   "10:00": "08:05",
+   "11:30": "09:50",
+   "13:00": "11:05",
+   "14:30": "12:50"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Moon Palace Grand",
+  "times": {
+   "08:30": "07:05",
+   "10:00": "08:05",
+   "11:30": "09:50",
+   "13:00": "11:05",
+   "14:30": "12:50"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Residence By Marriot Cancun",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:10",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Nizuc Resorts & Spa",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:20",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "The Westin Cancun",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:20",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Club Regina",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:20",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "The Westin Regina",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:20",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Club Med",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:20",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Sun Palace",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Bellevue Beach Paradise",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Bel Air Collection Cancun",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Cancun Plaza",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Gr Caribe Cancun",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Royal Solaris Cancun",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Solymar",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Gr Solaris Cancun",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Crown Paradise Club",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Iberostar Cancun",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Seadust // Great Parnassus",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Royal Islander",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Now Emerald Cancun Resort Y Spa",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Ocean View Aparment",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Suites Brisas Pluma",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Oleo Cancun Playa",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Bsea Cancun Plaza",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Condominios Brisas",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Emporio Cancun",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Grand Oasis Cancun",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Fiesta Americana Condesa",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Paradisus Cancun",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Jw Marriott",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hard Rock Cancun",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Secrets The Vine Cancun",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Sandos Cancun",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Golden Parnasus",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "The Ritz Carlton// Kempinski Hotel Cancun",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Royal Sands",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Omni Cancun// Wyndham Grand",
+  "times": {
+   "08:30": "07:05",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hilton Mar Caribe",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Casa Turquesa",
+  "times": {
+   "08:30": "07:05",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Villas Las Cupulas Pluma",
+  "times": {
+   "08:30": "07:05",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Occidental Tucancun Beach",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Marriott Cancun Resort",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "08:35",
+   "11:30": "10:20",
+   "13:00": "11:35",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Live Aqua",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Westin Laguna Mar",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Park Royal Cancun // Golden Cancun",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Beach Palace",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Nyx Cancun",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hyatt Zilara Cancun",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Grand Park Royal Cancun Caribe",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:45",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Me Cancun By Melia",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Villas Marlin",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Canopy Cancun",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Wyndham Alltra // Sunscape Cancun",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Flamingo Cancun",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:45",
+   "11:30": "10:25",
+   "13:00": "11:45",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Le Blanc",
+  "times": {
+   "08:30": "07:45",
+   "10:00": "08:45",
+   "11:30": "10:30",
+   "13:00": "11:45",
+   "14:30": "13:30"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Bay View Grand Porto Fino",
+  "times": {
+   "08:30": "07:15",
+   "10:00": "08:45",
+   "11:30": "10:30",
+   "13:00": "11:45",
+   "14:30": "13:30"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Royal Sunset",
+  "times": {
+   "08:30": "07:45",
+   "10:00": "08:45",
+   "11:30": "10:30",
+   "13:00": "11:45",
+   "14:30": "13:30"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Ocean Dream",
+  "times": {
+   "08:30": "07:45",
+   "10:00": "08:45",
+   "11:30": "10:30",
+   "13:00": "11:45",
+   "14:30": "13:30"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Royalton Suites Cancun",
+  "times": {
+   "08:30": "07:45",
+   "10:00": "08:45",
+   "11:30": "10:30",
+   "13:00": "11:45",
+   "14:30": "13:30"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Sunset Royal",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Salvia Condominios",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hyatt Ziva Cancun",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Aloft Cancun",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Fiesta Americana Coral Beach",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Riu Cancun",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Dreams Sands Cancun",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Senor Frogs Hostel // Mayan Monkey",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Riu Palace Las Americas",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Mayafair",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Krystal Cancun",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Royal Lagoon",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Carisa Y Palma",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Krystal Altitude Grand Punta Cancun",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Fiesta Americana Villas Cancun",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Presidente Intercontinental",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "08:55",
+   "11:30": "10:40",
+   "13:00": "11:55",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Riu Palace Peninsula",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "08:55",
+   "11:30": "10:40",
+   "13:00": "11:55",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Riu Caribe",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Melia Casa Maya",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Dos Playas",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Sunset Marina",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Beach Scape",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "08:55",
+   "11:30": "10:40",
+   "13:00": "11:55",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "The Royal Cancun",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "08:55",
+   "11:30": "10:40",
+   "13:00": "11:55",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Selina Cancun Hotel Zone",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "08:55",
+   "11:30": "10:40",
+   "13:00": "11:55",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Oasis Grand Caribbean",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "09:00",
+   "11:30": "10:15",
+   "13:00": "12:00",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Oasis Palm Beach",
+  "times": {
+   "08:30": "08:00",
+   "10:00": "09:00",
+   "11:30": "10:45",
+   "13:00": "12:00",
+   "14:30": "13:45"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Grand Royal Lagoon",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "09:00",
+   "11:30": "10:15",
+   "13:00": "12:00",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Real Inn Cancun",
+  "times": {
+   "08:30": "08:00",
+   "10:00": "09:00",
+   "11:30": "10:45",
+   "13:00": "12:00",
+   "14:30": "13:45"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Oasis Grand Sens",
+  "times": {
+   "08:30": "08:00",
+   "10:00": "09:00",
+   "11:30": "10:45",
+   "13:00": "12:00",
+   "14:30": "13:45"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Occidental Costa Cancun",
+  "times": {
+   "08:30": "08:00",
+   "10:00": "09:00",
+   "11:30": "10:45",
+   "13:00": "12:00",
+   "14:30": "13:45"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Amare //soul Breathless Cancun",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "09:00",
+   "11:30": "10:40",
+   "13:00": "12:00",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Aquamarina Beach",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:05",
+   "11:30": "10:50",
+   "13:00": "12:05",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Ocean Spa",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:05",
+   "11:30": "10:50",
+   "13:00": "12:05",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Temptation Resort",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:05",
+   "11:30": "10:50",
+   "13:00": "12:05",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Suites Sina",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:05",
+   "11:30": "10:50",
+   "13:00": "12:05",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Laguna Suites",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:05",
+   "11:30": "10:50",
+   "13:00": "12:05",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Imperial Laguna",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:05",
+   "11:30": "10:50",
+   "13:00": "12:05",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hotel Boutique Casa Maraf",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "09:05",
+   "11:30": "10:20",
+   "13:00": "11:55",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Green 16",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:05",
+   "11:30": "10:50",
+   "13:00": "11:55",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Ocean View Cancun //holiday Inn Arenas",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:25",
+   "13:00": "12:00",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Cancun Bay Resorts",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "09:20",
+   "11:30": "10:45",
+   "13:00": "12:10",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Holiday Inn",
+  "times": {
+   "08:30": "08:05",
+   "10:00": "09:20",
+   "11:30": "10:55",
+   "13:00": "12:10",
+   "14:30": "13:50"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Imperial Las Perlas",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:20",
+   "11:30": "10:35",
+   "13:00": "12:10",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Calypso",
+  "times": {
+   "08:30": "08:05",
+   "10:00": "09:20",
+   "11:30": "10:55",
+   "13:00": "12:10",
+   "14:30": "13:50"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Sotavento",
+  "times": {
+   "08:30": "08:05",
+   "10:00": "09:20",
+   "11:30": "10:55",
+   "13:00": "12:10",
+   "14:30": "13:50"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Fairfield Suites Marriot (la Salle)",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Four Points By Sheraton",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "09:00",
+   "11:30": "10:00",
+   "13:00": "11:30",
+   "14:30": "13:00"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Oficina Tui Cancun",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:00",
+   "13:00": "11:00",
+   "14:30": "13:00"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hampton Inn By Hilton",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:35",
+   "11:30": "10:00",
+   "13:00": "11:05",
+   "14:30": "13:00"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Fairfield Suites Centro (av Tulum)",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Krystal Urban",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:10",
+   "13:00": "11:40",
+   "14:30": "13:10"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Fuente Malecon (fiesta Inn)",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Ibis Cancun",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:10",
+   "13:00": "11:40",
+   "14:30": "13:10"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Plaza Kokai",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "09:50",
+   "13:00": "11:35",
+   "14:30": "12:50"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "One Cancun Centro",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "City Express Cancun",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:20",
+   "11:30": "10:20",
+   "13:00": "11:50",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Wyndham Garden Cancun (quinta Inn)",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "09:25",
+   "11:30": "10:40",
+   "13:00": "11:55",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Oasis Smart",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:25",
+   "11:30": "10:20",
+   "13:00": "11:55",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Renaissance Cancun Resort & Marina",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Oasis Urban",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:25",
+   "11:30": "10:20",
+   "13:00": "11:55",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Llegan Directo",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Custom_meeting_point",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Amstar Oficinas Cancun",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Selina Centro",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:20",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Riu Palace Kukulkan",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:25",
+   "13:00": "11:40",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Cyan Hotel And Spa",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Mondrian Residence Cancun //vivid Hyatt Grand Island",
+  "times": {
+   "08:30": "07:25",
+   "10:00": "08:25",
+   "11:30": "10:10",
+   "13:00": "11:25",
+   "14:30": "13:10"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Ava Resort Cancun",
+  "times": {
+   "08:30": "07:15",
+   "10:00": "08:15",
+   "11:30": "10:00",
+   "13:00": "11:15",
+   "14:30": "13:00"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Club Regina",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:20",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Club Regina",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:20",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hotel Terra Caribe",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:20",
+   "11:30": "10:35",
+   "13:00": "11:50",
+   "14:30": "13:35"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Grand City Hotel",
+  "times": {
+   "08:30": "07:15",
+   "10:00": "08:45",
+   "11:30": "09:45",
+   "13:00": "11:25",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hotel Xbalanque",
+  "times": {
+   "08:30": "07:15",
+   "10:00": "08:45",
+   "11:30": "09:45",
+   "13:00": "11:25",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hotel Adhara Cancun",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "09:50",
+   "13:00": "11:35",
+   "14:30": "12:50"
+  }
+ },
+ {
+  "zone": "Cancun",
+  "name": "Hotel Avani Cancun Airport",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Sls Puerto Cancun",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "City Express , Grand Outlet (moon Palace)",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Secrets Mirabel Cancun Resort",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Akuazul Cancun",
+  "times": {}
+ },
+ {
+  "zone": "Cancun",
+  "name": "Oficinas Cancun Sailing",
+  "times": {}
+ },
+ {
+  "zone": "Cancun Centro",
+  "name": "Oficinas Best Day Cancun",
+  "times": {}
+ },
+ {
+  "zone": "Costa Mujeres",
+  "name": "Ocean Allure Costa Mujeres",
+  "times": {}
+ },
+ {
+  "zone": "Costa Mujeres",
+  "name": "Majestic Mirage Costa Mujeres",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "08:55",
+   "11:30": "10:55",
+   "13:00": "11:25",
+   "14:30": "13:55"
+  }
+ },
+ {
+  "zone": "Costa Mujeres",
+  "name": "St Regis Costa Mujeres",
+  "times": {}
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 15 Esquina Calle 2 Oficinas De Easy Tours",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Centro Maya (starbucks)",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "City Express Pdc",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "City Express Suites Pdc",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Playacar Palace",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Plaza Antigua",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Wyndham Garden Pdc",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Juarez",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 2",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 4",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 6",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 8 (banorte)",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 10",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 12",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Coco Bongo",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 14 Bis",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 14 Norte",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 16",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 20",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 22",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 24",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 26",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 28",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 30",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 32",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 34",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "5ta Con 34 Bodeguita",
+  "times": {
+   "08:30": "06:55",
+   "10:00": "08:25",
+   "11:30": "09:40",
+   "13:00": "10:55",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 38 Oxxo",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 40",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 42",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Av. Colosio",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 44",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av 10 Con Calle 46",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con 48",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 50",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 52",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 54",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 56",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 58",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 60",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 62",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 66",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 68",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 70",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 72",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 74",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av.10 Con Calle 76",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 80",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 82",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 86",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 88",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av 10 Con Calle 90",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av.10 Con 92",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 96",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 100",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 102",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 110",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Calle 112",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Av. 10 Con Ctm",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Oficinas Tui ( Plaza Riviera Enter 1 Piso)",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "The Fives Downtown Hotel & Residences",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Hilton P.d.c / Vivid Playa Del Carmen",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Hotel Adventura Mexicana",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "One Playa Del Carmen",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Porto Real // Wyndham Alltra Pdc",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Pueblito Escondido",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "The Elements Condominios",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "The Yucatan Resort Playa Del Carmen",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Viceroy",
+  "times": {
+   "08:30": "06:45",
+   "10:00": "08:15",
+   "11:30": "09:30",
+   "13:00": "10:45",
+   "14:30": "12:30"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Aldea Thai",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Fiesta Inn Playa",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Gran Coral Residencial",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Grand Coral Maya",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Holiday Inn Playa Del Carmen",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Hotel Hm",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Hyatt Vivid Pdc",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Magic Express",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Marea Azul Pluma",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Scotiabank Constituyentes",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "The Reef 28",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Mahekal",
+  "times": {
+   "08:30": "06:55",
+   "10:00": "08:25",
+   "11:30": "09:40",
+   "13:00": "10:55",
+   "14:30": "12:40"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Fonda Argentina Pdc",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Reef Coco Beach / Reef Cocobay",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Bahia Principe Hacienda Isabel",
+  "times": {}
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Devossion By Live Aqua Playa Del Carmen",
+  "times": {}
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "Amstar Oficinas Playa Del Carmen",
+  "times": {}
+ },
+ {
+  "zone": "Playa Del Carmen",
+  "name": "St. Regis Kanai Resort",
+  "times": {}
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Riu Palace Costa Mujeres",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:40",
+   "13:00": "11:10",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Riu Dunamar",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "08:40",
+   "11:30": "10:40",
+   "13:00": "11:10",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Majestic Elegance Playa Mujeres",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:50",
+   "13:00": "11:20",
+   "14:30": "13:50"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Planet Hollywood Beach Resort",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:50",
+   "13:00": "11:20",
+   "14:30": "13:50"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Palladium Costa G. P.",
+  "times": {
+   "08:30": "08:00",
+   "10:00": "08:50",
+   "11:30": "11:00",
+   "13:00": "11:30",
+   "14:30": "14:00"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Catalonia Costa Mujeres",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "08:50",
+   "11:30": "10:50",
+   "13:00": "11:20",
+   "14:30": "13:50"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Palladium Costa Travel Club",
+  "times": {
+   "08:30": "08:00",
+   "10:00": "08:50",
+   "11:30": "10:05",
+   "13:00": "11:30",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Palladium Costa Trs",
+  "times": {
+   "08:30": "08:00",
+   "10:00": "08:50",
+   "11:30": "11:00",
+   "13:00": "11:30",
+   "14:30": "14:00"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Excellence Playa Mujeres",
+  "times": {
+   "08:30": "07:45",
+   "10:00": "09:10",
+   "11:30": "10:45",
+   "13:00": "11:35",
+   "14:30": "13:45"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Villas Del Palmar",
+  "times": {
+   "08:30": "08:10",
+   "10:00": "09:10",
+   "11:30": "11:10",
+   "13:00": "11:40",
+   "14:30": "14:10"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Beloved/amada Playa Mujeres",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "11:00",
+   "13:00": "11:35",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Finest Playa Mujeres",
+  "times": {
+   "08:30": "07:45",
+   "10:00": "09:15",
+   "11:30": "10:45",
+   "13:00": "11:40",
+   "14:30": "13:45"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Atelier Playa Mujeres",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:15",
+   "11:30": "10:50",
+   "13:00": "11:40",
+   "14:30": "13:50"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "All Ritmo (pto. Juarez)",
+  "times": {
+   "08:30": "08:10",
+   "10:00": "09:20",
+   "11:30": "11:10",
+   "13:00": "11:45",
+   "14:30": "14:10"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Secrets Playa Mujeres",
+  "times": {
+   "08:30": "07:50",
+   "10:00": "09:20",
+   "11:30": "10:50",
+   "13:00": "11:40",
+   "14:30": "13:50"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Dreams Playa Mujeres",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "09:20",
+   "11:30": "10:55",
+   "13:00": "11:40",
+   "14:30": "13:55"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Dreams Vista //hyatt Vivid  Cancun",
+  "times": {
+   "08:30": "08:00",
+   "10:00": "09:20",
+   "11:30": "11:00",
+   "13:00": "11:40",
+   "14:30": "14:00"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Oxxo Ultramar",
+  "times": {
+   "08:30": "08:05",
+   "10:00": "09:25",
+   "11:30": "11:05",
+   "13:00": "11:45",
+   "14:30": "14:05"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Amara Cancun",
+  "times": {}
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Riu Latino Costa",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "08:55",
+   "11:30": "10:55",
+   "13:00": "11:25",
+   "14:30": "13:55"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Hotel Garza Blanca",
+  "times": {
+   "08:30": "08:10",
+   "10:00": "09:40",
+   "11:30": "11:10",
+   "13:00": "11:40",
+   "14:30": "14:10"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Secrets Playa Blanca",
+  "times": {}
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Sls Playa Mujeres",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:40",
+   "13:00": "11:30",
+   "14:30": "13:40"
+  }
+ },
+ {
+  "zone": "Playa Mujeres",
+  "name": "Excellence Coral Playa Mujeres",
+  "times": {
+   "08:30": "07:55",
+   "10:00": "09:15",
+   "11:30": "10:55",
+   "13:00": "11:40",
+   "14:30": "13:55"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Oxxo Pakal",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Riu Lupita",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Hacienda Vista Real// Eurostar",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Sandos Playacar",
+  "times": {
+   "08:30": "06:05",
+   "10:00": "07:35",
+   "11:30": "08:50",
+   "13:00": "10:05",
+   "14:30": "11:50"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Iberostar Tucan",
+  "times": {
+   "08:30": "06:05",
+   "10:00": "07:35",
+   "11:30": "08:50",
+   "13:00": "10:05",
+   "14:30": "11:50"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Iberostar Quetzal",
+  "times": {
+   "08:30": "06:05",
+   "10:00": "07:35",
+   "11:30": "08:50",
+   "13:00": "10:05",
+   "14:30": "11:50"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Riu Yucatan",
+  "times": {
+   "08:30": "06:10",
+   "10:00": "07:40",
+   "11:30": "08:55",
+   "13:00": "10:10",
+   "14:30": "11:55"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Riu Palace Mexico",
+  "times": {
+   "08:30": "06:15",
+   "10:00": "07:45",
+   "11:30": "09:00",
+   "13:00": "10:15",
+   "14:30": "12:00"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Riu Tequila",
+  "times": {
+   "08:30": "06:15",
+   "10:00": "07:45",
+   "11:30": "09:00",
+   "13:00": "10:15",
+   "14:30": "12:00"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Plaza Playacar",
+  "times": {
+   "08:30": "06:20",
+   "10:00": "07:50",
+   "11:30": "09:05",
+   "13:00": "10:20",
+   "14:30": "12:05"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Viva Wyndham Maya",
+  "times": {
+   "08:30": "06:20",
+   "10:00": "07:50",
+   "11:30": "09:05",
+   "13:00": "10:20",
+   "14:30": "12:05"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Riu Playacar",
+  "times": {
+   "08:30": "06:20",
+   "10:00": "07:50",
+   "11:30": "09:05",
+   "13:00": "10:20",
+   "14:30": "12:05"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Royal Hideaway",
+  "times": {
+   "08:30": "06:25",
+   "10:00": "07:55",
+   "11:30": "09:10",
+   "13:00": "10:25",
+   "14:30": "12:10"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Viva Azteca",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Allegro Playacar",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Riu Palace Riviera Maya",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Playacar",
+  "name": "Reef Playacar",
+  "times": {
+   "08:30": "06:30",
+   "10:00": "08:00",
+   "11:30": "09:15",
+   "13:00": "10:30",
+   "14:30": "12:15"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Grand Residence Riviera Cancun",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Dreams Jade//now Jade",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Marina El Cid",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Ventus At Marina El Cid",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Hacienda Morelos",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Hotel Gota Del Sal",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "The Fives Oceanfront Pto. Morelos",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Chedraui Pto Morelos Puente Fed.",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Desire Riviera Maya Pearl (pto Morelos)",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "09:00",
+   "11:30": "10:15",
+   "13:00": "11:20",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Dreams Sapphire// Now Sapphire",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:05",
+   "13:00": "11:10",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Excellence Riviera",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:05",
+   "13:00": "11:10",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Dreams Riviera",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:05",
+   "13:00": "11:10",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Ocean Coral & Turquesa",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "09:00",
+   "11:30": "10:15",
+   "13:00": "11:20",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Haven Riviera Cancun",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "09:00",
+   "11:30": "10:15",
+   "13:00": "11:20",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Dreams Natura Resort And Spa",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:05",
+   "13:00": "11:10",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Royalton Riviera",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "09:00",
+   "11:30": "10:15",
+   "13:00": "11:20",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Hilton Cancun (riv)",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:25",
+   "13:00": "11:30",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Hotel Sensira",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "09:05",
+   "11:30": "10:20",
+   "13:00": "11:25",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Zoetry Paraiso De La Bonita",
+  "times": {
+   "08:30": "07:35",
+   "10:00": "09:05",
+   "11:30": "10:20",
+   "13:00": "11:25",
+   "14:30": "13:20"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Azul Sensatori (bahia Petempich)",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:25",
+   "13:00": "11:30",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Desire Resorts (petempich)",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:25",
+   "13:00": "11:30",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Palmar Beach Resort (antes Azul Sensatori)",
+  "times": {}
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Breathless Riviera// Secrets Riviera",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:25",
+   "13:00": "11:30",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Dreams Pto Morelos (antes Hyatt Ziva Riviera)",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:00",
+   "11:30": "10:25",
+   "13:00": "11:30",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Ammaris Beach Club",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:25",
+   "13:00": "11:30",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Sensira /crown Paradise Club Riviera Maya",
+  "times": {}
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "The Beach Residence/mia Bahia Petempich",
+  "times": {
+   "08:30": "07:40",
+   "10:00": "09:10",
+   "11:30": "10:25",
+   "13:00": "11:30",
+   "14:30": "13:25"
+  }
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Margarita Ville ( Island. Adultos, Breathless)",
+  "times": {}
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Waldorf Astoria",
+  "times": {}
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Royalton Splash",
+  "times": {}
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Margarita Ville Island Riviera Cancun (familiar, Sensira)",
+  "times": {}
+ },
+ {
+  "zone": "Puerto Morelos",
+  "name": "Iberostar Selection Riviera Cancun (bahia Petempich)",
+  "times": {}
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Catalonia Royal Tulum",
+  "times": {
+   "08:30": "05:50",
+   "10:00": "07:20",
+   "11:30": "08:35",
+   "13:00": "09:50",
+   "14:30": "11:35"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Serenity Eco Luxury",
+  "times": {
+   "08:30": "05:50",
+   "10:00": "07:20",
+   "11:30": "08:35",
+   "13:00": "09:50",
+   "14:30": "11:35"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Barcelo Maya Beach",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Barcelo Maya Palace",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Barcelo Maya Tropical",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Barcelo Maya Colonial",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Barcelo Maya Caribe",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Barcelo Maya Riviera Adultos",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Subway Puerto Aventuras",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Dreams Puerto Aventuras",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Catalonia Riviera Maya",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Catalonia Yucatan",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Hard Rock (aventuras Palace)",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Hard Rock Riviera Maya Hacienda (rojo)",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Hard Rock Riviera Lobby Heaven (azul)",
+  "times": {
+   "08:30": "06:00",
+   "10:00": "07:30",
+   "11:30": "08:45",
+   "13:00": "10:00",
+   "14:30": "11:45"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Omni Pto. Aventuras",
+  "times": {
+   "08:30": "06:10",
+   "10:00": "07:40",
+   "11:30": "08:55",
+   "13:00": "10:10",
+   "14:30": "11:55"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Flamenco Xcaret // Occidental Xcaret",
+  "times": {
+   "08:30": "06:10",
+   "10:00": "07:40",
+   "11:30": "08:55",
+   "13:00": "10:10",
+   "14:30": "11:55"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Hotel Xcaret Arte",
+  "times": {
+   "08:30": "06:20",
+   "10:00": "07:50",
+   "11:30": "09:05",
+   "13:00": "10:20",
+   "14:30": "12:05"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Hotel Xcaret Mexico",
+  "times": {
+   "08:30": "06:20",
+   "10:00": "07:50",
+   "11:30": "09:05",
+   "13:00": "10:20",
+   "14:30": "12:05"
+  }
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Residence Inn Marriot Pdc",
+  "times": {}
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Oxxo Akumal (mar Azul)",
+  "times": {}
+ },
+ {
+  "zone": "Riviera Kantenah",
+  "name": "Bahia Principe Glorieta Del Caballito",
+  "times": {
+   "08:30": "05:45",
+   "10:00": "07:15",
+   "11:30": "08:30",
+   "13:00": "09:45",
+   "14:30": "11:30"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Bahia Principe Sian Kaan",
+  "times": {
+   "08:30": "05:30",
+   "10:00": "07:00",
+   "11:30": "08:15",
+   "13:00": "09:30",
+   "14:30": "11:15"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Oasis Riviera Maya (tulum)",
+  "times": {
+   "08:30": "05:40",
+   "10:00": "07:10",
+   "11:30": "08:25",
+   "13:00": "09:40",
+   "14:30": "11:25"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Secrets Akumal",
+  "times": {
+   "08:30": "05:40",
+   "10:00": "07:10",
+   "11:30": "08:25",
+   "13:00": "09:40",
+   "14:30": "11:25"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Bahia Principe Akumal",
+  "times": {
+   "08:30": "05:45",
+   "10:00": "07:15",
+   "11:30": "08:30",
+   "13:00": "09:45",
+   "14:30": "11:30"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Bahia Principe Coba",
+  "times": {
+   "08:30": "05:45",
+   "10:00": "07:15",
+   "11:30": "08:30",
+   "13:00": "09:45",
+   "14:30": "11:30"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Bahia Principe Tulum",
+  "times": {
+   "08:30": "05:45",
+   "10:00": "07:15",
+   "11:30": "08:30",
+   "13:00": "09:45",
+   "14:30": "11:30"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Akumal Bay Beach Resort",
+  "times": {
+   "08:30": "05:45",
+   "10:00": "07:15",
+   "11:30": "08:30",
+   "13:00": "09:45",
+   "14:30": "11:30"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Sirenis",
+  "times": {
+   "08:30": "05:45",
+   "10:00": "07:15",
+   "11:30": "08:30",
+   "13:00": "09:45",
+   "14:30": "11:30"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Sunscape Akumal",
+  "times": {
+   "08:30": "05:45",
+   "10:00": "07:15",
+   "11:30": "08:30",
+   "13:00": "09:45",
+   "14:30": "11:30"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Oasis Tulum",
+  "times": {
+   "08:30": "05:45",
+   "10:00": "07:15",
+   "11:30": "08:30",
+   "13:00": "09:45",
+   "14:30": "11:30"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Palladium Colonial",
+  "times": {
+   "08:30": "05:50",
+   "10:00": "07:20",
+   "11:30": "08:35",
+   "13:00": "09:50",
+   "14:30": "11:35"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Dorado Seaside",
+  "times": {
+   "08:30": "05:50",
+   "10:00": "07:20",
+   "11:30": "08:35",
+   "13:00": "09:50",
+   "14:30": "11:35"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Unico Riviera Maya",
+  "times": {
+   "08:30": "05:50",
+   "10:00": "07:20",
+   "11:30": "08:35",
+   "13:00": "09:50",
+   "14:30": "11:35"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "El Dorado Seaside Suites",
+  "times": {
+   "08:30": "05:50",
+   "10:00": "07:20",
+   "11:30": "08:35",
+   "13:00": "09:50",
+   "14:30": "11:35"
+  }
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Hotel Siente Tulum",
+  "times": {}
+ },
+ {
+  "zone": "Riviera Maya",
+  "name": "Bahia Principe Tequila",
+  "times": {}
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Hotel Mvngata",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Princess Yucatan",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Paradisus Esmeralda",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Royal Haciendas",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Sandos Caracol Nature Resort",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Princess Sunset",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Princess Riviera",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Princess Pluma",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Paradisus La Perla",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Ocean Riviera Paradise Pluma",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Petite Laffite",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Maya Coba Banyan Tree",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Rosewood Mayacoba",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Le Reve",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Ocean Riviera Paradise",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Fairmont Mayakoba",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "The Fives Beach (coca Cola)",
+  "times": {
+   "08:30": "06:50",
+   "10:00": "08:20",
+   "11:30": "09:35",
+   "13:00": "10:50",
+   "14:30": "12:35"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Oxxo De La Coca Cola",
+  "times": {
+   "08:30": "06:55",
+   "10:00": "08:25",
+   "11:30": "09:40",
+   "13:00": "10:55",
+   "14:30": "12:40"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Gran Velas",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Secrets Capri// Hyatt Zilara Riviera Maya",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Haciendas Tres Rios",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Ocean Maya Royal H10",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Blue Bay Esmeralda Pluma",
+  "times": {}
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Blue Bay Grand Esmeralda",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Secrets Capri Pluma",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "H10 Ocean Maya Royal Pluma",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Blue Diamond",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Mayakoba Andaz",
+  "times": {
+   "08:30": "07:00",
+   "10:00": "08:30",
+   "11:30": "09:45",
+   "13:00": "11:00",
+   "14:30": "12:45"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Iberostar Paraiso Maya",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "El Dorado Maroma",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Catalonia Playa Maroma",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Iberostar Paraiso Del Mar",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Secrets Maroma Beach",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Iberostar Paraiso Lindo",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Iberostar Paraiso Beach",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Iberostar Paraiso Grand (joia)",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Senses Riviera Maya By Artisan",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Mayan Palace Lobby Central",
+  "times": {
+   "08:30": "07:10",
+   "10:00": "08:40",
+   "11:30": "09:55",
+   "13:00": "11:10",
+   "14:30": "12:55"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Nickelodeon Hotel",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Valentin Imperial",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Dorado Royale",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Generation Riviera",
+  "times": {
+   "08:30": "07:20",
+   "10:00": "08:50",
+   "11:30": "10:05",
+   "13:00": "11:20",
+   "14:30": "13:05"
+  }
+ },
+ {
+  "zone": "Riviera Puerto Aventuras",
+  "name": "Secrets Moxche //corasol",
+  "times": {
+   "08:30": "06:40",
+   "10:00": "08:10",
+   "11:30": "09:25",
+   "13:00": "10:40",
+   "14:30": "12:25"
+  }
+ },
+ {
+  "zone": "Riviera Tulum",
+  "name": "Super Aki Tulum",
+  "times": {}
+ },
+ {
+  "zone": "Riviera Tulum",
+  "name": "Dreams Tulum",
+  "times": {
+   "08:30": "05:30",
+   "10:00": "07:00",
+   "11:30": "08:15",
+   "13:00": "09:30",
+   "14:30": "11:15"
+  }
+ },
+ {
+  "zone": "Riviera Tulum",
+  "name": "Vr Club (pavo Real)",
+  "times": {
+   "08:30": "05:30",
+   "10:00": "07:00",
+   "11:30": "08:15",
+   "13:00": "09:30",
+   "14:30": "11:15"
+  }
+ },
+ {
+  "zone": "Riviera Tulum",
+  "name": "Hotel Conrad Tulum",
+  "times": {
+   "08:30": "05:30",
+   "10:00": "07:00",
+   "11:30": "08:15",
+   "13:00": "09:30",
+   "14:30": "11:15"
+  }
+ },
+ {
+  "zone": "Riviera Tulum",
+  "name": "Hilton Tulum",
+  "times": {}
+ },
+ {
+  "zone": "Zona Hotelera Cancun",
+  "name": "Riu Ventura",
+  "times": {
+   "08:30": "07:30",
+   "10:00": "08:30",
+   "11:30": "10:15",
+   "13:00": "11:30",
+   "14:30": "13:15"
+  }
+ },
+ {
+  "zone": "Zona Tulum",
+  "name": "Meeting Point Por Confirmar",
+  "times": {}
+ },
+ {
+  "zone": "Zona Tulum",
+  "name": "Secrets Tulum",
+  "times": {}
+ }
 ]

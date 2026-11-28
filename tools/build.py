@@ -147,7 +147,7 @@ def head(lang, key_page, title, desc, other_page, extra_ld=None):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body><a class="skip" href="#main">{t['skip']}</a>
 <header class="hdr"><div class="wrap hdr-in"><a class="logo" href="{pre}{t['dir']}index.html">{BRAND}</a>
-<nav><a href="{pre}{t['dir']}index.html#incluye">{t['nav_inc']}</a><a href="{pre}{t['dir']}{t['price']}">{t['nav_price']}</a><a href="{pre}{t['dir']}index.html#faq">{t['nav_faq']}</a>
+<nav><a href="{pre}{t['dir']}index.html#incluye">{t['nav_inc']}</a><a href="{pre}{t['dir']}{t['price']}">{t['nav_price']}</a><a href="{pre}{t['dir']}{H[lang]['pick_page']}">{H[lang]['nav_pick']}</a><a href="{pre}{t['dir']}index.html#faq">{t['nav_faq']}</a>
 <a class="lang" href="{pre}{T[other]['dir']}{other_page}" hreflang="{other}">{t['lang_other']}</a><a class="btn btn-sm" href="{pre}{t['dir']}index.html#reservar">{t['book']}</a></nav></div></header>
 """
 
@@ -157,12 +157,12 @@ def foot(lang):
     pre = "../" if lang == "es" else ""
     d = pre + t["dir"]
     return f"""<footer class="ftr"><div class="wrap ftr-in"><div><p class="ftr-b">{BRAND}</p><p><b>{LEGAL}</b> dba {BRAND}<br><a href="mailto:{EMAIL}">{EMAIL}</a><br>{t['foot_pay']}</p></div>
-<div><p class="ftr-b">{t['foot_help']}</p><ul><li><a href="{d}{t['price']}">{t['nav_price']}</a></li><li><a href="{d}{t['how']}">{t['how_h1']}</a></li><li><a href="{d}{t['terms']}">{t['foot_terms']}</a></li><li><a href="{d}index.html#faq">{t['nav_faq']}</a></li></ul></div></div></footer>
+<div><p class="ftr-b">{t['foot_help']}</p><ul><li><a href="{d}{t['price']}">{t['nav_price']}</a></li><li><a href="{d}{t['how']}">{t['how_h1']}</a></li><li><a href="{d}{H[lang]['pick_page']}">{H[lang]['nav_pick']}</a></li><li><a href="{d}{H[lang]['day_page']}">{H[lang]['nav_day']}</a></li><li><a href="{d}{t['terms']}">{t['foot_terms']}</a></li><li><a href="{d}index.html#faq">{t['nav_faq']}</a></li></ul></div></div></footer>
 <script src="{pre}book.js?v=1" defer></script></body></html>
 """
 
 
-def form(lang):
+def form(lang, hotel=""):
     t = T[lang]
     opts = "".join(f'<option value="{k}">{e(m)} · {h}</option>' for k, m, h in DEPARTURES)
     return f"""<form class="bk" id="reservar" novalidate data-lang="{lang}" data-adult="{ADULT}" data-child="{CHILD}" data-tour="Isla Mujeres Full Experience">
@@ -172,7 +172,7 @@ def form(lang):
 <div class="row3"><label class="fld"><span>{t['f_ad']}</span><input type="number" name="adults" min="1" max="30" value="2" inputmode="numeric"></label>
 <label class="fld"><span>{t['f_ch']}</span><input type="number" name="children" min="0" max="20" value="0" inputmode="numeric"></label>
 <label class="fld"><span>{t['f_inf']}</span><input type="number" name="infants" min="0" max="10" value="0" inputmode="numeric"></label></div>
-<label class="fld"><span>{t['f_hotel']}</span><input name="hotel" maxlength="100" placeholder="{e(t['f_hotel_ph'])}" required autocomplete="off"></label>
+<label class="fld"><span>{t['f_hotel']}</span><input name="hotel" maxlength="100" placeholder="{e(t['f_hotel_ph'])}" value="{e(hotel)}" required autocomplete="off"></label>
 <label class="fld"><span>{t['f_email']}</span><input type="email" name="email" maxlength="80" required autocomplete="email"></label>
 <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <p class="total">{t['f_total']}: <b data-total>${ADULT * 2}</b></p>
@@ -230,6 +230,194 @@ def write(rel, s):
         f.write(s)
 
 
+# ---- páginas de hoteles, recogida por zona y cómo funciona el día ----
+import re, unicodedata
+
+# Horas de recogida por hotel: SOLO se publican cuando estén verificadas con la llave de producción.
+TIMES_VERIFIED = False
+PICKUP_FILE = os.path.join(ROOT, "data", "pickups.json")   # [{zone, name, times{salida: recogida}}]
+
+ZONES = {  # zona de la API -> (EN, ES)
+    "Cancun": ("Cancún Hotel Zone and downtown", "Zona Hotelera y centro de Cancún"),
+    "Zona Hotelera Cancun": ("Cancún Hotel Zone and downtown", "Zona Hotelera y centro de Cancún"),
+    "Cancun Centro": ("Cancún Hotel Zone and downtown", "Zona Hotelera y centro de Cancún"),
+    "Playa Mujeres": ("Playa Mujeres and Costa Mujeres", "Playa Mujeres y Costa Mujeres"),
+    "Costa Mujeres": ("Playa Mujeres and Costa Mujeres", "Playa Mujeres y Costa Mujeres"),
+    "Puerto Morelos": ("Puerto Morelos", "Puerto Morelos"),
+}
+SKIP = re.compile(r"pendiente|custom_meeting|llegan directo|oficina|aeropuerto|airport|oxxo|chedraui|plaza kokai|fuente malecon", re.I)
+
+# Hoteles grandes con página propia: (nombre en la API, nombre visible)
+TOP = [
+ ("Hard Rock Cancun", "Hard Rock Hotel Cancún"), ("Riu Cancun", "Riu Cancún"), ("Riu Palace Las Americas", "Riu Palace Las Américas"),
+ ("Riu Caribe", "Riu Caribe"), ("Riu Palace Peninsula", "Riu Palace Peninsula"), ("Riu Palace Kukulkan", "Riu Palace Kukulcan"),
+ ("Iberostar Cancun", "Iberostar Selection Cancún"), ("Hyatt Ziva Cancun", "Hyatt Ziva Cancún"), ("Hyatt Zilara Cancun", "Hyatt Zilara Cancún"),
+ ("Grand Oasis Cancun", "Grand Oasis Cancún"), ("Oasis Palm Beach", "Oasis Palm"), ("Moon Palace Grand", "Moon Palace The Grand Cancún"),
+ ("Moon Palace Nizuc", "Moon Palace Cancún"), ("Live Aqua", "Live Aqua Beach Resort Cancún"), ("Secrets The Vine Cancun", "Secrets The Vine Cancún"),
+ ("Dreams Sands Cancun", "Dreams Sands Cancún"), ("Krystal Cancun", "Krystal Cancún"), ("Fiesta Americana Condesa", "Fiesta Americana Condesa Cancún"),
+ ("Paradisus Cancun", "Paradisus Cancún"), ("Jw Marriott", "JW Marriott Cancún"), ("Marriott Cancun Resort", "Marriott Cancún Resort"),
+ ("Westin Laguna Mar", "Westin Lagunamar"), ("Royalton Suites Cancun", "Royalton Suites Cancún"), ("Le Blanc", "Le Blanc Spa Resort Cancún"),
+ ("Amare //soul Breathless Cancun", "Breathless Cancún Soul"), ("Temptation Resort", "Temptation Cancún Resort"), ("Club Med", "Club Med Cancún"),
+ ("Nizuc Resorts & Spa", "NIZUC Resort & Spa"), ("Presidente Intercontinental", "Presidente InterContinental Cancún"),
+ ("Wyndham Alltra // Sunscape Cancun", "Wyndham Alltra Cancún"), ("Beach Palace", "Beach Palace Cancún"), ("Sun Palace", "Sun Palace Cancún"),
+ ("Royal Solaris Cancun", "Royal Solaris Cancún"), ("Grand Park Royal Cancun Caribe", "Grand Park Royal Cancún"),
+ ("Planet Hollywood Beach Resort", "Planet Hollywood Cancún"), ("Riu Palace Costa Mujeres", "Riu Palace Costa Mujeres"), ("Riu Dunamar", "Riu Dunamar"),
+ ("Majestic Elegance Playa Mujeres", "Majestic Elegance Costa Mujeres"), ("Excellence Playa Mujeres", "Excellence Playa Mujeres"),
+ ("Secrets Playa Mujeres", "Secrets Playa Mujeres"), ("Dreams Playa Mujeres", "Dreams Playa Mujeres"), ("Palladium Costa G. P.", "Grand Palladium Costa Mujeres"),
+ ("Atelier Playa Mujeres", "Atelier Playa Mujeres"), ("Finest Playa Mujeres", "Finest Playa Mujeres"),
+]
+
+H = {
+ "en": {
+  "pick_page": "isla-mujeres-pickup-by-hotel.html", "day_page": "isla-mujeres-tour-itinerary.html", "hotel_pre": "isla-mujeres-catamaran-from-",
+  "pick_title": "Isla Mujeres Catamaran: Pickup by Hotel in Cancún", "pick_desc": "Hotels with pickup for the Isla Mujeres catamaran: Cancún Hotel Zone, downtown, Playa Mujeres, Costa Mujeres and Puerto Morelos.",
+  "pick_h1": "Pickup by hotel", "pick_p": "We pick you up at your hotel lobby or at the closest pickup point. Your exact pickup time comes with your ticket and depends on the departure you choose. Not on the list or staying at an Airbnb? Write the address when you book and we confirm the closest point.",
+  "time_by_dep": "Pickup time by departure", "dep": "Departure", "pickup": "Pickup",
+  "hotel_title": "Isla Mujeres Catamaran from {h} – $99 with Pickup", "hotel_desc": "Isla Mujeres catamaran tour with pickup at {h}: Privilege bar, box lunch, snorkel and 2.5 hours on the island. $99 per adult.",
+  "hotel_h1": "Isla Mujeres catamaran from {h}", "hotel_p": "Pickup at {h} ({z}). Pick your departure, pay online and get your ticket with the exact pickup time by email.",
+  "hotel_q": "What time is pickup from {h}?", "hotel_a_pending": "It depends on the departure you choose. Your exact pickup time at {h} comes with your ticket right after paying.",
+  "hotel_a_time": "For the {d} departure, pickup at {h} is at {p}. Other departures: {o}.",
+  "other_hotels": "Other hotels nearby",
+  "day_title": "Isla Mujeres Catamaran Tour: How the Day Works", "day_desc": "Step by step: hotel pickup, check-in at the marina, catamaran with Privilege bar, snorkel, box lunch and 2.5 hours free on Isla Mujeres.",
+  "day_h1": "How the day works",
+  "day_steps": ["Pickup at your hotel lobby or pickup point. The time comes with your ticket.", "Check in at the marina 30 minutes before your departure (Las Perlas or Punta Norte).", "Sail to Isla Mujeres on the catamaran with the Privilege bar on board.", "25-minute snorkel stop with gear (ages 10 to 60).", "Box lunch on board.", "2.5 hours free on Isla Mujeres to enjoy the beach and the island at your own pace.", "Sail back to Cancún and ride back to your hotel."],
+  "day_note": "Return times for each departure are being confirmed with the operator.",
+  "nav_pick": "Pickup by hotel", "nav_day": "How the day works",
+ },
+ "es": {
+  "pick_page": "recogida-isla-mujeres-por-hotel.html", "day_page": "itinerario-tour-isla-mujeres.html", "hotel_pre": "catamaran-isla-mujeres-desde-",
+  "pick_title": "Catamarán a Isla Mujeres: recogida por hotel en Cancún", "pick_desc": "Hoteles con recogida para el catamarán a Isla Mujeres: Zona Hotelera, centro de Cancún, Playa Mujeres, Costa Mujeres y Puerto Morelos.",
+  "pick_h1": "Recogida por hotel", "pick_p": "Te recogemos en el lobby de tu hotel o en el punto de recogida más cercano. La hora exacta llega con tu ticket y depende de la salida que elijas. ¿No ves tu hotel o estás en un Airbnb? Escribe la dirección al reservar y te confirmamos el punto más cercano.",
+  "time_by_dep": "Hora de recogida por salida", "dep": "Salida", "pickup": "Recogida",
+  "hotel_title": "Catamarán a Isla Mujeres desde {h} – $99 con recogida", "hotel_desc": "Tour en catamarán a Isla Mujeres con recogida en {h}: barra Privilege, box lunch, snorkel y 2.5 horas en la isla. $99 por adulto.",
+  "hotel_h1": "Catamarán a Isla Mujeres desde {h}", "hotel_p": "Recogida en {h} ({z}). Eliges la salida, pagas en línea y te llega el ticket con la hora exacta de recogida por correo.",
+  "hotel_q": "¿A qué hora me recogen en {h}?", "hotel_a_pending": "Depende de la salida que elijas. La hora exacta de recogida en {h} llega con tu ticket al pagar.",
+  "hotel_a_time": "Para la salida de las {d}, la recogida en {h} es a las {p}. Otras salidas: {o}.",
+  "other_hotels": "Otros hoteles cerca",
+  "day_title": "Tour a Isla Mujeres en catamarán: cómo es el día", "day_desc": "Paso a paso: recogida en el hotel, check-in en la marina, catamarán con barra Privilege, snorkel, box lunch y 2.5 horas libres en Isla Mujeres.",
+  "day_h1": "Cómo es el día",
+  "day_steps": ["Recogida en el lobby de tu hotel o en el punto de recogida. La hora llega con tu ticket.", "Check-in en la marina 30 minutos antes de tu salida (Las Perlas o Punta Norte).", "Navegas a Isla Mujeres en el catamarán con la barra Privilege a bordo.", "Parada de snorkel de 25 minutos con equipo (de 10 a 60 años).", "Box lunch a bordo.", "2.5 horas libres en Isla Mujeres para disfrutar la playa y la isla a tu ritmo.", "Regreso en catamarán a Cancún y traslado de vuelta a tu hotel."],
+  "day_note": "Estamos confirmando con el operador la hora de regreso de cada salida.",
+  "nav_pick": "Recogida por hotel", "nav_day": "Cómo es el día",
+ },
+}
+
+
+def slug(x):
+    x = unicodedata.normalize("NFKD", x).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", x).strip("-")
+
+
+def load_pickups():
+    if not os.path.exists(PICKUP_FILE):
+        return []
+    rows = json.load(open(PICKUP_FILE, encoding="utf-8"))
+    out, seen = [], set()
+    for r in rows:
+        if r["zone"] not in ZONES or SKIP.search(r["name"]):
+            continue
+        k = r["name"].lower()
+        if k in seen:
+            continue
+        seen.add(k)
+        out.append(r)
+    return out
+
+
+def times_html(lang, times):
+    h = H[lang]
+    if not (TIMES_VERIFIED and times):
+        return ""
+    rows = "".join(f"<tr><td>{d} · {m}</td><td><b>{times.get(d, '—')}</b></td></tr>" for _, m, d in [(k, m, (hh if len(hh) == 5 else "0" + hh)) for k, m, hh in DEPARTURES])
+    return f"<h2>{h['time_by_dep']}</h2><table class='ptbl'><tr><th>{h['dep']}</th><th>{h['pickup']}</th></tr>{rows}</table>"
+
+
+def page_hotel(lang, disp, row, others):
+    t, h = T[lang], H[lang]
+    pre = "../" if lang == "es" else ""
+    other = "es" if lang == "en" else "en"
+    z = ZONES[row["zone"]][0 if lang == "en" else 1]
+    fn = h["hotel_pre"] + slug(disp) + ".html"
+    ofn = H[other]["hotel_pre"] + slug(disp) + ".html"
+    times = row.get("times", {})
+    if TIMES_VERIFIED and times.get("10:00"):
+        oth = ", ".join(f"{d} → {times[d]}" for d in sorted(times) if d != "10:00" and times[d])
+        a = h["hotel_a_time"].format(d="10:00", h=disp, p=times["10:00"], o=oth)
+    else:
+        a = h["hotel_a_pending"].format(h=disp)
+    faq = [(h["hotel_q"].format(h=disp), a)] + t["faq"][:2] + t["faq"][4:6]
+    ld = [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": aa}} for q, aa in faq]}]
+    out = head(lang, fn, h["hotel_title"].format(h=disp), h["hotel_desc"].format(h=disp), ofn, ld)
+    inc = "".join(f"<li>{x}</li>" for x in t["inc"])
+    deps = "".join(f"<li><b>{hh}</b> · {m}</li>" for _, m, hh in DEPARTURES)
+    fq = "".join(f"<details open><summary>{q}</summary><p>{aa}</p></details>" if i == 0 else f"<details><summary>{q}</summary><p>{aa}</p></details>" for i, (q, aa) in enumerate(faq))
+    oth = "".join(f'<li><a href="{H[lang]["hotel_pre"]}{slug(o)}.html">{e(o)}</a></li>' for o in others)
+    out += f"""<main id="main"><div class="wrap tb page-top"><div class="tb-main">
+<p class="crumbs"><a href="index.html">Isla Mujeres</a> / <a href="{h['pick_page']}">{h['nav_pick']}</a></p>
+<h1>{e(h['hotel_h1'].format(h=disp))}</h1><p class="lead-d">{e(h['hotel_p'].format(h=disp, z=z))}</p>
+{pic('catamaran-top', ALT[lang]['catamaran-top'], pre, 'hotel-img', eager=True, sizes='(min-width:900px) 700px, 100vw')}
+<section><h2>{t['dep_h']}</h2><p>{t['dep_p']}</p><ul class="deps">{deps}</ul>{times_html(lang, times)}</section>
+<section><h2>{t['inc_h']}</h2><ul class="chk">{inc}</ul></section>
+<section><h2>{h['nav_day']}</h2><p><a href="{h['day_page']}">{h['day_title']}</a></p></section>
+<section id="faq"><h2>{t['faq_h']}</h2><div class="faq">{fq}</div></section>
+<section><h2>{h['other_hotels']}</h2><ul class="dot cols">{oth}</ul></section>
+</div><aside class="tb-side">{form(lang, disp)}</aside></div></main>
+<div class="mbar"><p><b>${ADULT}</b> {t['per']}</p><a class="btn" href="#reservar">{t['book']}</a></div>
+"""
+    return fn, out + foot(lang)
+
+
+def build_hotels():
+    urls = []
+    rows = load_pickups()
+    by_name = {r["name"].lower(): r for r in rows}
+    top = [(disp, by_name[a.lower()]) for a, disp in TOP if a.lower() in by_name]
+    for lang in ("en", "es"):
+        t, h = T[lang], H[lang]
+        d = t["dir"]
+        other = "es" if lang == "en" else "en"
+        # páginas por hotel
+        for i, (disp, row) in enumerate(top):
+            near = [o for o, r in top if r["zone"] == row["zone"] and o != disp][:6]
+            fn, html_ = page_hotel(lang, disp, row, near)
+            write(d + fn, html_)
+            urls.append(url(lang, fn))
+        # recogida por hotel (todas)
+        groups = {}
+        for r in rows:
+            groups.setdefault(ZONES[r["zone"]][0 if lang == "en" else 1], []).append(r)
+        topnames = {row["name"].lower(): disp for disp, row in top}
+        body = f"<h1>{h['pick_h1']}</h1><p>{h['pick_p']}</p>"
+        for zname, rs in groups.items():
+            items = []
+            for r in sorted(rs, key=lambda r: r["name"].lower()):
+                nm = topnames.get(r["name"].lower())
+                label = e(nm or r["name"].title().replace("//", "/"))
+                if nm:
+                    label = f'<a href="{h["hotel_pre"]}{slug(nm)}.html">{label}</a>'
+                tt = f" · {r['times']['10:00']}" if TIMES_VERIFIED and r["times"].get("10:00") else ""
+                items.append(f"<li>{label}{tt}</li>")
+            body += f"<h2>{zname}</h2><ul class='dot cols'>{''.join(items)}</ul>"
+        write(d + h["pick_page"], simple_any(lang, h["pick_page"], H[other]["pick_page"], h["pick_title"], h["pick_desc"], body))
+        urls.append(url(lang, h["pick_page"]))
+        # cómo es el día
+        steps = "".join(f"<li>{x}</li>" for x in h["day_steps"])
+        inc = "".join(f"<li>{x}</li>" for x in t["inc"])
+        exc = "".join(f"<li>{x}</li>" for x in t["exc"])
+        body = f"<h1>{h['day_h1']}</h1><ol class='steps'>{steps}</ol><p class='hint'>{h['day_note']}</p><h2>{t['dep_h']}</h2><ul class='deps'>" + "".join(f"<li><b>{hh}</b> · {m}</li>" for _, m, hh in DEPARTURES) + f"</ul><h2>{t['inc_h']}</h2><ul class='chk'>{inc}</ul><h2>{t['exc_h']}</h2><ul class='x'>{exc}</ul>"
+        write(d + h["day_page"], simple_any(lang, h["day_page"], H[other]["day_page"], h["day_title"], h["day_desc"], body))
+        urls.append(url(lang, h["day_page"]))
+    return urls
+
+
+def simple_any(lang, fn, ofn, title, desc, body):
+    t = T[lang]
+    out = head(lang, fn, title, desc, ofn)
+    pre = "../" if lang == "es" else ""
+    out += f'<main id="main" class="wrap narrow page">{body}<p><a class="btn" href="{pre}{t["dir"]}index.html#reservar">{t["book"]}</a> <a href="{pre}{t["dir"]}index.html">{t["back"]}</a></p></main>'
+    return out + foot(lang)
+
+
 def build():
     sitemap = []
     for lang in ("en", "es"):
@@ -248,6 +436,7 @@ def build():
         write(d + t["thanks"], simple(lang, "thanks", "thanks", t["thanks_title"], t["thanks_title"], f"<h1>{t['thanks_h1']}</h1><p>{t['thanks_p']}</p>").replace("<head>", '<head><meta name="robots" content="noindex">', 1))
         for k in ("home", "price", "how", "terms"):
             sitemap.append(url(lang, t[k]))
+    sitemap += build_hotels()
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in sitemap) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /es/gracias.html\nSitemap: https://{DOMAIN}/sitemap.xml\n")
     en, es = T["en"], T["es"]

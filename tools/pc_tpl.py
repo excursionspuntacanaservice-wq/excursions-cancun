@@ -2,7 +2,7 @@
 
 Mismo marcado, mismas clases (style.css, app.js y ui.js portados con tools/port_app.py).
 Solo cambian los datos: Isla Mujeres, Cancún, precios y hoteles de la API de Joel.
-Nada inventado: sin reseñas (aún no hay clientes en Cancún), sin hora de regreso (pendiente de Joel).
+Nada inventado: reseñas reales de la empresa sin nota global (ver REVIEWS), sin hora de regreso (pendiente de Joel).
 """
 import policies as POL
 import guides as G
@@ -100,6 +100,30 @@ def bk_form(c, lang, fid, sticky, hotel=""):
 <ul class="bk-notes">{notes}</ul>{wa}<p class="msg" role="alert" hidden></p></form>"""
 
 
+G_SVG = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>'
+# Reseñas reales de Google del perfil de la empresa (CASTILLO GLOBAL LLC), texto tal cual (Carlos 28-nov).
+# Solo las que no hablan de un tour o lugar de RD. Sin AggregateRating ni nota global: no son reseñas de este tour.
+REVIEWS = [
+    ("C", "Cristian A.", "Una experiencia única y segura donde conoces y te divierte en las mejores manos recomendado al 100%",
+     "A unique and safe experience where you get to know places and have fun in the best hands, 100% recommended"),
+    ("E", "Estarling D.", "Me encantó lo bien organizados que son. Sin esperas largas, todo explicado claro y siempre pendientes de que la pasáramos bien. Repetiría seguro.",
+     "I loved how well organized they are. No long waits, everything explained clearly, and always making sure we had a good time. I would do it again for sure."),
+]
+REV_T = {"en": ("Reviews", "What our customers say", "Google review, translated from Spanish"),
+         "es": ("Opiniones", "Lo que dicen nuestros clientes", "Opinión de Google")}
+
+
+def reviews_html(lang):
+    kk, hh, src = REV_T[lang]
+    cards = "".join(
+        f'<div class="rv"><span class="g-stars" aria-hidden="true">★★★★★</span><q>{e(es if lang == "es" else en)}</q>'
+        f'<span class="rv-by"><span class="{"av av-" + str(i + 1) if i else "av"}" aria-hidden="true">{ini}</span><span><b>{e(name)}</b>'
+        f'<span class="g-src">{G_SVG}{src}</span></span></span></div>'
+        for i, (ini, name, es, en) in enumerate(REVIEWS))
+    return (f'<section class="sec band revs-sec" id="reviews"><div class="wrap"><div class="rev-head"><div><p class="kick">{kk}</p>'
+            f'<h2>{hh}</h2></div></div><div class="rev-g">{cards}</div></div></section>')
+
+
 def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     """Página de tour igual a la de Saona. hotel = (nombre, zona, [horas por salida]) para las páginas por hotel."""
     t, k, h = c["t"][lang], c["k"][lang], c["h"][lang]
@@ -173,7 +197,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
 <section class="blk"><div class="sec-h"><p class="kick">{k['k_vid']}</p><h2>{t['vid_h']}</h2></div><video class="vid" controls muted playsinline preload="none" poster="{pre}img/video-poster.jpg"><source src="{pre}media/full-experience.mp4" type="video/mp4"></video></section>
 <section class="blk" id="pickup"><div class="sec-h"><p class="kick">{k['k_pk']}</p><h2>{k['h_pk']}</h2><p class="intro">{pk_intro} <a href="{d}{h['pick_page']}">{k['all_hotels']}</a></p></div>{pk_tbl if not hotel else f'<div class="pk"><div class="tbl">{pk_tbl}</div></div>'}</section>
 </div><aside class="tb-side">{bk_form(c, lang, 'bk-side', True, hn)}</aside></div>
-<section class="owner"><picture class="own-bg"><source type="image/webp" srcset="{pre}img/catamaran-aerial-800.webp 800w, {pre}img/catamaran-aerial-1600.webp 1600w" sizes="100vw"><img src="{pre}img/catamaran-aerial-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture><div class="wrap narrow"><div class="own"><p class="own-k">{k['own_k']}</p><p class="own-q">{k['own_q']}</p><span class="own-by"><b>Carlos</b> · {k['own_by']}</span><div>{own_btn}</div></div></div></section>
+{reviews_html(lang)}<section class="owner"><picture class="own-bg"><source type="image/webp" srcset="{pre}img/catamaran-aerial-800.webp 800w, {pre}img/catamaran-aerial-1600.webp 1600w" sizes="100vw"><img src="{pre}img/catamaran-aerial-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture><div class="wrap narrow"><div class="own"><p class="own-k">{k['own_k']}</p><p class="own-q">{k['own_q']}</p><span class="own-by"><b>Carlos</b> · {k['own_by']}</span><div>{own_btn}</div></div></div></section>
 <section class="sec" id="faq"><div class="wrap faq-l"><div class="faq-side"><p class="kick">FAQ</p><h2>{k['h_faq']}</h2>{faq_ask}</div><div class="faq"><p class="faq-more">{k['guides']}: {guides}</p>{faq}</div></div></section>
 <section class="final"><picture class="final-bg"><source type="image/webp" srcset="{pre}img/sun-deck-800.webp 800w, {pre}img/sun-deck-1600.webp 1600w" sizes="100vw"><img src="{pre}img/sun-deck-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture><div class="wrap final-in"><div><h2>{k['ready']}</h2><p>{k['ready_p']}</p></div><div class="final-b"><a class="btn btn-sea btn-lg hero-cta" href="#bk-side">{t['book']} · ${c['adult']}</a>{final_wa}</div></div></section></main>
 <div class="mbar"><div class="mbar-p"><b>${c['adult']}</b><span>{t['per']}</span></div><div class="mbar-act">{mbar_wa}<button class="btn btn-sea" type="button" data-open="bk-modal">{k['check_dates']}</button></div></div>

@@ -1,2 +1,2 @@
-/* Configuración Cancún. CHECKOUT vacío = reserva en línea aún no abierta (muestra aviso). */
-window.EIM_CFG={checkout:'',whatsapp:''};
+/* Configuración Cancún. checkout vacío = reserva en línea aún no abierta (muestra aviso). whatsapp vacío = se ocultan botones de WhatsApp. */
+window.EIM_CFG={checkout:'',lead:'',walog:'',half:'',whatsapp:'',email:'info@excursionscancun.net'};

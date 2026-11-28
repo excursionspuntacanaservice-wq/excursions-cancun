@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Genera la web de Cancún con la plantilla de Excursions Punta Cana (tools/pc_tpl.py).
+
+Uso:  python3 tools/port_app.py   (copia y adapta app.js / ui.js / style.css de Punta Cana)
+      python3 tools/site.py       (genera las páginas EN en la raíz y ES en /es/)
+"""
+import json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build as B          # datos: T, H, TOP, ALT, GALLERY, precios, dominio
+import pc_tpl as P
+from texts_k import K
+
+ROOT = B.ROOT
+V = "c1128b"
+DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
+DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
+ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",
+              "Puerto Aventuras", "Riviera Maya (Kantenah)", "Riviera Maya", "Tulum"]
+ZONE_ES = {"Cancún Hotel Zone": "Zona Hotelera de Cancún", "Cancún downtown": "Centro de Cancún", "Riviera Maya (Kantenah)": "Riviera Maya (Kantenah)"}
+
+for lang in ("en", "es"):
+    B.T[lang]["foot_usd"] = "Prices in US dollars. Tips not included." if lang == "en" else "Precios en dólares (USD). Propinas no incluidas."
+B.H["en"].update(hotel_p2="Pickup at {h} ({z}). Pick your departure and see your exact pickup time before you pay.",
+                 hotel_a2="Pickup at {h} by departure: {t}. The time also comes with your ticket.")
+B.H["es"].update(hotel_p2="Recogida en {h} ({z}). Elige tu salida y mira la hora exacta de recogida antes de pagar.",
+                 hotel_a2="Recogida en {h} según la salida: {t}. La hora también llega con tu ticket.")
+B.H["en"]["day_note"] = "Return times for each departure are being confirmed with the operator."
+B.H["es"]["day_note"] = "Estamos confirmando con el operador la hora de regreso de cada salida."
+
+
+def zname(z, lang):
+    return ZONE_ES.get(z, z) if lang == "es" else z
+
+
+def hotels():
+    return [(n, z, t) for n, z, t in json.load(open(os.path.join(ROOT, "data", "hotels-web.json"), encoding="utf-8"))]
+
+
+def zone_rows(hs, lang):
+    by = {}
+    for n, z, t in hs:
+        by.setdefault(z, []).append((n, t[0]))
+    rows = []
+    for z in ZONE_ORDER:
+        if z not in by:
+            continue
+        ts = sorted((x[1] for x in by[z] if x[1]), key=lambda s: (s.endswith("PM"), int(s.split(":")[0]) % 12, s))
+        ex = ", ".join(n for n, _ in by[z][:5])
+        rg = ts[0] if ts[0] == ts[-1] else f"{ts[0].replace(' AM', '')} – {ts[-1]}"
+        rows.append((zname(z, lang), ex, rg))
+    return rows
+
+
+def url(lang, page):
+    return B.url(lang, page)
+
+
+def ctx(hs):
+    agency = {"@type": "TravelAgency", "name": B.BRAND, "url": f"https://{B.DOMAIN}/", "email": B.EMAIL, "legalName": B.LEGAL,
+              "areaServed": ["Cancún", "Isla Mujeres", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen"],
+              "paymentAccepted": "Credit card, debit card", "currenciesAccepted": "USD"}
+    return {"url": url, "domain": B.DOMAIN, "brand": B.BRAND, "legal": B.LEGAL, "email": B.EMAIL, "wa": B.WHATSAPP, "v": V,
+            "adult": B.ADULT, "child": B.CHILD, "t": B.T, "h": B.H, "k": K(B.ADULT, B.CHILD, B.EMAIL), "alt": B.ALT, "gallery": B.GALLERY,
+            "dep_labels": DEP_LABELS, "zone_rows": {l: zone_rows(hs, l) for l in ("en", "es")}, "agency": agency}
+
+
+def trip_ld(c, lang, page, name):
+    t = B.T[lang]
+    return {"@type": "TouristTrip", "name": name, "description": t["desc"], "url": url(lang, page), "image": f"https://{B.DOMAIN}/img/catamaran-aerial-1600.jpg", "touristType": "Leisure",
+            "provider": {"@type": "TravelAgency", "name": B.BRAND, "legalName": B.LEGAL, "url": f"https://{B.DOMAIN}/"},
+            "offers": [{"@type": "Offer", "name": "Adult (12+)" if lang == "en" else "Adulto (12+)", "price": str(B.ADULT), "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": url(lang, page)},
+                       {"@type": "Offer", "name": "Child 5–11" if lang == "en" else "Niño 5–11", "price": str(B.CHILD), "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": url(lang, page)}]}
+
+
+def faq_ld(items):
+    return {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in items]}
+
+
+def write(rel, s):
+    B.write(rel, s)
+
+
+def build():
+    hs = hotels()
+    c = ctx(hs)
+    by = {n.lower(): (n, z, t) for n, z, t in hs}
+    top = [(disp, by[a.lower()]) for a, disp in B.TOP if a.lower() in by]
+    sm = []
+    for lang in ("en", "es"):
+        t, h, k = B.T[lang], B.H[lang], c["k"][lang]
+        d = t["dir"]
+        other = "es" if lang == "en" else "en"
+        # tour (portada)
+        ld = [c["agency"], trip_ld(c, lang, "index.html", "Isla Mujeres Full Experience"), faq_ld(k["faq"])]
+        write(d + "index.html", P.tour_page(c, lang, "index.html", "index.html", t["title"], t["desc"], ld))
+        sm.append(url(lang, "index.html"))
+        # páginas por hotel
+        for disp, (n, z, tm) in top:
+            fn = h["hotel_pre"] + B.slug(disp) + ".html"
+            ofn = B.H[other]["hotel_pre"] + B.slug(disp) + ".html"
+            title = h["hotel_title"].format(h=disp)
+            desc = h["hotel_desc"].format(h=disp)
+            q = (h["hotel_q"].format(h=disp), h["hotel_a2"].format(h=disp, t=", ".join(f"{a} → {b}" for a, b in zip(DEP_LABELS, tm) if b)))
+            ld = [c["agency"], trip_ld(c, lang, fn, f"Isla Mujeres catamaran from {disp}"), faq_ld([q] + k["faq"])]
+            write(d + fn, P.tour_page(c, lang, fn, ofn, title, desc, ld, hotel=(disp, zname(z, lang), tm)))
+            sm.append(url(lang, fn))
+        # recogida por hotel: tabla por zona con las 5 salidas
+        tops = {by_n.lower(): disp for disp, (by_n, _, _) in top}
+        body = f"<h1>{h['pick_h1']}</h1><p class=\"lead-d\">{h['pick_p']}</p>"
+        groups = {}
+        for n, z, tm in hs:
+            groups.setdefault(z, []).append((n, tm))
+        for z in ZONE_ORDER:
+            if z not in groups:
+                continue
+            rows = ""
+            for n, tm in sorted(groups[z], key=lambda x: x[0].lower()):
+                lab = P.e(tops.get(n.lower(), n))
+                if n.lower() in tops:
+                    lab = f'<a href="{h["hotel_pre"]}{B.slug(tops[n.lower()])}.html">{lab}</a>'
+                rows += f"<tr><th scope=\"row\">{lab}</th>" + "".join(f"<td class=\"tm\">{x or '—'}</td>" for x in tm) + "</tr>"
+            heads = "".join(f"<th scope=\"col\">{dl.split(' · ')[0]}</th>" for dl in DEP_LABELS)
+            body += f"<h2>{zname(z, lang)}</h2><div class=\"tbl\"><table><thead><tr><th scope=\"col\">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div>"
+        write(d + h["pick_page"], P.plain_page(c, lang, h["pick_page"], B.H[other]["pick_page"], h["pick_title"], h["pick_desc"], body))
+        sm.append(url(lang, h["pick_page"]))
+        # cómo es el día
+        iti = "".join(f'<li><span class="iti-t">{tt}</span><span class="iti-i">{ic}</span><div class="iti-c"><b>{a}</b><span>{b}</span></div></li>' for ic, (tt, a, b) in zip(P.I_ITI + P.I_ITI, k["iti"]))
+        deps = "".join(f"<li><b>{x}</b></li>" for x in DEP_LABELS)
+        inc = "".join(f"<li>{x}</li>" for x in t["inc"])
+        exc = "".join(f"<li>{x}</li>" for x in t["exc"])
+        body = f"<h1>{h['day_h1']}</h1><ol class=\"iti\">{iti}</ol><p class=\"hint\">{h['day_note']}</p><h2>{t['dep_h']}</h2><ul class=\"deps\">{deps}</ul><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"x\">{exc}</ul>"
+        write(d + h["day_page"], P.plain_page(c, lang, h["day_page"], B.H[other]["day_page"], h["day_title"], h["day_desc"], body))
+        sm.append(url(lang, h["day_page"]))
+        # precio, cómo reservar, términos, gracias
+        rows = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in t["price_tbl"])
+        write(d + t["price"], P.plain_page(c, lang, t["price"], B.T[other]["price"], t["price_title"], t["price_desc"],
+              f"<h1>{t['price_h1']}</h1><div class=\"tbl\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"x\">{exc}</ul>"))
+        steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
+        write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], f"<h1>{t['how_h1']}</h1><ol class=\"steps\">{steps}</ol>"))
+        terms = "".join(f"<p>{x}</p>" for x in t["terms_p"])
+        write(d + t["terms"], P.plain_page(c, lang, t["terms"], B.T[other]["terms"], t["terms_title"], t["terms_title"], f"<h1>{t['terms_h1']}</h1>{terms}"))
+        write(d + t["thanks"], P.plain_page(c, lang, t["thanks"], B.T[other]["thanks"], t["thanks_title"], t["thanks_title"], f"<h1>{t['thanks_h1']}</h1><p>{t['thanks_p']}</p>", noindex=True))
+        sm += [url(lang, t["price"]), url(lang, t["how"]), url(lang, t["terms"])]
+    write("404.html", P.plain_page(c, "en", "404.html", "index.html", "Page not found", "Page not found", "<h1>Page not found</h1>", noindex=True))
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in sm) + "</urlset>\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /es/gracias.html\nSitemap: https://{B.DOMAIN}/sitemap.xml\n")
+    write("cfg.js", "/* Configuración Cancún. checkout vacío = reserva en línea aún no abierta (muestra aviso). whatsapp vacío = se ocultan botones de WhatsApp. */\n"
+          f"window.EIM_CFG={{checkout:'',lead:'',walog:'',half:'',whatsapp:'{B.WHATSAPP}',email:'{B.EMAIL}'}};\n")
+    return sm
+
+
+if __name__ == "__main__":
+    sm = build()
+    print("páginas", len(sm))

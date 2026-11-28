@@ -1,0 +1,182 @@
+"""Plantilla de la web de Cancún copiada de la página de Saona de Excursions Punta Cana.
+
+Mismo marcado, mismas clases (style.css, app.js y ui.js portados con tools/port_app.py).
+Solo cambian los datos: Isla Mujeres, Cancún, precios y hoteles de la API de Joel.
+Nada inventado: sin reseñas (aún no hay clientes en Cancún), sin hora de regreso (pendiente de Joel).
+"""
+import html, json, os
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ICONS = [v for _, v in json.load(open(os.path.join(HERE, "pc_icons.json")))]
+WA_SVG = open(os.path.join(HERE, "wa.svg")).read()
+CAL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>'
+I_BOAT, I_WAVE, I_FOOD, I_BUS, I_FREE, I_CARD, I_CHAT, I_CLOCK, I_DRINK, I_KIDS = (ICONS[i] for i in (0, 1, 2, 3, 6, 7, 8, 9, 11, 12))
+I_ITI = ICONS[13:18]
+I_INC = ICONS[18:24]
+e = html.escape
+
+
+def pic(pre, slug, alt, cls="g", sizes="(min-width:720px) 25vw, 50vw", eager=False):
+    lz = 'fetchpriority="high" decoding="async"' if eager else 'loading="lazy" decoding="async"'
+    return (f'<picture class="{cls}"><source type="image/webp" srcset="{pre}img/{slug}-800.webp 800w, {pre}img/{slug}-1600.webp 1600w" sizes="{sizes}">'
+            f'<img src="{pre}img/{slug}-1600.jpg" alt="{e(alt)}" width="1600" height="1000" {lz}></picture>')
+
+
+def head(c, lang, fn, ofn, title, desc, ld_graph, noindex=False):
+    pre = "../" if lang == "es" else ""
+    other = "es" if lang == "en" else "en"
+    u = c["url"]
+    rob = '<meta name="robots" content="noindex">' if noindex else ""
+    ld = json.dumps({"@context": "https://schema.org", "@graph": ld_graph}, ensure_ascii=False)
+    return f"""<!doctype html>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">{rob}
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{u(lang, fn)}">
+<link rel="alternate" hreflang="{lang}" href="{u(lang, fn)}"><link rel="alternate" hreflang="{other}" href="{u(other, ofn)}"><link rel="alternate" hreflang="x-default" href="{u('en', fn if lang == 'en' else ofn)}">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u(lang, fn)}"><meta property="og:image" content="https://{c['domain']}/img/catamaran-aerial-1600.jpg"><meta property="og:locale" content="{'es_MX' if lang == 'es' else 'en_US'}"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E2A3A"><link rel="icon" type="image/png" href="{pre}img/favicon.png"><link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png">
+<script src="{pre}cfg.js?v={c['v']}" defer></script>
+<link rel="stylesheet" href="{pre}style.css?v={c['v']}">
+<script type="application/ld+json">{ld}</script>
+</head><body>"""
+
+
+def header(c, lang, ofn, crumb_tour=True):
+    t = c["t"][lang]
+    pre = "../" if lang == "es" else ""
+    d = pre + t["dir"]
+    other = "es" if lang == "en" else "en"
+    wa = (f'<a class="btn btn-wa btn-sm" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp</span></a>' if c["wa"] else
+          f'<a class="btn btn-sea btn-sm" href="{d}index.html#bk-side">{t["book"]}</a>')
+    return f"""<a class="skip" href="#main">{t['skip']}</a><header class="hdr"><div class="wrap hdr-in"><a class="logo" href="{d}index.html" aria-label="{c['brand']}"><picture><source type="image/webp" srcset="{pre}img/logo.webp"><img src="{pre}img/logo.png" alt="{c['brand']}" width="72" height="64"></picture></a><nav aria-label="Main"><a class="nl" href="{d}index.html#incluye">{t['nav_inc']}</a><a class="nl" href="{d}{c['h'][lang]['pick_page']}">{c['h'][lang]['nav_pick']}</a><a class="nl" href="{d}index.html#faq">{t['nav_faq']}</a><a class="lang" href="{pre}{c['t'][other]['dir']}{ofn}" hreflang="{other}">{t['lang_other']}</a>{wa}</nav></div></header>"""
+
+
+def footer(c, lang, ofn):
+    t, h = c["t"][lang], c["h"][lang]
+    pre = "../" if lang == "es" else ""
+    d = pre + t["dir"]
+    other = "es" if lang == "en" else "en"
+    wa_li = f'<li><a href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">WhatsApp</a></li>' if c["wa"] else ""
+    fab = f'<a class="wa-fab" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener" aria-label="WhatsApp">{WA_SVG}</a>' if c["wa"] else ""
+    tours = f'<li><a href="{d}index.html">Isla Mujeres Full Experience</a></li>'
+    help_ = "".join(f'<li><a href="{d}{p}">{n}</a></li>' for p, n in [
+        ("index.html#faq", t["nav_faq"]), (t["how"], t["how_h1"]), (t["price"], t["price_h1"]),
+        (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"]), (t["terms"], t["foot_terms"])])
+    return f"""<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-brand"><picture><source type="image/webp" srcset="{pre}img/logo.webp"><img src="{pre}img/logo.png" alt="" width="90" height="80" loading="lazy" decoding="async"></picture><p class="ftr-legal"><b>{c['legal']}</b> dba {c['brand']}<br><a href="mailto:{c['email']}">{c['email']}</a><br>{t['foot_pay']}</p></div>
+<div><h2 class="ftr-h">Tours</h2><ul>{tours}</ul></div>
+<div><h2 class="ftr-h">{t['foot_help']}</h2><ul>{help_}{wa_li}</ul><p class="ftr-legal">{t['foot_usd']}</p><p class="ftr-legal"><a href="{pre}{c['t'][other]['dir']}{ofn}" hreflang="{other}" lang="{other}">{t['lang_other']}</a></p></div></div></footer>
+{fab}<script src="{pre}app.js?v={c['v']}" defer></script><script src="{pre}ui.js?v={c['v']}" defer></script></body></html>
+"""
+
+
+def step(lid, label, name, val, lo, hi, rm, add):
+    return (f'<div class="fld"><span class="lbl" id="{lid}">{label}</span><div class="step" role="group" aria-labelledby="{lid}">'
+            f'<button type="button" class="sb" data-step="-1" aria-label="{rm}">−</button>'
+            f'<input name="{name}" type="number" inputmode="numeric" min="{lo}" max="{hi}" value="{val}" aria-labelledby="{lid}">'
+            f'<button type="button" class="sb" data-step="1" aria-label="{add}">+</button></div></div>')
+
+
+def bk_form(c, lang, fid, sticky, hotel=""):
+    t, k = c["t"][lang], c["k"][lang]
+    wa = f'<a class="chat bk-wa-link" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{k["ask_wa"]}</a>' if c["wa"] else ""
+    notes = "".join(f"<li><b>{a}</b> {b}</li>" for a, b in k["notes"])
+    return f"""<form class="bk{' bk-sticky' if sticky else ''}" id="{fid}" novalidate data-tour="Isla Mujeres Full Experience" data-tour-l="{k['tour_l']}" data-slug="isla-mujeres" data-adult="{c['adult']}" data-child="{c['child']}" data-mode="pay" data-lang="{lang}">
+<div class="bk-top"><div class="bk-price"><b>${c['adult']}</b><span>{t['per']}</span></div><p class="bk-kids">{k['kids_line']}</p><p class="bk-kids">{k['public']}</p><p class="bk-op">{I_CHAT}<span>{k['op']}</span></p></div>
+<div class="fld dp"><span class="lbl" id="{fid}-dl">{k['date']}</span><button type="button" class="dp-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="{fid}-dl {fid}-dv"><span class="dp-v" id="{fid}-dv">{k['date_ph']}</span>{CAL_SVG}</button><input type="hidden" name="date" value="" data-req="1"><div class="dp-pop" hidden role="dialog" aria-label="{k['date_ph']}" data-prev="{k['prev']}" data-next="{k['next']}"></div></div>
+<div class="row2">{step(fid + '-la', k['adults'], 'adults', 2, 1, 30, k['rm'], k['add'])}{step(fid + '-lc', k['kids'], 'children', 0, 0, 20, k['rm'], k['add'])}</div>
+<fieldset class="pk-sel"><legend class="lbl">{k['where']}</legend><div class="seg" role="radiogroup"><label><input type="radio" name="{fid}-pk" value="hotel" checked><span>{k['at_hotel']}</span></label><label><input type="radio" name="{fid}-pk" value="nohotel"><span>{k['no_hotel']}</span></label></div>
+<div class="pk-h fld"><label for="{fid}-hotel">{k['hotel_l']}</label><input id="{fid}-hotel" name="hotel" maxlength="80" placeholder="{k['hotel_ph']}" value="{e(hotel)}" required autocomplete="off"></div>
+<div class="pk-n" hidden><label class="opt"><input type="radio" name="{fid}-nh" value="near" checked><span><b>{k['near_b']}</b><small>{k['near_s']}</small></span></label><div class="fld pk-near"><label for="{fid}-near">{k['near_l']}</label><input id="{fid}-near" name="near" maxlength="80" placeholder="{k['near_ph']}" autocomplete="off"></div></div></fieldset>
+<div class="fld"><label for="{fid}-email">{k['email']}</label><input id="{fid}-email" name="email" type="email" maxlength="80" required autocomplete="email"></div>
+<p class="hint">{k['hint']}</p>
+<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn btn-sea btn-block btn-lg pay" type="submit">{t['book']}</button>
+<p class="bk-trust">{I_CARD}<span><b>{k['trust_b']}</b> {k['trust']}</span></p>
+<ul class="bk-notes">{notes}</ul>{wa}<p class="msg" role="alert" hidden></p></form>"""
+
+
+def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
+    """Página de tour igual a la de Saona. hotel = (nombre, zona, [horas por salida]) para las páginas por hotel."""
+    t, k, h = c["t"][lang], c["k"][lang], c["h"][lang]
+    pre = "../" if lang == "es" else ""
+    d = pre + t["dir"]
+    hn = hotel[0] if hotel else ""
+    h1 = h["hotel_h1"].format(h=hn) if hotel else t["h1"]
+    lede = h["hotel_p2"].format(h=hn, z=hotel[1]) if hotel else k["lede"]
+    crumb = f'<a href="{d}index.html">Isla Mujeres</a><span aria-hidden="true">/</span><span>{e(hn)}</span>' if hotel else f'<a href="{d}index.html">Tours</a><span aria-hidden="true">/</span><span>Isla Mujeres</span>'
+    wa_q = (f'<p class="qk-n">{k["q_first"]} <a class="qk-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{k["ask_wa"]}</a></p>' if c["wa"] else "")
+    inc_icons = [I_BUS, I_BOAT, I_DRINK, I_FOOD, I_WAVE, I_CLOCK]
+    offer_inc = "".join(f"<li>{ic}<span>{a}<small>{b}</small></span></li>" for ic, (a, b) in zip([I_BOAT, I_WAVE, I_FOOD, I_BUS], k["offer_inc"]))
+    trust = "".join(f'<div class="ti">{ic}<div><b>{a}</b><span>{b}</span></div></div>' for ic, (a, b) in zip([I_BUS, I_FREE, I_CARD, I_CHAT], k["trust_row"]))
+    gal = "".join(pic(pre, s, c["alt"][lang][s], "g") for s in c["gallery"])
+    glance = "".join(f"<li>{ic}<div><b>{a}</b><span>{b}</span></div></li>" for ic, (a, b) in zip([I_CLOCK, I_BOAT, I_DRINK, I_KIDS], k["glance"]))
+    hlc = "".join(f'<li>{pic(pre, s, a, "", "(min-width:760px) 22vw, 50vw")}<div><b>{a}</b><span>{b}</span></div></li>' for s, a, b in k["hlc"])
+    iti = "".join(f'<li><span class="iti-t">{tt}</span><span class="iti-i">{ic}</span><div class="iti-c"><b>{a}</b><span>{b}</span></div></li>' for ic, (tt, a, b) in zip(I_ITI + I_ITI, k["iti"]))
+    gtk = "".join(f"<li><b>{a}</b> {b}</li>" for a, b in k["gtk"])
+    inc = "".join(f"<li>{ic}<span>{x}</span></li>" for ic, x in zip(inc_icons + [I_KIDS], t["inc"]))
+    exc = "".join(f"<li>{x}</li>" for x in t["exc"])
+    bring = "".join(f"<li>{x}</li>" for x in k["bring"])
+    good = "".join(f"<li>{x}</li>" for x in k["good2"])
+    # tabla de recogida: por hotel (página de hotel) o por zona (rangos)
+    if hotel:
+        rows = "".join(f'<tr><th scope="row">{dl}</th><td class="tm">{tm or "—"}</td></tr>' for dl, tm in zip(c["dep_labels"], hotel[2]))
+        pk_tbl = f'<table><thead><tr><th scope="col">{k["dep"]}</th><th scope="col">{k["pickup"]} · {e(hn)}</th></tr></thead><tbody>{rows}</tbody></table>'
+        pk_intro = k["pk_intro_hotel"].format(h=hn)
+    else:
+        rows = "".join(f'<tr><th scope="row">{z}</th><td>{e(ex)}</td><td class="tm">{rg}</td></tr>' for z, ex, rg in c["zone_rows"][lang])
+        pk_tbl = f'<table><thead><tr><th scope="col">{k["area"]}</th><th scope="col">{k["hotels"]}</th><th scope="col">{k["pickup"]} · 8:30 AM</th></tr></thead><tbody>{rows}</tbody></table>'
+        pk_intro = k["pk_intro"]
+    faq_items = ([(h["hotel_q"].format(h=hn), h["hotel_a2"].format(h=hn, t=", ".join(f"{dl} → {tm}" for dl, tm in zip(c["dep_labels"], hotel[2]) if tm)))] if hotel else []) + k["faq"]
+    faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items)
+    faq_ask = (f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_p"]}</p><a class="btn btn-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{WA_SVG}<span>{k["ask_wa"]}</span></a></div>' if c["wa"] else
+               f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_mail"]}</p><a class="btn btn-sea" href="mailto:{c["email"]}">{c["email"]}</a></div>')
+    guides = " · ".join(f'<a href="{d}{p}">{n}</a>' for p, n in [(t["price"], t["price_h1"]), (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"]), (t["how"], t["how_h1"])])
+    hero_vid = (f'<div class="hero-media" aria-hidden="true"><video class="hv hv-d" data-src="{pre}media/hero_desk.mp4?v={c["v"]}" muted playsinline loop preload="none"></video>'
+                f'<video class="hv hv-m" data-src="{pre}media/hero_mob.mp4?v={c["v"]}" muted playsinline loop preload="none"></video></div>')
+    mbar_wa = (f'<a class="btn btn-wa mbar-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener" aria-label="{k["ask_wa"]}">{WA_SVG}</a>' if c["wa"] else "")
+    final_wa = (f'<a class="btn btn-wa btn-lg" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{WA_SVG}<span>{k["chat_wa"]}</span></a>' if c["wa"] else "")
+    own_btn = (f'<a class="btn btn-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{WA_SVG}<span>{k["msg_wa"]}</span></a>' if c["wa"] else
+               f'<a class="btn btn-sea" href="mailto:{c["email"]}">{c["email"]}</a>')
+    out = head(c, lang, fn, ofn, title, desc, ld) + header(c, lang, ofn)
+    out += f"""<main id="main"><section class="th th-tour th-v2"><picture class="th-img"><source media="(max-width:760px)" type="image/webp" srcset="{pre}img/hero_mob_poster.webp?v={c['v']}"><source media="(max-width:760px)" type="image/jpeg" srcset="{pre}img/hero_mob_poster.jpg?v={c['v']}"><source type="image/webp" srcset="{pre}img/hero_desk_poster.webp?v={c['v']}"><img src="{pre}img/hero_desk_poster.jpg?v={c['v']}" alt="{e(k['hero_alt'])}" width="1280" height="720" fetchpriority="high" decoding="async"></picture>{hero_vid}
+<div class="wrap th-in"><nav class="crumb" aria-label="Breadcrumb">{crumb}</nav><p class="eyebrow">{k['eyebrow']}</p><h1>{e(h1)}</h1><p class="lede">{e(lede)}</p></div></section>
+<div class="wrap offer-w"><div class="offer"><div class="v2-strip"><img src="{pre}img/jump-snorkel-800.webp" alt=""><img src="{pre}img/cheers-on-deck-800.webp" alt=""><img src="{pre}img/isla-mujeres-beach-800.webp" alt=""></div>
+<div class="offer-top"><div class="offer-p"><b>${c['adult']}</b><span>{t['per']}</span></div><p class="offer-kids">{k['offer_kids']}</p></div>
+<p class="offer-key"><span>✓ {k['key1']}</span><span>✓ {k['key2']}</span></p><p class="offer-incl">{k['offer_incl']}</p>
+<div class="qk" data-target="bk-m" data-lang="{lang}" data-adult="{c['adult']}" data-child="{c['child']}" data-slug="isla-mujeres" data-tour-l="{k['tour_l']}"><p class="qk-h">{k['qk_h']}</p>
+<div class="fld dp"><span class="lbl" id="qk-dl">{k['date']}</span><button type="button" class="dp-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="qk-dl qk-dv"><span class="dp-v" id="qk-dv">{k['date_ph']}</span>{CAL_SVG}</button><input type="hidden" name="date" value=""><div class="dp-pop" hidden role="dialog" aria-label="{k['date_ph']}" data-prev="{k['prev']}" data-next="{k['next']}"></div></div>
+<div class="row2">{step('qk-la', k['adults'], 'adults', 2, 1, 30, k['rm'], k['add'])}{step('qk-lc', k['kids'], 'children', 0, 0, 20, k['rm'], k['add'])}</div>
+<div class="fld qk-hf"><label class="lbl" for="qk-hotel">{k['your_hotel']} <small>{k['see_time']}</small></label><input id="qk-hotel" name="hotel" maxlength="80" placeholder="{k['hotel_ph']}" value="{e(hn)}" autocomplete="off"></div><p class="hf-r" hidden aria-live="polite"></p>
+<button class="btn btn-sea btn-lg btn-block hero-cta v2-cta qk-go" type="button">{k['continue']} · <span class="qk-t">${c['adult'] * 2}</span></button><p class="qk-n">{k['qk_pay']}</p>{wa_q}</div>
+<p class="v2-save">{k['save']}</p><p class="v2-trust">{k['v2_trust']}</p><ul class="offer-inc">{offer_inc}</ul>
+<a class="btn btn-sea btn-lg btn-block hero-cta v2-cta qk-desk" href="#bk-side">{k['check_dates']} · ${c['adult']}</a><p class="v2-tom">{k['tomorrow']}</p>
+<ul class="v2-safe">{''.join(f'<li>{x}</li>' for x in k['safe'])}</ul><p class="offer-op">{I_CHAT}<span><b>{k['op_b']}</b> {k['op_s']} <a href="mailto:{c['email']}">{c['email']}</a></span></p></div></div>
+<div class="wrap"><p class="notice" data-cancelled hidden></p></div>
+<div class="wrap tb tb-tour"><div class="tb-main"><div class="trust-row">{trust}</div>
+<div class="gal gal-tour">{gal}</div>
+<section class="blk"><div class="sec-h"><p class="kick">{k['k_over']}</p><h2>{k['h_over']}</h2></div><p class="intro big">{k['intro']}</p><ul class="glance glance-in">{glance}</ul></section>
+<section class="blk"><div class="sec-h"><p class="kick">{k['k_hl']}</p><h2>{k['h_hl']}</h2></div><ul class="hlc">{hlc}</ul></section>
+<section class="blk"><div class="sec-h"><p class="kick">{k['k_iti']}</p><h2>{k['h_iti']}</h2></div><ol class="iti">{iti}</ol><p class="hint">{c['h'][lang]['day_note']}</p></section>
+<div class="gtk"><p class="kick">{t['good_h']}</p><ul>{gtk}</ul></div>
+<section class="blk" id="incluye"><div class="sec-h"><p class="kick">{t['inc_h']}</p><h2>{k['h_inc']}</h2></div><div class="inc"><div class="inc-y"><h3>{k['included']}</h3><ul class="ici">{inc}</ul></div><div class="inc-n"><h3>{t['exc_h']}</h3><ul class="xx">{exc}</ul></div></div>
+<div class="lists lists-2"><div><h3>{k['h_bring']}</h3><ul class="dt">{bring}</ul></div><div><h3>{t['good_h']}</h3><ul class="dt">{good}</ul></div></div></section>
+<section class="blk"><div class="sec-h"><p class="kick">{k['k_vid']}</p><h2>{t['vid_h']}</h2></div><video class="vid" controls muted playsinline preload="none" poster="{pre}img/video-poster.jpg"><source src="{pre}media/full-experience.mp4" type="video/mp4"></video></section>
+<section class="blk" id="pickup"><div class="sec-h"><p class="kick">{k['k_pk']}</p><h2>{k['h_pk']}</h2><p class="intro">{pk_intro} <a href="{d}{h['pick_page']}">{k['all_hotels']}</a></p></div><div class="pk"><div class="tbl">{pk_tbl}</div></div></section>
+</div><aside class="tb-side">{bk_form(c, lang, 'bk-side', True, hn)}</aside></div>
+<section class="owner"><picture class="own-bg"><source type="image/webp" srcset="{pre}img/catamaran-aerial-800.webp 800w, {pre}img/catamaran-aerial-1600.webp 1600w" sizes="100vw"><img src="{pre}img/catamaran-aerial-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture><div class="wrap narrow"><div class="own"><p class="own-k">{k['own_k']}</p><p class="own-q">{k['own_q']}</p><span class="own-by"><b>Carlos</b> · {k['own_by']}</span><div>{own_btn}</div></div></div></section>
+<section class="sec" id="faq"><div class="wrap faq-l"><div class="faq-side"><p class="kick">FAQ</p><h2>{k['h_faq']}</h2>{faq_ask}</div><div class="faq"><p class="faq-more">{k['guides']}: {guides}</p>{faq}</div></div></section>
+<section class="final"><picture class="final-bg"><source type="image/webp" srcset="{pre}img/sun-deck-800.webp 800w, {pre}img/sun-deck-1600.webp 1600w" sizes="100vw"><img src="{pre}img/sun-deck-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture><div class="wrap final-in"><div><h2>{k['ready']}</h2><p>{k['ready_p']}</p></div><div class="final-b"><a class="btn btn-sea btn-lg hero-cta" href="#bk-side">{t['book']} · ${c['adult']}</a>{final_wa}</div></div></section></main>
+<div class="mbar"><div class="mbar-p"><b>${c['adult']}</b><span>{t['per']}</span></div><div class="mbar-act">{mbar_wa}<button class="btn btn-sea" type="button" data-open="bk-modal">{k['check_dates']}</button></div></div>
+<div class="modal" id="bk-modal" hidden><div class="modal-in" role="dialog" aria-modal="true" aria-label="{t['book']}"><button class="x" type="button" data-close aria-label="{k['close']}">×</button>{bk_form(c, lang, 'bk-m', False, hn)}</div></div>
+"""
+    return out + footer(c, lang, ofn)
+
+
+def plain_page(c, lang, fn, ofn, title, desc, body, ld=None, noindex=False):
+    t = c["t"][lang]
+    pre = "../" if lang == "es" else ""
+    d = pre + t["dir"]
+    ld = ld or [c["agency"]]
+    out = head(c, lang, fn, ofn, title, desc, ld, noindex) + header(c, lang, ofn)
+    out += f"""<main id="main"><div class="wrap narrow page">{body}<p class="pg-cta"><a class="btn btn-sea btn-lg" href="{d}index.html#bk-side">{t['book']} · ${c['adult']}</a> <a href="{d}index.html">{t['back']}</a></p></div></main>"""
+    return out + footer(c, lang, ofn)

@@ -40,7 +40,7 @@ def K(ADULT, CHILD, EMAIL):
           ("2.5 h", "Isla Mujeres", "Free time on the island: beach, walk or shopping at your own pace."),
           ("Back", "Return", "Catamaran back to Cancún and ride back to your hotel.")],
   "gtk": [("Which departure?", "8:30, 11:30 and 2:30 PM leave from Punta Norte; 10:00 AM and 1:00 PM from Las Perlas."), ("Kids?", f"0–4 free, 5–11 ${CHILD}. Snorkeling is for ages 10 to 60."),
-          ("Extra costs?", "None to us. IXI beach club entry ($5), photos and tips are optional."), ("Weather?", "If the port authority closes the port, you choose a new date or get a full refund.")],
+          ("Extra costs?", "None to us. IXI beach club entry ($5), photos and tips are optional."), ("How long?", "About 5 hours of tour, 2.5 of them free on the island, plus the ride from and to your hotel.")],
   "h_inc": "One price, no surprises", "included": "Included", "h_bring": "What to bring", "bring": ["Swimsuit and towel", "Biodegradable sunscreen", "Some cash for extras or tips"],
   "good2": ["Check in 30 minutes before your departure.", "Snorkeling is for ages 10 to 60.", "If the port closes for weather, new date or full refund."],
   "k_vid": "Video", "k_pk": "Pickup", "h_pk": "Pickup times by area",
@@ -51,6 +51,7 @@ def K(ADULT, CHILD, EMAIL):
   "faq": [
    ("How much does the Isla Mujeres catamaran cost?", f"${ADULT} per adult and ${CHILD} per child aged 5 to 11. Children 0 to 4 go free and from 12 they pay the adult price. Hotel pickup, catamaran, open bar, box lunch and snorkel gear are included."),
    ("What is included?", "Catamaran to Isla Mujeres, Privilege open bar on board, box lunch, a 25-minute snorkel stop with gear, 2.5 hours free on the island, a bilingual host, the dock fee and hotel pickup."),
+   ("How long is the tour? Is it half day or full day?", "About 5 hours of tour, with 2.5 hours free on Isla Mujeres, plus the ride from and back to your hotel, so it takes most of your day. Tours sold as \"full day\" (about 7 hours) add a buffet at a beach club, and many charge hotel transport and the $20 dock fee apart. With us the $99 already includes hotel pickup and the dock fee."),
    ("What is not included?", "IXI beach club entry ($5, optional), photos and tips."),
    ("What time does it leave?", "Five departures a day: 8:30 AM, 11:30 AM and 2:30 PM from Punta Norte, and 10:00 AM and 1:00 PM from Las Perlas. Check in 30 minutes before."),
    ("What time is pickup at my hotel?", "It depends on your hotel and the departure you choose. Type your hotel in the booking form and you see the exact time before paying; it also comes with your ticket."),
@@ -101,7 +102,7 @@ def K(ADULT, CHILD, EMAIL):
           ("2.5 h", "Isla Mujeres", "Tiempo libre en la isla: playa, caminar o compras a tu ritmo."),
           ("Regreso", "Regreso", "Catamarán de vuelta a Cancún y traslado a tu hotel.")],
   "gtk": [("¿Qué salida?", "8:30, 11:30 y 2:30 PM salen de Punta Norte; 10:00 AM y 1:00 PM de Las Perlas."), ("¿Niños?", f"0–4 gratis, 5–11 ${CHILD}. El snorkel es de 10 a 60 años."),
-          ("¿Costos extra?", "Ninguno con nosotros. Entrada al club de playa IXI ($5), fotos y propinas son opcionales."), ("¿Clima?", "Si capitanía cierra el puerto, eliges otra fecha o te devolvemos todo.")],
+          ("¿Costos extra?", "Ninguno con nosotros. Entrada al club de playa IXI ($5), fotos y propinas son opcionales."), ("¿Cuánto dura?", "Unas 5 horas de tour, 2.5 de ellas libres en la isla, más el traslado desde y hasta tu hotel.")],
   "h_inc": "Un precio, sin sorpresas", "included": "Incluye", "h_bring": "Qué llevar", "bring": ["Traje de baño y toalla", "Bloqueador biodegradable", "Algo de efectivo para extras o propinas"],
   "good2": ["Llega 30 minutos antes de tu salida.", "El snorkel es para edades de 10 a 60 años.", "Si cierran el puerto por clima: otra fecha o reembolso completo."],
   "k_vid": "Video", "k_pk": "Recogida", "h_pk": "Horas de recogida por zona",
@@ -112,6 +113,7 @@ def K(ADULT, CHILD, EMAIL):
   "faq": [
    ("¿Cuánto cuesta el catamarán a Isla Mujeres?", f"${ADULT} por adulto y ${CHILD} por niño de 5 a 11 años. Niños de 0 a 4 van gratis y desde los 12 pagan precio de adulto. Incluye recogida en tu hotel, catamarán, barra libre, box lunch y equipo de snorkel."),
    ("¿Qué incluye?", "Catamarán a Isla Mujeres, barra libre Privilege a bordo, box lunch, parada de snorkel de 25 minutos con equipo, 2.5 horas libres en la isla, anfitrión bilingüe, cargo de muelle y recogida en tu hotel."),
+   ("¿Cuánto dura? ¿Es medio día o día completo?", "Unas 5 horas de tour, con 2.5 horas libres en Isla Mujeres, más el traslado desde y hasta tu hotel, así que ocupa casi todo tu día. Los tours que se venden como \"día completo\" (unas 7 horas) suman un buffet en un club de playa, y muchos cobran aparte el transporte del hotel y el cargo de muelle de $20. Con nosotros los $99 ya incluyen la recogida en tu hotel y el muelle."),
    ("¿Qué no incluye?", "Entrada al club de playa IXI ($5, opcional), fotos y propinas."),
    ("¿A qué hora sale?", "Cinco salidas al día: 8:30 AM, 11:30 AM y 2:30 PM desde Punta Norte, y 10:00 AM y 1:00 PM desde Las Perlas. Llega 30 minutos antes."),
    ("¿A qué hora me recogen en mi hotel?", "Depende de tu hotel y de la salida que elijas. Escribe tu hotel en el formulario y ves la hora exacta antes de pagar; también llega con tu ticket."),

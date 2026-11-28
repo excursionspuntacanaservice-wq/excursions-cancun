@@ -131,13 +131,16 @@ def build():
         deps = "".join(f"<li><b>{x}</b></li>" for x in DEP_LABELS)
         inc = "".join(f"<li>{x}</li>" for x in t["inc"])
         exc = "".join(f"<li>{x}</li>" for x in t["exc"])
-        body = f"<h1>{h['day_h1']}</h1><ol class=\"iti\">{iti}</ol><p class=\"hint\">{h['day_note']}</p><h2>{t['dep_h']}</h2><ul class=\"deps\">{deps}</ul><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"x\">{exc}</ul>"
+        body = f"<h1>{h['day_h1']}</h1><ol class=\"iti\">{iti}</ol><p class=\"hint\">{h['day_note']}</p><h2>{t['dep_h']}</h2><ul class=\"deps\">{deps}</ul><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>"
         write(d + h["day_page"], P.plain_page(c, lang, h["day_page"], B.H[other]["day_page"], h["day_title"], h["day_desc"], body))
         sm.append(url(lang, h["day_page"]))
         # precio, cómo reservar, términos, gracias
         rows = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td></tr>" for a, b in t["price_tbl"])
+        cth = "".join(f'<th scope="col">{x}</th>' for x in t["cmp_th"])
+        crow = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td><td>{x}</td></tr>" for a, b, x in t["cmp"])
+        cmp = f'<h2 id="medio-o-completo">{t["cmp_h"]}</h2><p>{t["cmp_p"]}</p><div class="tbl kv"><table><thead><tr>{cth}</tr></thead><tbody>{crow}</tbody></table></div><p class="hint">{t["cmp_n"]}</p>'
         write(d + t["price"], P.plain_page(c, lang, t["price"], B.T[other]["price"], t["price_title"], t["price_desc"],
-              f"<h1>{t['price_h1']}</h1><div class=\"tbl\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"x\">{exc}</ul>"))
+              f"<h1>{t['price_h1']}</h1><div class=\"tbl kv\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>" + cmp))
         steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
         write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], f"<h1>{t['how_h1']}</h1><ol class=\"steps\">{steps}</ol>"))
         # guías SEO/AEO (con niños, horarios, dónde reservar, catamarán o ferry)

@@ -86,7 +86,7 @@ def port_app(s, hs):
     # horas ya vienen con AM/PM; la salida va en el valor de recogida
     s = sub(s, "    var pm = g === 'isl' ? false : PK_SHIFTS[g].pm[i];\n    var out = t + (pm ? ' PM' : ' AM');",
             "    var pm = g === 'isl' ? false : PK_SHIFTS[g].pm[i];\n    var out = g === 'im' ? t : t + (pm ? ' PM' : ' AM');")
-    s = sub(s, "      if (grp === 'bg') return", "      if (grp === 'im') return (pkMode() === 'hotel' ? hv0 : T.pk_val_near + nearIn.value.trim()) + ' · Salida ' + PK_SHIFTS.im.en[shiftIdx | 0];\n      if (grp === 'bg') return")
+    s = sub(s, "      if (grp === 'bg') return", "      if (grp === 'im') return pkMode() === 'hotel' ? hv0 + ' · Salida ' + PK_SHIFTS.im.en[shiftIdx | 0] : nearVal();\n      if (grp === 'bg') return")
     # 4) sin WhatsApp todavía en Cancún: la confirmación de recogida y los errores apuntan al correo
     s = sub(s, "X(L, ' (te lo confirmamos por WhatsApp el día antes)', ' (we confirm on WhatsApp the day before)')",
             "(WA ? X(L, ' (te lo confirmamos por WhatsApp el día antes)', ' (we confirm on WhatsApp the day before)') : X(L, ' (te lo confirmamos por correo el día antes)', ' (we confirm it by email the day before)'))")
@@ -106,6 +106,10 @@ def port_app(s, hs):
     # 7) página de gracias de Cancún (gracias.html) y referencia de reserva de Cancún
     s = s.replace("/thanks\\.html$/.test(location.pathname)", "/(thanks|gracias)\\.html$/.test(location.pathname)")
     s = s.replace("/^EPC-[0-9]{12}-[0-9]{1,3}$/", "/^[A-Z]{2,4}-[0-9A-Z]{4,16}(-[0-9]{1,3})?$/")
+    # 6) Airbnb/casa: punto de Joel más cercano a la dirección del cliente (tools/near.js, data/pickup-geo.json)
+    s = sub(s, "    function sunset() {", open(os.path.join(ROOT, "tools", "near.js"), encoding="utf-8").read() + "    function sunset() {")
+    s = sub(s, "function curTime() { return grp && pkMode() === 'hotel'", "function curTime() { if (grp === 'im' && pkMode() !== 'hotel') return nearRes && nearRes.ok ? nearRes.top[0].t[shiftIdx | 0] : ''; return grp && pkMode() === 'hotel'")
+    s = sub(s, "shiftIdx = +r.value; showTime(); refresh();", "shiftIdx = +r.value; showTime(); if (form._nearShow) form._nearShow(); refresh();")
     for bad in ["hook.us2.make.com", "18299621705", "AW-18525941849"]:
         assert bad not in s.replace("AW-18525941849/' + label", ""), bad
     return s

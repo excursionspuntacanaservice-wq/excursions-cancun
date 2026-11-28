@@ -24,7 +24,11 @@ def _sec(items):
 
 
 def _ul(xs):
-    return "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
+    # como Punta Cana: viñetas con la etiqueta en negrita ("Datos de contacto: ...")
+    def li(x):
+        a, sep, b = x.partition(": ")
+        return f"<li><b>{a}:</b> {b}</li>" if sep and len(a) < 40 and "<" not in a else f"<li>{x}</li>"
+    return "<ul>" + "".join(li(x) for x in xs) + "</ul>"
 
 
 def pages(lang, brand, legal, email, adult, child, link):

@@ -121,6 +121,9 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     exc = "".join(f"<li>{x}</li>" for x in t["exc"])
     bring = "".join(f"<li>{x}</li>" for x in k["bring"])
     good = "".join(f"<li>{x}</li>" for x in k["good2"])
+    _fk, _fh, _fr = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "facts.json"), encoding="utf-8"))[lang]
+    facts_html = ('<section class="blk cmp" id="facts"><div class="sec-h"><p class="kick">' + _fk + '</p><h2>' + _fh + '</h2></div><div class="tbl"><table><tbody>'
+                  + "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td></tr>' for a, b in _fr) + '</tbody></table></div></section>') if not hotel else ""
     # tabla de recogida: por hotel (página de hotel) o por zona (rangos)
     if hotel:
         rows = "".join(f'<tr><th scope="row">{dl}</th><td class="tm">{tm or "—"}</td></tr>' for dl, tm in zip(c["dep_labels"], hotel[2]))
@@ -162,7 +165,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
 <div class="gal gal-tour">{gal}</div>
 <section class="blk"><div class="sec-h"><p class="kick">{k['k_over']}</p><h2>{k['h_over']}</h2></div><p class="intro big">{k['intro']}</p><ul class="glance glance-in">{glance}</ul></section>
 <section class="blk"><div class="sec-h"><p class="kick">{k['k_hl']}</p><h2>{k['h_hl']}</h2></div><ul class="hlc">{hlc}</ul></section>
-<section class="blk"><div class="sec-h"><p class="kick">{k['k_iti']}</p><h2>{k['h_iti']}</h2></div><ol class="iti">{iti}</ol><p class="hint">{c['h'][lang]['day_note']}</p></section>
+{facts_html}<section class="blk"><div class="sec-h"><p class="kick">{k['k_iti']}</p><h2>{k['h_iti']}</h2></div><ol class="iti">{iti}</ol><p class="hint">{c['h'][lang]['day_note']}</p></section>
 <div class="gtk"><p class="kick">{t['good_h']}</p><ul>{gtk}</ul></div>
 <section class="blk" id="incluye"><div class="sec-h"><p class="kick">{t['inc_h']}</p><h2>{k['h_inc']}</h2></div><div class="inc"><div class="inc-y"><h3>{k['included']}</h3><ul class="ici">{inc}</ul></div><div class="inc-n"><h3>{t['exc_h']}</h3><ul class="xx">{exc}</ul></div></div>
 <div class="lists lists-2"><div><h3>{k['h_bring']}</h3><ul class="dt">{bring}</ul></div><div><h3>{t['good_h']}</h3><ul class="dt">{good}</ul></div></div></section>

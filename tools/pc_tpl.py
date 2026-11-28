@@ -127,8 +127,10 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
         pk_tbl = f'<table><thead><tr><th scope="col">{k["dep"]}</th><th scope="col">{k["pickup"]} · {e(hn)}</th></tr></thead><tbody>{rows}</tbody></table>'
         pk_intro = k["pk_intro_hotel"].format(h=hn)
     else:
-        rows = "".join(f'<tr><th scope="row">{z}</th><td>{e(ex)}</td><td class="tm">{rg}</td></tr>' for z, ex, rg in c["zone_rows"][lang])
-        pk_tbl = f'<table><thead><tr><th scope="col">{k["area"]}</th><th scope="col">{k["hotels"]}</th><th scope="col">{k["pickup"]} · 8:30 AM</th></tr></thead><tbody>{rows}</tbody></table>'
+        # como los buggys de Punta Cana: tabla plegable hotel × salida, con las horas del sistema de Joel
+        heads = "".join(f'<th scope="col">{dl.split(" · ")[0]}</th>' for dl in c["dep_labels"])
+        rows = "".join(f'<tr><th scope="row"><a href="{d}{h["hotel_pre"]}{sl}.html">{e(n)}</a></th>' + "".join(f'<td class="tm">{x or "—"}</td>' for x in tm) + "</tr>" for n, sl, tm in c["top_tm"])
+        pk_tbl = f'<details class="pkt"><summary>{k["pk_sum"]}</summary><div class="tbl"><table><thead><tr><th scope="col">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div></details>'
         pk_intro = k["pk_intro"]
     faq_items = ([(h["hotel_q"].format(h=hn), h["hotel_a2"].format(h=hn, t=", ".join(f"{dl} → {tm}" for dl, tm in zip(c["dep_labels"], hotel[2]) if tm)))] if hotel else []) + k["faq"]
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items)
@@ -165,7 +167,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
 <section class="blk" id="incluye"><div class="sec-h"><p class="kick">{t['inc_h']}</p><h2>{k['h_inc']}</h2></div><div class="inc"><div class="inc-y"><h3>{k['included']}</h3><ul class="ici">{inc}</ul></div><div class="inc-n"><h3>{t['exc_h']}</h3><ul class="xx">{exc}</ul></div></div>
 <div class="lists lists-2"><div><h3>{k['h_bring']}</h3><ul class="dt">{bring}</ul></div><div><h3>{t['good_h']}</h3><ul class="dt">{good}</ul></div></div></section>
 <section class="blk"><div class="sec-h"><p class="kick">{k['k_vid']}</p><h2>{t['vid_h']}</h2></div><video class="vid" controls muted playsinline preload="none" poster="{pre}img/video-poster.jpg"><source src="{pre}media/full-experience.mp4" type="video/mp4"></video></section>
-<section class="blk" id="pickup"><div class="sec-h"><p class="kick">{k['k_pk']}</p><h2>{k['h_pk']}</h2><p class="intro">{pk_intro} <a href="{d}{h['pick_page']}">{k['all_hotels']}</a></p></div><div class="pk"><div class="tbl">{pk_tbl}</div></div></section>
+<section class="blk" id="pickup"><div class="sec-h"><p class="kick">{k['k_pk']}</p><h2>{k['h_pk']}</h2><p class="intro">{pk_intro} <a href="{d}{h['pick_page']}">{k['all_hotels']}</a></p></div>{pk_tbl if not hotel else f'<div class="pk"><div class="tbl">{pk_tbl}</div></div>'}</section>
 </div><aside class="tb-side">{bk_form(c, lang, 'bk-side', True, hn)}</aside></div>
 <section class="owner"><picture class="own-bg"><source type="image/webp" srcset="{pre}img/catamaran-aerial-800.webp 800w, {pre}img/catamaran-aerial-1600.webp 1600w" sizes="100vw"><img src="{pre}img/catamaran-aerial-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture><div class="wrap narrow"><div class="own"><p class="own-k">{k['own_k']}</p><p class="own-q">{k['own_q']}</p><span class="own-by"><b>Carlos</b> · {k['own_by']}</span><div>{own_btn}</div></div></div></section>
 <section class="sec" id="faq"><div class="wrap faq-l"><div class="faq-side"><p class="kick">FAQ</p><h2>{k['h_faq']}</h2>{faq_ask}</div><div class="faq"><p class="faq-more">{k['guides']}: {guides}</p>{faq}</div></div></section>

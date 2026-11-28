@@ -88,6 +88,7 @@ def build():
     c = ctx(hs)
     by = {n.lower(): (n, z, t) for n, z, t in hs}
     top = [(disp, by[a.lower()]) for a, disp in B.TOP if a.lower() in by]
+    c["top_tm"] = [(disp, B.slug(disp), tm) for disp, (_, _, tm) in top]  # portada: hora por hotel y salida (como buggy en PC)
     sm = []
     for lang in ("en", "es"):
         t, h, k = B.T[lang], B.H[lang], c["k"][lang]

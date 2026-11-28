@@ -11,6 +11,7 @@ import build as B          # datos: T, H, TOP, ALT, GALLERY, precios, dominio
 import pc_tpl as P
 from texts_k import K
 import policies as POL
+import dark as DK
 import guides as G
 
 ROOT = B.ROOT
@@ -159,7 +160,10 @@ def build():
         # políticas (términos, cancelación y reembolso, privacidad, quiénes somos) — requisito de Stripe
         pol = POL.pages(lang, B.BRAND, B.LEGAL, B.EMAIL, B.ADULT, B.CHILD, lambda k: POL.SLUG[lang][k])
         for key, (ptitle, pdesc, pbody) in pol.items():
-            write(d + POL.SLUG[lang][key], P.plain_page(c, lang, POL.SLUG[lang][key], POL.SLUG[other][key], ptitle, pdesc, pbody))
+            if key in ("privacy", "terms", "cancel"):  # diseño oscuro igual que Punta Cana
+                write(d + POL.SLUG[lang][key], DK.page(lang, POL.SLUG[lang][key], POL.SLUG[other][key], ptitle, pdesc, pbody, POL.SLUG[lang], B.BRAND, B.LEGAL, B.DOMAIN))
+            else:
+                write(d + POL.SLUG[lang][key], P.plain_page(c, lang, POL.SLUG[lang][key], POL.SLUG[other][key], ptitle, pdesc, pbody))
             sm.append(url(lang, POL.SLUG[lang][key]))
         write(d + t["thanks"], P.plain_page(c, lang, t["thanks"], B.T[other]["thanks"], t["thanks_title"], t["thanks_title"], f"<h1>{t['thanks_h1']}</h1><p>{t['thanks_p']}</p>", noindex=True))
         sm += [url(lang, t["price"]), url(lang, t["how"])]

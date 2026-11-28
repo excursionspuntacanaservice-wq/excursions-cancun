@@ -39,6 +39,7 @@ def head(c, lang, fn, ofn, title, desc, ld_graph, noindex=False):
 <meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{u(lang, fn)}"><meta property="og:image" content="https://{c['domain']}/img/catamaran-aerial-1600.jpg"><meta property="og:locale" content="{'es_MX' if lang == 'es' else 'en_US'}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E2A3A"><link rel="icon" type="image/png" href="{pre}img/favicon.png"><link rel="apple-touch-icon" href="{pre}img/apple-touch-icon.png">
 <script src="{pre}cfg.js?v={c['v']}" defer></script>
+<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","zkt00q5z6h");</script>
 <link rel="stylesheet" href="{pre}style.css?v={c['v']}">
 <script type="application/ld+json">{ld}</script>
 </head><body>"""

@@ -108,6 +108,8 @@ REVIEWS = [
      "A unique and safe experience where you get to know places and have fun in the best hands, 100% recommended"),
     ("E", "Estarling D.", "Me encantó lo bien organizados que son. Sin esperas largas, todo explicado claro y siempre pendientes de que la pasáramos bien. Repetiría seguro.",
      "I loved how well organized they are. No long waits, everything explained clearly, and always making sure we had a good time. I would do it again for sure."),
+    ("S", "Susana C.", "Excelente servicio y buena comunicación..me gustó la experiencia",
+     "Excellent service and good communication..I liked the experience"),
 ]
 REV_T = {"en": ("Reviews", "What our customers say", "Google review, translated from Spanish"),
          "es": ("Opiniones", "Lo que dicen nuestros clientes", "Opinión de Google")}

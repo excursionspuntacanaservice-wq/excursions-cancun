@@ -145,7 +145,7 @@ def head(lang, key_page, title, desc, other_page, extra_ld=None):
     if extra_ld:
         ld["@graph"] += extra_ld
     return f"""<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="l13xzTMnpkYc7JrtvShP_vwkuTcIuAokLgReaOYVKUM">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url(lang, key_page)}">
 <link rel="alternate" hreflang="{lang}" href="{url(lang, key_page)}"><link rel="alternate" hreflang="{other}" href="{url(other, other_page)}"><link rel="alternate" hreflang="x-default" href="{url('en', key_page if lang == 'en' else other_page)}">

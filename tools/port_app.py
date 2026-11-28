@@ -111,6 +111,8 @@ def main():
     open(os.path.join(ROOT, "ui.js"), "w", encoding="utf-8").write(open(os.path.join(PC, "ui.js"), encoding="utf-8").read())
     css = open(os.path.join(PC, "style.css"), encoding="utf-8").read()
     css += "\n.no-wa a[href*=\"wa.me/\"],.no-wa .qk-wa,.no-wa .mbar-wa,.no-wa .faq-ask .btn-wa{display:none!important}\n"
+    css += "@media (min-width:860px){.ftr-in{grid-template-columns:1.4fr 1fr 1fr 1fr}}\n"
+    css += ".page{padding-block:28px 48px}.page h1{font-size:clamp(34px,5vw,52px);margin:0 0 8px}.page h2{font-size:clamp(22px,2.6vw,28px);margin:28px 0 8px}.page td,.page th{overflow-wrap:anywhere;white-space:normal!important}.kv table{min-width:0}\n"
     open(os.path.join(ROOT, "style.css"), "w", encoding="utf-8").write(css)
     json.dump([[n, z, t] for n, z, _, t in hs], open(os.path.join(ROOT, "data", "hotels-web.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print("hoteles", len(hs))

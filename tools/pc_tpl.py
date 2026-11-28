@@ -4,6 +4,7 @@ Mismo marcado, mismas clases (style.css, app.js y ui.js portados con tools/port_
 Solo cambian los datos: Isla Mujeres, Cancún, precios y hoteles de la API de Joel.
 Nada inventado: sin reseñas (aún no hay clientes en Cancún), sin hora de regreso (pendiente de Joel).
 """
+import policies as POL
 import html, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -61,10 +62,12 @@ def footer(c, lang, ofn):
     tours = f'<li><a href="{d}index.html">Isla Mujeres Full Experience</a></li>'
     help_ = "".join(f'<li><a href="{d}{p}">{n}</a></li>' for p, n in [
         ("index.html#faq", t["nav_faq"]), (t["how"], t["how_h1"]), (t["price"], t["price_h1"]),
-        (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"]), (t["terms"], t["foot_terms"])])
+        (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"])])
+    legal_ = "".join(f'<li><a href="{d}{POL.SLUG[lang][k]}">{POL.NAME[lang][k]}</a></li>' for k in ("cancel", "terms", "privacy", "about"))
     return f"""<footer class="ftr"><div class="wrap ftr-in"><div class="ftr-brand"><picture><source type="image/webp" srcset="{pre}img/logo.webp"><img src="{pre}img/logo.png" alt="" width="90" height="80" loading="lazy" decoding="async"></picture><p class="ftr-legal"><b>{c['legal']}</b> dba {c['brand']}<br><a href="mailto:{c['email']}">{c['email']}</a><br>{t['foot_pay']}</p></div>
 <div><h2 class="ftr-h">Tours</h2><ul>{tours}</ul></div>
-<div><h2 class="ftr-h">{t['foot_help']}</h2><ul>{help_}{wa_li}</ul><p class="ftr-legal">{t['foot_usd']}</p><p class="ftr-legal"><a href="{pre}{c['t'][other]['dir']}{ofn}" hreflang="{other}" lang="{other}">{t['lang_other']}</a></p></div></div></footer>
+<div><h2 class="ftr-h">{t['foot_help']}</h2><ul>{help_}{wa_li}</ul></div>
+<div><h2 class="ftr-h">{'Policies' if lang == 'en' else 'Políticas'}</h2><ul>{legal_}</ul><p class="ftr-legal">{t['foot_usd']}</p><p class="ftr-legal"><a href="{pre}{c['t'][other]['dir']}{ofn}" hreflang="{other}" lang="{other}">{t['lang_other']}</a></p></div></div></footer>
 {fab}<script src="{pre}app.js?v={c['v']}" defer></script><script src="{pre}ui.js?v={c['v']}" defer></script></body></html>
 """
 
@@ -177,6 +180,6 @@ def plain_page(c, lang, fn, ofn, title, desc, body, ld=None, noindex=False):
     pre = "../" if lang == "es" else ""
     d = pre + t["dir"]
     ld = ld or [c["agency"]]
-    out = head(c, lang, fn, ofn, title, desc, ld, noindex) + header(c, lang, ofn)
+    out = head(c, lang, fn, ofn, title, desc, ld, noindex).replace("<body>", '<body class="art-pg">', 1) + header(c, lang, ofn)
     out += f"""<main id="main"><div class="wrap narrow page">{body}<p class="pg-cta"><a class="btn btn-sea btn-lg" href="{d}index.html#bk-side">{t['book']} · ${c['adult']}</a> <a href="{d}index.html">{t['back']}</a></p></div></main>"""
     return out + footer(c, lang, ofn)

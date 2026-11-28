@@ -216,6 +216,17 @@
     var fMonth = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' });
     var fLong = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
     var fFull = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    // Días de operación (Carlos 27-nov): Samaná no sale en domingo; Santo Domingo el lunes es la versión panorámica.
+    var slugEl = root.closest('[data-slug]'), slug = slugEl ? slugEl.dataset.slug : (location.pathname.split('/').pop() || '');
+    var isSam = /saman/i.test(slug), isSD = /santo-domingo/i.test(slug);
+    var PAN = { es: 'Los lunes el tour de Santo Domingo es panorámico.', fr: 'Le lundi, le tour de Saint-Domingue est panoramique.', pt: 'Às segundas, o tour de Santo Domingo é panorâmico.',
+      de: 'Montags ist die Santo-Domingo-Tour eine Panoramatour.', it: 'Il lunedì il tour di Santo Domingo è panoramico.', pl: 'W poniedziałki wycieczka do Santo Domingo jest panoramiczna.' }[lg(L)] || 'On Mondays the Santo Domingo tour is the panoramic version.';
+    var panEl = null;
+    function dayNote(d) {
+      if (!isSD || !btn) return;
+      if (!panEl) { panEl = document.createElement('p'); panEl.className = 'dp-cut dp-pan'; btn.parentNode.insertBefore(panEl, btn.nextSibling); }
+      panEl.textContent = d && d.getDay() === 1 ? PAN : ''; panEl.hidden = !(d && d.getDay() === 1);
+    }
     var fWd = new Intl.DateTimeFormat(loc, { weekday: 'narrow' });
     function same(a, b) { return a && b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
     function render() {
@@ -228,7 +239,7 @@
       var first = new Date(y, m, 1), lead = (first.getDay() - weekStart + 7) % 7, days = new Date(y, m + 1, 0).getDate();
       for (i = 0; i < lead; i++) h += '<span></span>';
       for (var d = 1; d <= days; d++) {
-        var dt = new Date(y, m, d), off = dt < min || dt > max;
+        var dt = new Date(y, m, d), off = dt < min || dt > max || (isSam && dt.getDay() === 0);
         h += '<button type="button" class="dp-d' + (same(dt, sel) ? ' on' : '') + '" data-d="' + iso(dt) + '" tabindex="' + (same(dt, focusDay) ? '0' : '-1') + '"' +
           (off ? ' disabled' : '') + (same(dt, sel) ? ' aria-pressed="true"' : '') + ' aria-label="' + fFull.format(dt) + '">' + d + '</button>';
       }
@@ -243,7 +254,7 @@
       var f = $('.dp-d[tabindex="0"]:not([disabled])', pop) || $('.dp-d:not([disabled])', pop); if (f) f.focus(); }
     function close(refocus) { if (pop.hidden) return; pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (refocus) btn.focus(); }
     function pick(s) { var p = s.split('-'); sel = new Date(+p[0], +p[1] - 1, +p[2]); input.value = s; val.textContent = fLong.format(sel); root.classList.add('has');
-      btn.setAttribute('aria-invalid', 'false'); close(true); syncQ(s); onPick(); }
+      btn.setAttribute('aria-invalid', 'false'); close(true); syncQ(s); dayNote(sel); onPick(); }
     // atajos "Mañana · dom 22 nov" / "Pasado mañana · lun 23 nov" (21-nov, P4): salen de firstDay(), así que pasadas
     // las 10 PM RD (CUTOFF_H) el primero ya es pasado mañana. Debajo, el corte dicho antes de que pase.
     var qd = null, fQ = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric', month: 'short' });
@@ -677,7 +688,48 @@
     var s1 = [$('.fld.dp', fm), $('.row2', fm), $('.bk-veh', fm)].filter(Boolean);
     var s2 = [$('.pk-shift', fm), $('.pk-sel', fm), $('[name=name]', fm) && $('[name=name]', fm).closest('.fld'), $('[name=whatsapp]', fm) && $('[name=whatsapp]', fm).closest('.row2'), $('[name=email]', fm) && $('[name=email]', fm).closest('.row2, .fld'), $('.hint', fm), payB].filter(Boolean);
     if (!(dIn && payB && s1.length >= 2 && s2.length >= 4)) return;
+    // paso 2 (Clarity 23–26 nov): el primer campo era un cuadro vacío con solo "Correo"; la mayoría se iba sin escribirlo.
+    // Decimos para qué es (el ticket) y mostramos el formato. Solo cambia el texto del campo.
+    (function () {
+      var em = $('[name=email]', fm), lb = em && em.id ? $('label[for="' + em.id + '"]', fm) : null; if (!em) return;
+      var EM = { en: ['Email (your ticket goes here)', 'you@email.com'], es: ['Correo (ahí te llega tu ticket)', 'tu@correo.com'],
+        fr: ['E-mail (pour recevoir votre billet)', 'vous@email.com'], pt: ['E-mail (seu ticket chega aqui)', 'voce@email.com'],
+        de: ['E-Mail (hierhin kommt Ihr Ticket)', 'sie@email.de'], it: ['Email (qui ti arriva il biglietto)', 'tu@email.it'],
+        pl: ['E-mail (tu wyślemy bilet)', 'ty@email.com'] }[lg(L)] || ['Email (your ticket goes here)', 'you@email.com'];
+      if (lb) lb.textContent = EM[0]; if (!em.placeholder) em.placeholder = EM[1];
+      em.setAttribute('inputmode', 'email'); em.setAttribute('autocapitalize', 'off'); em.setAttribute('spellcheck', 'false');
+    })();
+    // paso 2 (Clarity 23-nov): quien llega al pago abre las preguntas de cancelación, lluvia y pago seguro y se va sin volver.
+    // Cancelación y pago seguro ya están bajo el botón (.bk-notes / .bk-trust); faltaba la lluvia. Mismo texto que las FAQ.
+    var WX = { en: 'Bad weather? If we cancel, you pick a new date or a full refund.', es: '¿Mal tiempo? Si cancelamos, eliges otra fecha o el reembolso completo.',
+      fr: 'Mauvais temps ? Si nous annulons, vous choisissez une autre date ou le remboursement intégral.', pt: 'Mau tempo? Se cancelarmos, você escolhe outra data ou o reembolso total.',
+      de: 'Schlechtes Wetter? Sagen wir ab, wählen Sie ein neues Datum oder die volle Erstattung.', it: 'Maltempo? Se annulliamo, scegli una nuova data o il rimborso completo.',
+      pl: 'Zła pogoda? Jeśli odwołamy, wybierasz nowy termin albo pełny zwrot.' }[lg(L)];
+    if (!fm.querySelector('[data-wx]')) {
+      var notes = $('.bk-notes', fm), wli = document.createElement('li'); wli.setAttribute('data-wx', ''); wli.textContent = WX;
+      if (notes) notes.appendChild(wli);
+      else { var wul = document.createElement('ul'); wul.className = 'bk-notes'; wul.appendChild(wli); var tb = $('.bk-trust', fm) || payB; tb.parentNode.insertBefore(wul, tb.nextSibling); }
+    }
+    // Clarity 18–25 nov: 11 de 14 que eligieron hotel no escribieron el nombre y se fueron a leer cancelación, lluvia y pago.
+    // Esas garantías estaban DEBAJO del botón (fuera de pantalla en el celular). Una línea justo encima del botón (Carlos sí, 25-nov).
+    var AS = { en: '✓ Free cancellation up to 24 h before, full refund. If the port closes for weather, pick another date or get your money back. Card payment via Stripe; no cash.',
+      es: '✓ Cancelas gratis hasta 24 h antes y te devolvemos todo. Si el puerto cierra por lluvia, eliges otra fecha o el reembolso. Pagas con tarjeta en Stripe; nada en efectivo.',
+      fr: '✓ Annulation gratuite jusqu’à 24 h avant, remboursement intégral. Si le port ferme à cause de la météo, choisissez une autre date ou le remboursement. Paiement par carte via Stripe ; pas d’espèces.',
+      pt: '✓ Cancelamento grátis até 24 h antes, reembolso total. Se o porto fechar pelo tempo, você escolhe outra data ou o reembolso. Pagamento com cartão pela Stripe; nada em dinheiro.',
+      de: '✓ Kostenlose Stornierung bis 24 h vorher, volle Erstattung. Schließt der Hafen wegen des Wetters, wählen Sie ein neues Datum oder Ihr Geld zurück. Kartenzahlung über Stripe; kein Bargeld.',
+      it: '✓ Cancellazione gratuita fino a 24 h prima, rimborso completo. Se il porto chiude per il maltempo, scegli un’altra data o il rimborso. Pagamento con carta tramite Stripe; niente contanti.',
+      pl: '✓ Bezpłatne anulowanie do 24 h przed, pełny zwrot. Jeśli port zamkną z powodu pogody, wybierasz inny termin albo zwrot pieniędzy. Płatność kartą przez Stripe; bez gotówki.' }[lg(L)];
+    if (AS && !fm.querySelector('.bk-assure')) {
+      var asP = document.createElement('p'); asP.className = 'bk-assure'; asP.textContent = AS;
+      payB.parentNode.insertBefore(asP, payB); s2.splice(s2.indexOf(payB), 0, asP);
+    }
     if (fm.hasAttribute('data-one')) { fm.classList.add('st2'); kbFit(fm, payB); return; } // todo a la vista (landing "mañana")
+    // paso 2 (Clarity 18–24 nov): 15 de 22 se fueron del paso 2 y solo 3 dejaron correo → sin forma de recuperarlos.
+    // El correo va primero (antes de la recogida): así el aviso "tu reserva sigue guardada" llega a más gente. Carlos 25-nov.
+    (function () {
+      var emF = $('[name=email]', fm) && $('[name=email]', fm).closest('.fld'), pk = $('.pk-sel', fm);
+      if (emF && pk && emF.parentNode === pk.parentNode && !emF.classList.contains('row2')) pk.parentNode.insertBefore(emF, pk);
+    })();
     var nxt = document.createElement('button'); nxt.type = 'button'; nxt.className = 'btn btn-sea btn-block btn-lg bk-next';
     var sum = document.createElement('div'); sum.className = 'bk-sum ok'; sum.hidden = true;
     var sumT = document.createElement('b'), sumS = document.createElement('span'), sumE = document.createElement('button');
@@ -725,7 +777,7 @@
       showStep(2); ev('book_step2');
       // en el celular no abrimos el teclado solo: tapaba "Aún no sé mi hotel", el correo y el botón de pago (Clarity 16-nov, kvryb7)
       var h = $('[name=hotel]', fm), touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-      if (h && !h.closest('[hidden]')) { if (touch) { try { sum.scrollIntoView({ block: 'start' }); } catch (e) {} } else { var em2 = h.value.trim() ? $('[name=email]', fm) : null; (em2 || h).focus({ preventScroll: true }); } }
+      if (h && !h.closest('[hidden]')) { if (touch) { try { sum.scrollIntoView({ block: 'start' }); } catch (e) {} } else { var em2 = $('[name=email]', fm); ((em2 && !em2.value.trim() && !em2.closest('[hidden]')) ? em2 : h).focus({ preventScroll: true }); } }
     });
     sumE.addEventListener('click', function () { showStep(1); });
     kbFit(fm, payB);
@@ -848,6 +900,17 @@
       im.style.cursor = 'zoom-in'; im.addEventListener('click', function () { open(j); }); });
     $$('.hlc li').forEach(function (li) { var im = li.querySelector('img'), j = Array.prototype.indexOf.call(gimgs, im); if (j < 0) return;
       li.style.cursor = 'zoom-in'; li.addEventListener('click', function (e) { if (e.target !== im) open(j); }); });
+    // Clarity 25-nov: tocar un paso del día ("Playa de Saona", "Piscina natural"…) no hacía nada. Ahora abre la foto de ese paso
+    // (por palabras del título en el alt), o la primera foto de esa sección. El paso de recogida va a la tabla de horarios (goPk).
+    var STOP = /^(saona|isla|island|hacia|desde|from|with|your|tour|after|vers|para|pour|nach|dalla|regreso|return)$/;
+    $$('ol.day li, ol.iti li').forEach(function (li) { if (li.closest('a,button')) return;
+      var tt = ((li.querySelector('b') || li).textContent || '').toLowerCase();
+      if (/recogida|pickup|pick-up|ramassage|recolha|abholung|prelievo|odbi[oó]r/.test(tt) && document.getElementById('pickup')) return;
+      var ws = tt.split(/[^a-záéíóúñüçàèìòùâêîôûäößąćęłńśźż]+/).filter(function (w) { return w.length > 3 && !STOP.test(w); });
+      var best = -1, bs = 0; gimgs.forEach(function (g, i) { var a = (g.alt || '').toLowerCase(), n = 0; ws.forEach(function (w) { if (a.indexOf(w) >= 0) n++; }); if (n > bs) { bs = n; best = i; } });
+      if (best < 0) { var sec = li.closest('section, .split'), f = sec ? sec.querySelector('picture img') : null; best = f ? Array.prototype.indexOf.call(gimgs, f) : -1; }
+      if (best < 0) return;
+      li.style.cursor = 'zoom-in'; li.addEventListener('click', function () { open(best); ev('deadtap_day'); }); });
     lbImg.addEventListener('click', function (e) { e.stopPropagation(); show(cur + 1); });
     $('.lb-x', lb).addEventListener('click', close);
     var lbCta = $('.lb-cta', lb);
@@ -859,6 +922,32 @@
     lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener('touchend', function (e) { if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
   }
+
+  // dead clicks (Clarity 23-nov, saona-island EN/ES): taps on the hero photo/price, the "Save ~$45" pill
+  // and the booking-box stars did nothing. Hero + pill now take you to the booking form; stars go to reviews.
+  var bkT = document.getElementById('bk-side');
+  var goBk = function (src) { if (!bkT) return; try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } ev('deadtap_' + src); };
+  var hero = $('.th-tour');
+  if (hero && bkT) {
+    hero.style.cursor = 'pointer';
+    hero.addEventListener('click', function (e) { if (e.target.closest('a,button,input,select,label,summary')) return; goBk('hero'); });
+  }
+  $$('.v2-save').forEach(function (el) { if (!bkT || el.closest('a,button')) return; el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+    el.addEventListener('click', function () { goBk('save'); });
+    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') goBk('save'); }); });
+  // Clarity 25-nov: "Hotel pickup included" / "Recogida en el hotel incluida" (fila de garantías y chips) era un clic muerto.
+  // Ahora lleva a la tabla de horarios de recogida (#pickup) o, si la página no la tiene, al formulario de reserva.
+  var pkT = document.getElementById('pickup'), PKR = /pickup|pick-up|recogida|ramassage|recolha|abholung|prelievo|odbi[oó]r/i;
+  var goPk = function () { var t = pkT || bkT; if (!t) return; try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { t.scrollIntoView(); } ev('deadtap_pickup'); };
+  $$('.trust-row .ti, .trust-in .ti, ul.chips li, ol.day li, ol.iti li').forEach(function (el) {
+    if (el.closest('a,button') || el.querySelector('a,button')) return;
+    if (!PKR.test((el.querySelector('b') || el).textContent || '') || !(pkT || bkT)) return;
+    if (el.matches('ol.day li, ol.iti li') && !pkT) return;
+    el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+    el.addEventListener('click', goPk); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') goPk(); }); });
+  var revT = document.getElementById('reviews');
+  $$('.bk-rate').forEach(function (el) { if (!revT || el.closest('a,button')) return; el.style.cursor = 'pointer';
+    el.addEventListener('click', function () { try { revT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { revT.scrollIntoView(); } ev('deadtap_stars'); }); });
 
   // pagó: Sofia deja de recordarle la reserva a medias
   if (/thanks\.html$/.test(location.pathname)) { try { localStorage.setItem('sf_paid', String(Date.now())); } catch (err) {} }
@@ -959,23 +1048,5 @@
     window.addEventListener('pagehide', function () { send('cerro'); });
   });
 
-  // Reseñas: tocar una tarjeta abre la ficha real de Google (Clarity 21-nov: toques muertos en reseñas).
-  (function () {
-    var GM = 'https://www.google.com/maps/search/?api=1&query=Excursions+Punta+Cana&query_place_id=ChIJP2tF-Q2TqI4ReE00kqLMYPU';
-    var cards = document.querySelectorAll('.rv');
-    if (!cards.length) return;
-    var open = function () { try { window.open(GM, '_blank', 'noopener'); } catch (e) { location.href = GM; } };
-    Array.prototype.forEach.call(cards, function (c) {
-      c.classList.add('rv-link'); c.setAttribute('role', 'link'); c.setAttribute('tabindex', '0');
-      c.addEventListener('click', function (ev) { if (ev.target.closest('a')) return; open(); });
-      c.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') open(); });
-    });
-    var grid = cards[0].parentNode;
-    if (grid && !grid.parentNode.querySelector('.rv-all')) {
-      var a = document.createElement('a');
-      a.className = 'rv-all'; a.href = GM; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = X(PL, 'Ver todas las reseñas en Google ›', 'Read all reviews on Google ›');
-      grid.parentNode.insertBefore(a, grid.nextSibling);
-    }
-  })();
+  // Reseñas: se leen en la página; ya no abren Google (Carlos 24-nov: sacaba al visitante del flujo de reserva).
 })();

@@ -10,9 +10,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build as B          # datos: T, H, TOP, ALT, GALLERY, precios, dominio
 import pc_tpl as P
 from texts_k import K
+import policies as POL
 
 ROOT = B.ROOT
-V = "c1128b"
+V = "c1128c"
 DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
 DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
 ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",
@@ -138,10 +139,17 @@ def build():
               f"<h1>{t['price_h1']}</h1><div class=\"tbl\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"x\">{exc}</ul>"))
         steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
         write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], f"<h1>{t['how_h1']}</h1><ol class=\"steps\">{steps}</ol>"))
-        terms = "".join(f"<p>{x}</p>" for x in t["terms_p"])
-        write(d + t["terms"], P.plain_page(c, lang, t["terms"], B.T[other]["terms"], t["terms_title"], t["terms_title"], f"<h1>{t['terms_h1']}</h1>{terms}"))
+        # políticas (términos, cancelación y reembolso, privacidad, quiénes somos) — requisito de Stripe
+        pol = POL.pages(lang, B.BRAND, B.LEGAL, B.EMAIL, B.ADULT, B.CHILD, lambda k: POL.SLUG[lang][k])
+        for key, (ptitle, pdesc, pbody) in pol.items():
+            write(d + POL.SLUG[lang][key], P.plain_page(c, lang, POL.SLUG[lang][key], POL.SLUG[other][key], ptitle, pdesc, pbody))
+            sm.append(url(lang, POL.SLUG[lang][key]))
         write(d + t["thanks"], P.plain_page(c, lang, t["thanks"], B.T[other]["thanks"], t["thanks_title"], t["thanks_title"], f"<h1>{t['thanks_h1']}</h1><p>{t['thanks_p']}</p>", noindex=True))
-        sm += [url(lang, t["price"]), url(lang, t["how"]), url(lang, t["terms"])]
+        sm += [url(lang, t["price"]), url(lang, t["how"])]
+    # hoteles que ya no están en la tabla de recogidas de producción: redirigir a la tabla por hotel
+    for lang, fn in (("en", "isla-mujeres-catamaran-from-riu-caribe.html"), ("es", "catamaran-isla-mujeres-desde-riu-caribe.html")):
+        dest = url(lang, B.H[lang]["pick_page"])
+        write(B.T[lang]["dir"] + fn, f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>Redirect</title><meta name="robots" content="noindex"><link rel="canonical" href="{dest}"><meta http-equiv="refresh" content="0; url={dest}"></head><body><a href="{dest}">{dest}</a></body></html>\n')
     write("404.html", P.plain_page(c, "en", "404.html", "index.html", "Page not found", "Page not found", "<h1>Page not found</h1>", noindex=True))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in sm) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /es/gracias.html\nSitemap: https://{B.DOMAIN}/sitemap.xml\n")

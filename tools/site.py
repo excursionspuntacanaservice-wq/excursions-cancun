@@ -85,6 +85,32 @@ def write(rel, s):
     B.write(rel, s)
 
 
+def llms_txt(hs, top):
+    """llms.txt para ChatGPT/Bing: datos del tour, guías y hora de recogida por hotel (datos reales de data/hotels-web.json)."""
+    en, es, he, hs_ = B.T["en"], B.T["es"], B.H["en"], B.H["es"]
+    L = [f"# {B.BRAND}", "", f"> {en['desc']}", "",
+         "## Tour: Isla Mujeres Full Experience (catamaran from Cancún)",
+         f"- Price: ${B.ADULT} per adult (12+), ${B.CHILD} child 5–11, 0–4 free. USD, 100% prepaid online by card (Stripe). Nothing to pay at pickup.",
+         "- Included: " + "; ".join(en["inc"]) + ".", "- Not included: " + "; ".join(en["exc"]) + ".",
+         "- Departures (5 a day): " + "; ".join(DEP_LABELS) + ". Check in 30 minutes before.",
+         "- Duration: about 5 hours of tour, 2.5 hours free on Isla Mujeres, plus the hotel ride.",
+         "- Pickup: hotels and Airbnbs in Cancún, Playa Mujeres, Costa Mujeres, Puerto Morelos and Playa del Carmen. The exact pickup time per hotel and departure is listed below and shown before paying.",
+         "- Snorkeling ages 10–60.", "- Free cancellation up to 24 hours before, full refund.",
+         f"- Contact: {B.EMAIL} · WhatsApp +{B.WHATSAPP}", "",
+         "## Pages (English)", f"- [Tour and booking]({url('en', 'index.html')})", f"- [Price]({url('en', en['price'])})",
+         f"- [Pickup time by hotel]({url('en', he['pick_page'])})", f"- [How the day works]({url('en', he['day_page'])})"]
+    L += [f"- [{G.NAME['en'][x]}]({url('en', G.SLUG['en'][x])})" for x in ("deps", "kids", "where", "ferry")]
+    L += [f"- [How to book and pay]({url('en', en['how'])})", "", "## Páginas (español)", f"- [Tour y reserva]({url('es', 'index.html')})",
+          f"- [Precio]({url('es', es['price'])})", f"- [Hora de recogida por hotel]({url('es', hs_['pick_page'])})"]
+    L += [f"- [{G.NAME['es'][x]}]({url('es', G.SLUG['es'][x])})" for x in ("deps", "kids", "where", "ferry")]
+    L += ["", "## Pickup time by hotel (hotel pickup time for each departure: " + " / ".join(d.split(" · ")[0] for d in DEP_LABELS) + ")"]
+    for disp, (n, z, tm) in top:
+        ts = " / ".join(x or "—" for x in tm)
+        L.append(f"- [{disp}]({url('en', he['hotel_pre'] + B.slug(disp) + '.html')}) ({z}): {ts}")
+    L.append("")
+    return "\n".join(L)
+
+
 def build():
     hs = hotels()
     c = ctx(hs)
@@ -197,6 +223,7 @@ def build():
     write("404.html", p404.replace("<head>", '<head><base href="/"><meta name="robots" content="noindex">', 1))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in sm) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /es/gracias.html\nSitemap: https://{B.DOMAIN}/sitemap.xml\n")
+    write("llms.txt", llms_txt(hs, top))
     write("cfg.js", "/* Configuración Cancún. checkout vacío = reserva en línea aún no abierta (muestra aviso). whatsapp vacío = se ocultan botones de WhatsApp. */\n"
           f"window.EIM_CFG={{checkout:'https://hook.us2.make.com/qyh4p3c6ntp2osc7w387rtb1g2rcedol',lead:'https://hook.us2.make.com/iddf4mz2bibs6wwzd726jhqi6by6jsrf',walog:'',half:'https://hook.us2.make.com/rtqdidsel0iy1s7m22oftfb7hwu8fgmj',whatsapp:'{B.WHATSAPP}',email:'{B.EMAIL}'}};\n")
     return sm

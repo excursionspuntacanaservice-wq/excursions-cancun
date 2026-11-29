@@ -26,7 +26,7 @@
 "27": "Crianças 5–11",
 "28": "Seu hotel",
 "29": "(veja o horário de busca)",
-"30": "ex.: Riu Cancún",
+"30": "ex. Riu Cancún",
 "31": "Continuar ·",
 "32": "Pague com cartão na página segura da Stripe (Apple Pay / Google Pay se o seu celular aceitar) · Cancelamento grátis até 24 h antes, reembolso total.",
 "33": "Economize US$ 30 em relação ao preço público do operador (US$ 129)",
@@ -422,5 +422,14 @@
 "478": "Posso fazer o catamarã para Isla Mujeres saindo de Playa del Carmen?",
 "479": "Sim. A busca no seu hotel em Playa del Carmen está incluída no mesmo preço de US$ 99 por adulto.",
 "480": "Para a saída das 8:30 AM, a van busca você entre 6:30–7:00 AM; para a saída das 2:30 PM, entre 12:15–1:40 PM.",
-"481": "Digite seu hotel no formulário de reserva para ver o horário exato de busca antes de pagar."
+"481": "Digite seu hotel no formulário de reserva para ver o horário exato de busca antes de pagar.",
+"482": "Não vai reservar hoje? Guarde este passeio",
+"483": "Enviamos por e-mail o preço, a busca no seu hotel e o link para reservar, para você ter tudo quando estiver pronto. Sem pagamento, sem spam.",
+"484": "E-mail",
+"485": "voce@email.com",
+"486": "Hotel (opcional)",
+"487": "Quando você viaja? (opcional)",
+"488": "ex. março 2027",
+"489": "Quero receber os detalhes",
+"490": "Um único e-mail com os detalhes. Responda “stop” e não escrevemos mais."
 }

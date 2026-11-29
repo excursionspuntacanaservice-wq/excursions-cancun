@@ -13,7 +13,7 @@ DOMAIN = "excursionscancun.net"           # elegido 27-nov, en el carrito de Nam
 BRAND = "Excursions Cancún"
 LEGAL = "CASTILLO GLOBAL LLC"
 EMAIL = f"info@{DOMAIN}"
-WHATSAPP = ""                               # número de México de Sofía Cancún (pendiente)
+WHATSAPP = "13072426393"                    # +1 307 242 6393 (Sofía Cancún, WhatsApp Cloud API)
 ADULT, CHILD = 99, 69                       # niño 5–11: $69 pendiente del sí de Carlos
 DEPARTURES = [
     ("norte-0830", "Punta Norte", "8:30"),

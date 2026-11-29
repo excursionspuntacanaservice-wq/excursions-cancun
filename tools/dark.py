@@ -56,6 +56,8 @@ def page(lang, slug, other_slug, title, desc, body, slugs, brand, legal, domain)
 <style>
 {CSS}
 </style>
+<script>(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","zkt00q5z6h");</script>
+<link rel="stylesheet" href="{up}sofia.css?v=c1129"><script src="{up}cfg.js?v=c1129" defer></script><script src="{up}sofia.js?v=c1129" defer></script>
 </head>
 <body>
 <header>

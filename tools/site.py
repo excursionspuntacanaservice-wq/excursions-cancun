@@ -198,7 +198,7 @@ def build():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc></url>\n" for u in sm) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /es/gracias.html\nSitemap: https://{B.DOMAIN}/sitemap.xml\n")
     write("cfg.js", "/* Configuración Cancún. checkout vacío = reserva en línea aún no abierta (muestra aviso). whatsapp vacío = se ocultan botones de WhatsApp. */\n"
-          f"window.EIM_CFG={{checkout:'https://hook.us2.make.com/qyh4p3c6ntp2osc7w387rtb1g2rcedol',lead:'',walog:'',half:'',whatsapp:'{B.WHATSAPP}',email:'{B.EMAIL}'}};\n")
+          f"window.EIM_CFG={{checkout:'https://hook.us2.make.com/qyh4p3c6ntp2osc7w387rtb1g2rcedol',lead:'https://hook.us2.make.com/iddf4mz2bibs6wwzd726jhqi6by6jsrf',walog:'',half:'https://hook.us2.make.com/rtqdidsel0iy1s7m22oftfb7hwu8fgmj',whatsapp:'{B.WHATSAPP}',email:'{B.EMAIL}'}};\n")
     return sm
 
 

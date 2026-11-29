@@ -128,6 +128,27 @@ def reviews_html(lang):
             f'<h2>{hh}</h2></div></div><div class="rev-g">{cards}</div></div></section>')
 
 
+LEAD = {
+  "en": ("Not booking today? Save this tour", "We email you the price, the pickup at your hotel and the link to book, so you have it when you are ready. No payment, no spam.",
+         "Email", "you@email.com", "Hotel (optional)", "e.g. Riu Cancún", "When are you traveling? (optional)", "e.g. March 2027", "Email me the details",
+         "One email with the details. Reply “stop” and we won’t write again."),
+  "es": ("¿Hoy no reservas? Guarda este tour", "Te mandamos por correo el precio, la recogida en tu hotel y el link para reservar, para que lo tengas cuando estés listo. Sin pago y sin spam.",
+         "Correo", "tu@correo.com", "Hotel (opcional)", "ej. Riu Cancún", "¿Cuándo viajas? (opcional)", "ej. marzo 2027", "Mándame los detalles",
+         "Un solo correo con los detalles. Responde “stop” y no te escribimos más."),
+}
+
+
+def lead_html(lang):
+    """'Guarda este tour' como Punta Cana (form.lead#lead-in): Make Cancún 7228536 (hoja Leads + correo + aviso a info@)."""
+    h, p, le, pe, lh, ph, lw, pw, b, fine = LEAD["es" if lang == "es" else "en"]
+    return (f'<form class="lead" id="lead-in" data-tour="Isla Mujeres Full Experience" data-slug="isla-mujeres" data-lang="{lang}" novalidate><h3>{h}</h3><p>{p}</p>'
+            f'<div class="lead-r"><div class="fld"><label for="ld-email">{le}</label><input id="ld-email" name="email" type="email" maxlength="80" required autocomplete="email" placeholder="{pe}"></div>'
+            f'<div class="fld"><label for="ld-hotel">{lh}</label><input id="ld-hotel" name="hotel" maxlength="80" placeholder="{ph}" autocomplete="off"></div>'
+            f'<div class="fld"><label for="ld-when">{lw}</label><input id="ld-when" name="when" maxlength="60" placeholder="{pw}"></div></div>'
+            '<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>'
+            f'<button class="btn btn-sea btn-lg" type="submit">{b}</button><p class="msg" role="alert" hidden></p><p class="lead-ok" role="status" hidden></p><p class="lead-fine">{fine}</p></form>')
+
+
 def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     """Página de tour igual a la de Saona. hotel = (nombre, zona, [horas por salida]) para las páginas por hotel."""
     t, k, h = c["t"][lang], c["k"][lang], c["h"][lang]
@@ -199,7 +220,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
 <section class="blk" id="incluye"><div class="sec-h"><p class="kick">{t['inc_h']}</p><h2>{k['h_inc']}</h2></div><div class="inc"><div class="inc-y"><h3>{k['included']}</h3><ul class="ici">{inc}</ul></div><div class="inc-n"><h3>{t['exc_h']}</h3><ul class="xx">{exc}</ul></div></div>
 <div class="lists lists-2"><div><h3>{k['h_bring']}</h3><ul class="dt">{bring}</ul></div><div><h3>{t['good_h']}</h3><ul class="dt">{good}</ul></div></div></section>
 <section class="blk"><div class="sec-h"><p class="kick">{k['k_vid']}</p><h2>{t['vid_h']}</h2></div><video class="vid" controls muted playsinline preload="none" poster="{pre}img/video-poster.jpg"><source src="{pre}media/full-experience.mp4" type="video/mp4"></video></section>
-<section class="blk" id="pickup"><div class="sec-h"><p class="kick">{k['k_pk']}</p><h2>{k['h_pk']}</h2><p class="intro">{pk_intro} <a href="{d}{h['pick_page']}">{k['all_hotels']}</a></p></div>{pk_tbl if not hotel else f'<div class="pk"><div class="tbl">{pk_tbl}</div></div>'}</section>
+<section class="blk" id="pickup"><div class="sec-h"><p class="kick">{k['k_pk']}</p><h2>{k['h_pk']}</h2><p class="intro">{pk_intro} <a href="{d}{h['pick_page']}">{k['all_hotels']}</a></p></div>{pk_tbl if not hotel else f'<div class="pk"><div class="tbl">{pk_tbl}</div></div>'}</section>{lead_html(lang) if not hotel and fn == 'index.html' else ''}
 </div><aside class="tb-side">{bk_form(c, lang, 'bk-side', True, hn)}</aside></div>
 {reviews_html(lang)}<section class="owner"><picture class="own-bg"><source type="image/webp" srcset="{pre}img/catamaran-aerial-800.webp 800w, {pre}img/catamaran-aerial-1600.webp 1600w" sizes="100vw"><img src="{pre}img/catamaran-aerial-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture><div class="wrap narrow"><div class="own"><p class="own-k">{k['own_k']}</p><p class="own-q">{k['own_q']}</p><span class="own-by"><b>Carlos</b> · {k['own_by']}</span><div>{own_btn}</div></div></div></section>
 <section class="sec" id="faq"><div class="wrap faq-l"><div class="faq-side"><p class="kick">FAQ</p><h2>{k['h_faq']}</h2>{faq_ask}</div><div class="faq"><p class="faq-more">{k['guides']}: {guides}</p>{faq}</div></div></section>

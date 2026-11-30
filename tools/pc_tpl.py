@@ -149,6 +149,24 @@ def lead_html(lang):
             f'<button class="btn btn-sea btn-lg" type="submit">{b}</button><p class="msg" role="alert" hidden></p><p class="lead-ok" role="status" hidden></p><p class="lead-fine">{fine}</p></form>')
 
 
+LATER = {
+  "en": ("Not booking today? Get the price, your hotel pickup and the booking link by email", "No payment now. One email, no spam.", "you@email.com", "Email", "Send"),
+  "es": ("¿Hoy no reservas? Te mandamos por correo el precio, la recogida en tu hotel y el link para reservar", "Sin pago ahora. Un solo correo, sin spam.", "tu@correo.com", "Correo", "Enviar"),
+}
+
+
+def later_html(lang, hotel=""):
+    """Bloque visible 'recíbelo por correo' bajo el formulario de reserva (lateral y modal), igual que Punta Cana (#178/#179).
+    Va al mismo Make Cancún (7228536); en páginas de hotel manda el hotel para que el correo traiga su recogida."""
+    h, p, ph, al, b = LATER["es" if lang == "es" else "en"]
+    hid = f'<input type="hidden" name="hotel" value="{e(hotel)}">' if hotel else ""
+    return (f'<details class="bk-later" open><summary>{h}</summary><form class="lead" data-lang="{lang}" data-tour="Isla Mujeres Full Experience" data-slug="isla-mujeres" novalidate>'
+            f'<p>{p}</p>{hid}<div class="save-r"><input name="email" type="email" maxlength="80" required autocomplete="email" placeholder="{ph}" aria-label="{al}">'
+            f'<button class="btn btn-sea" type="submit">{b}</button></div>'
+            '<div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>'
+            '<p class="msg" role="alert" hidden></p><p class="lead-ok" role="status" hidden></p></form></details>')
+
+
 def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     """Página de tour igual a la de Saona. hotel = (nombre, zona, [horas por salida]) para las páginas por hotel."""
     t, k, h = c["t"][lang], c["k"][lang], c["h"][lang]
@@ -232,12 +250,12 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
 <div class="lists lists-2"><div><h3>{k['h_bring']}</h3><ul class="dt">{bring}</ul></div><div><h3>{t['good_h']}</h3><ul class="dt">{good}</ul></div></div></section>
 <section class="blk"><div class="sec-h"><p class="kick">{k['k_vid']}</p><h2>{t['vid_h']}</h2></div><video class="vid" controls muted playsinline preload="none" poster="{pre}img/video-poster.jpg"><source src="{pre}media/full-experience.mp4" type="video/mp4"></video></section>
 <section class="blk" id="pickup"><div class="sec-h"><p class="kick">{k['k_pk']}</p><h2>{k['h_pk']}</h2><p class="intro">{pk_intro} <a href="{d}{h['pick_page']}">{k['all_hotels']}</a></p></div>{pk_tbl if not hotel else f'<div class="pk"><div class="tbl">{pk_tbl}</div></div>'}</section>{lead_html(lang) if not hotel and fn == 'index.html' else ''}
-</div><aside class="tb-side">{bk_form(c, lang, 'bk-side', True, hn)}</aside></div>
+</div><aside class="tb-side">{bk_form(c, lang, 'bk-side', True, hn)}{later_html(lang, hn)}</aside></div>
 {reviews_html(lang)}<section class="owner"><picture class="own-bg"><source type="image/webp" srcset="{pre}img/catamaran-aerial-800.webp 800w, {pre}img/catamaran-aerial-1600.webp 1600w" sizes="100vw"><img src="{pre}img/catamaran-aerial-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture><div class="wrap narrow"><div class="own"><p class="own-k">{k['own_k']}</p><p class="own-q">{k['own_q']}</p><span class="own-by"><b>Carlos</b> · {k['own_by']}</span><div>{own_btn}</div></div></div></section>
 <section class="sec" id="faq"><div class="wrap faq-l"><div class="faq-side"><p class="kick">FAQ</p><h2>{k['h_faq']}</h2>{faq_ask}</div><div class="faq"><p class="faq-more">{k['guides']}: {guides}</p>{faq}</div></div></section>
 <section class="final"><picture class="final-bg"><source type="image/webp" srcset="{pre}img/sun-deck-800.webp 800w, {pre}img/sun-deck-1600.webp 1600w" sizes="100vw"><img src="{pre}img/sun-deck-1600.jpg" alt="" width="1600" height="1000" loading="lazy" decoding="async"></picture><div class="wrap final-in"><div><h2>{k['ready']}</h2><p>{k['ready_p']}</p></div><div class="final-b"><a class="btn btn-sea btn-lg hero-cta" href="#bk-side">{t['book']} · ${c['adult']}</a>{final_wa}</div></div></section></main>
 <div class="mbar"><div class="mbar-p"><b>${c['adult']}</b><span>{t['per']}</span></div><div class="mbar-act">{mbar_wa}<button class="btn btn-sea" type="button" data-open="bk-modal">{k['check_dates']}</button></div></div>
-<div class="modal" id="bk-modal" hidden><div class="modal-in" role="dialog" aria-modal="true" aria-label="{t['book']}"><button class="x" type="button" data-close aria-label="{k['close']}">×</button>{bk_form(c, lang, 'bk-m', False, hn)}</div></div>
+<div class="modal" id="bk-modal" hidden><div class="modal-in" role="dialog" aria-modal="true" aria-label="{t['book']}"><button class="x" type="button" data-close aria-label="{k['close']}">×</button>{bk_form(c, lang, 'bk-m', False, hn)}{later_html(lang, hn)}</div></div>
 """
     return out + footer(c, lang, ofn)
 

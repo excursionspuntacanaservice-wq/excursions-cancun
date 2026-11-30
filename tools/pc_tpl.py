@@ -160,7 +160,8 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     crumb = f'<a href="{d}index.html">Isla Mujeres</a><span aria-hidden="true">/</span><span>{e(hn)}</span>' if hotel else f'<a href="{d}index.html">Tours</a><span aria-hidden="true">/</span><span>Isla Mujeres</span>'
     # como Punta Cana (#170): en la página de un hotel, '¿Vas mañana?' con su hora y WhatsApp con el hotel ya escrito
     wa_url = f'https://wa.me/{c["wa"]}'
-    tom_html = f'<p class="v2-tom">{k["tomorrow"]}</p>'
+    # como PC: la portada lleva del '¿Vas mañana?' a la página que vende (hora de recogida por hotel)
+    tom_html = f'<p class="v2-tom">{k["tomorrow"]} <a href="{d}{h["pick_page"]}">{h["nav_pick"]}</a></p>'
     if hotel and c["wa"]:
         from urllib.parse import quote
         wa_url += "?text=" + quote((f"Hi! I want the Isla Mujeres catamaran. My hotel is {hn}." if lang == "en" else f"¡Hola! Quiero el catamarán a Isla Mujeres. Mi hotel es {hn}."), safe="")

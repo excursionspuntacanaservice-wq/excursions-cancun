@@ -158,7 +158,17 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     h1 = h["hotel_h1"].format(h=hn) if hotel else t["h1"]
     lede = h["hotel_p2"].format(h=hn, z=hotel[1]) if hotel else k["lede"]
     crumb = f'<a href="{d}index.html">Isla Mujeres</a><span aria-hidden="true">/</span><span>{e(hn)}</span>' if hotel else f'<a href="{d}index.html">Tours</a><span aria-hidden="true">/</span><span>Isla Mujeres</span>'
-    wa_q = (f'<p class="qk-n">{k["q_first"]} <a class="qk-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{k["ask_wa"]}</a></p>' if c["wa"] else "")
+    # como Punta Cana (#170): en la página de un hotel, '¿Vas mañana?' con su hora y WhatsApp con el hotel ya escrito
+    wa_url = f'https://wa.me/{c["wa"]}'
+    tom_html = f'<p class="v2-tom">{k["tomorrow"]}</p>'
+    if hotel and c["wa"]:
+        from urllib.parse import quote
+        wa_url += "?text=" + quote((f"Hi! I want the Isla Mujeres catamaran. My hotel is {hn}." if lang == "en" else f"¡Hola! Quiero el catamarán a Isla Mujeres. Mi hotel es {hn}."), safe="")
+        first = next(((dl, tm) for dl, tm in zip(c["dep_labels"], hotel[2]) if tm), None)
+        if first:
+            tom_html = (f'<p class="v2-tom tmrw"><b>Going tomorrow?</b> Book here or on WhatsApp before 10 PM (Cancún time) and we pick you up at <b>{e(hn)}</b> at <b>{first[1]}</b> for the {first[0].split(" · ")[0]} departure. Your ticket arrives by email as soon as you pay.</p>' if lang == "en" else
+                        f'<p class="v2-tom tmrw"><b>¿Vas mañana?</b> Reserva aquí o por WhatsApp antes de las 10 PM (hora de Cancún) y te recogemos en <b>{e(hn)}</b> a las <b>{first[1]}</b> para la salida de las {first[0].split(" · ")[0]}. El ticket te llega por correo apenas pagas.</p>')
+    wa_q = (f'<p class="qk-n">{k["q_first"]} <a class="qk-wa" href="{wa_url}" target="_blank" rel="noopener">{k["ask_wa"]}</a></p>' if c["wa"] else "")
     inc_icons = [I_BUS, I_BOAT, I_DRINK, I_FOOD, I_WAVE, I_CLOCK]
     offer_inc = "".join(f"<li>{ic}<span>{a}<small>{b}</small></span></li>" for ic, (a, b) in zip([I_BOAT, I_WAVE, I_FOOD, I_BUS], k["offer_inc"]))
     trust = "".join(f'<div class="ti">{ic}<div><b>{a}</b><span>{b}</span></div></div>' for ic, (a, b) in zip([I_BUS, I_FREE, I_CARD, I_CHAT], k["trust_row"]))
@@ -187,14 +197,14 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
         pk_intro = k["pk_intro"]
     faq_items = ([(h["hotel_q"].format(h=hn), h["hotel_a2"].format(h=hn, t=", ".join(f"{dl} → {tm}" for dl, tm in zip(c["dep_labels"], hotel[2]) if tm)))] if hotel else []) + k["faq"]
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items)
-    faq_ask = (f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_p"]}</p><a class="btn btn-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{WA_SVG}<span>{k["ask_wa"]}</span></a></div>' if c["wa"] else
+    faq_ask = (f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_p"]}</p><a class="btn btn-wa" href="{wa_url}" target="_blank" rel="noopener">{WA_SVG}<span>{k["ask_wa"]}</span></a></div>' if c["wa"] else
                f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_mail"]}</p><a class="btn btn-sea" href="mailto:{c["email"]}">{c["email"]}</a></div>')
     guides = " · ".join(f'<a href="{d}{p}">{n}</a>' for p, n in [(t["price"], t["price_h1"]), (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"]), (t["how"], t["how_h1"])] + [(G.SLUG[lang][k], G.NAME[lang][k]) for k in ("kids", "deps", "where", "ferry")])
     hero_vid = (f'<div class="hero-media" aria-hidden="true"><video class="hv hv-d" data-src="{pre}media/hero_desk.mp4?v={c["v"]}" muted playsinline loop preload="none"></video>'
                 f'<video class="hv hv-m" data-src="{pre}media/hero_mob.mp4?v={c["v"]}" muted playsinline loop preload="none"></video></div>')
-    mbar_wa = (f'<a class="btn btn-wa mbar-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener" aria-label="{k["ask_wa"]}">{WA_SVG}</a>' if c["wa"] else "")
-    final_wa = (f'<a class="btn btn-wa btn-lg" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{WA_SVG}<span>{k["chat_wa"]}</span></a>' if c["wa"] else "")
-    own_btn = (f'<a class="btn btn-wa" href="https://wa.me/{c["wa"]}" target="_blank" rel="noopener">{WA_SVG}<span>{k["msg_wa"]}</span></a>' if c["wa"] else
+    mbar_wa = (f'<a class="btn btn-wa mbar-wa" href="{wa_url}" target="_blank" rel="noopener" aria-label="{k["ask_wa"]}">{WA_SVG}</a>' if c["wa"] else "")
+    final_wa = (f'<a class="btn btn-wa btn-lg" href="{wa_url}" target="_blank" rel="noopener">{WA_SVG}<span>{k["chat_wa"]}</span></a>' if c["wa"] else "")
+    own_btn = (f'<a class="btn btn-wa" href="{wa_url}" target="_blank" rel="noopener">{WA_SVG}<span>{k["msg_wa"]}</span></a>' if c["wa"] else
                f'<a class="btn btn-sea" href="mailto:{c["email"]}">{c["email"]}</a>')
     out = head(c, lang, fn, ofn, title, desc, ld) + header(c, lang, ofn)
     out += f"""<main id="main"><section class="th th-tour th-v2"><picture class="th-img"><source media="(max-width:760px)" type="image/webp" srcset="{pre}img/hero_mob_poster.webp?v={c['v']}"><source media="(max-width:760px)" type="image/jpeg" srcset="{pre}img/hero_mob_poster.jpg?v={c['v']}"><source type="image/webp" srcset="{pre}img/hero_desk_poster.webp?v={c['v']}"><img src="{pre}img/hero_desk_poster.jpg?v={c['v']}" alt="{e(k['hero_alt'])}" width="1280" height="720" fetchpriority="high" decoding="async"></picture>{hero_vid}
@@ -208,7 +218,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
 <div class="fld qk-hf"><label class="lbl" for="qk-hotel">{k['your_hotel']} <small>{k['see_time']}</small></label><input id="qk-hotel" name="hotel" maxlength="80" placeholder="{k['hotel_ph']}" value="{e(hn)}" autocomplete="off"></div><p class="hf-r" hidden aria-live="polite"></p>
 <button class="btn btn-sea btn-lg btn-block hero-cta v2-cta qk-go" type="button">{k['continue']} · <span class="qk-t">${c['adult'] * 2}</span></button><p class="qk-n">{k['qk_pay']}</p>{wa_q}</div>
 <p class="v2-save">{k['save']}</p><p class="v2-trust">{k['v2_trust']}</p><ul class="offer-inc">{offer_inc}</ul>
-<a class="btn btn-sea btn-lg btn-block hero-cta v2-cta qk-desk" href="#bk-side">{k['check_dates']} · ${c['adult']}</a><p class="v2-tom">{k['tomorrow']}</p>
+<a class="btn btn-sea btn-lg btn-block hero-cta v2-cta qk-desk" href="#bk-side">{k['check_dates']} · ${c['adult']}</a>{tom_html}
 <ul class="v2-safe">{''.join(f'<li>{x}</li>' for x in k['safe'])}</ul><p class="offer-op">{I_CHAT}<span><b>{k['op_b']}</b> {k['op_s']} <a href="mailto:{c['email']}">{c['email']}</a></span></p></div></div>
 <div class="wrap"><p class="notice" data-cancelled hidden></p></div>
 <div class="wrap tb tb-tour"><div class="tb-main"><div class="trust-row">{trust}</div>

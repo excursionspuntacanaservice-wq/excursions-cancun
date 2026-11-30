@@ -32,7 +32,7 @@ def head(c, lang, fn, ofn, title, desc, ld_graph, noindex=False):
     rob = '<meta name="robots" content="noindex">' if noindex else ""
     ld = json.dumps({"@context": "https://schema.org", "@graph": ld_graph}, ensure_ascii=False)
     return f"""<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="l13xzTMnpkYc7JrtvShP_vwkuTcIuAokLgReaOYVKUM">{rob}
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="ahrefs-site-verification" content="0bba969fb68486065251985daed19a03728df6f784aaac61d0df864b89203c67"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="google-site-verification" content="l13xzTMnpkYc7JrtvShP_vwkuTcIuAokLgReaOYVKUM">{rob}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{e(title)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{u(lang, fn)}">
 <link rel="alternate" hreflang="{lang}" href="{u(lang, fn)}"><link rel="alternate" hreflang="{other}" href="{u(other, ofn)}"><link rel="alternate" hreflang="x-default" href="{u('en', fn if lang == 'en' else ofn)}">

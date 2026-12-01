@@ -99,10 +99,10 @@ def llms_txt(hs, top):
          f"- Contact: {B.EMAIL} · WhatsApp +{B.WHATSAPP}", "",
          "## Pages (English)", f"- [Tour and booking]({url('en', 'index.html')})", f"- [Price]({url('en', en['price'])})",
          f"- [Pickup time by hotel]({url('en', he['pick_page'])})", f"- [How the day works]({url('en', he['day_page'])})"]
-    L += [f"- [{G.NAME['en'][x]}]({url('en', G.SLUG['en'][x])})" for x in ("deps", "kids", "where", "ferry")]
+    L += [f"- [{G.NAME['en'][x]}]({url('en', G.SLUG['en'][x])})" for x in ("deps", "kids", "where", "ferry", "weather")]
     L += [f"- [How to book and pay]({url('en', en['how'])})", "", "## Páginas (español)", f"- [Tour y reserva]({url('es', 'index.html')})",
           f"- [Precio]({url('es', es['price'])})", f"- [Hora de recogida por hotel]({url('es', hs_['pick_page'])})"]
-    L += [f"- [{G.NAME['es'][x]}]({url('es', G.SLUG['es'][x])})" for x in ("deps", "kids", "where", "ferry")]
+    L += [f"- [{G.NAME['es'][x]}]({url('es', G.SLUG['es'][x])})" for x in ("deps", "kids", "where", "ferry", "weather")]
     L += ["", "## Pickup time by hotel (hotel pickup time for each departure: " + " / ".join(d.split(" · ")[0] for d in DEP_LABELS) + ")"]
     for disp, (n, z, tm) in top:
         ts = " / ".join(x or "—" for x in tm)
@@ -123,7 +123,7 @@ def build():
         d = t["dir"]
         other = "es" if lang == "en" else "en"
         lk_all = [(t["price"], t["price_h1"]), (h["day_page"], h["nav_day"]), (h["pick_page"], h["nav_pick"])] + \
-                 [(G.SLUG[lang][x], G.NAME[lang][x]) for x in ("deps", "kids", "where", "ferry")] + \
+                 [(G.SLUG[lang][x], G.NAME[lang][x]) for x in ("deps", "kids", "where", "ferry", "weather")] + \
                  [(t["how"], t["how_h1"]), (POL.SLUG[lang]["about"], POL.NAME[lang]["about"]), (POL.SLUG[lang]["cancel"], POL.NAME[lang]["cancel"])]
         fmt = {"brand": B.BRAND, "legal": B.LEGAL, "email": B.EMAIL}
 

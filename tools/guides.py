@@ -3,19 +3,25 @@
 - qué salida elegir (5 salidas, muelle y rango de recogida por zona, datos de Wellet)
 - dónde reservar (qué revisar antes de pagar)
 - catamarán o ferry (qué incluye cada uno, sin precios de terceros)
+- mal tiempo (Capitanía cierra el puerto → otra fecha o reembolso; política de 24 h)
 """
 UPD = {"en": "Updated November 28, 2026", "es": "Actualizado el 28 de noviembre de 2026"}
+UPD_W = {"en": "Updated December 1, 2026", "es": "Actualizado el 1 de diciembre de 2026"}  # guía mal tiempo (PR #9, pasada a tools 1-dic)
 SLUG = {
     "en": {"kids": "isla-mujeres-catamaran-with-kids.html", "deps": "isla-mujeres-catamaran-departure-times.html",
-           "where": "where-to-book-isla-mujeres-catamaran.html", "ferry": "isla-mujeres-catamaran-or-ferry.html"},
+           "where": "where-to-book-isla-mujeres-catamaran.html", "ferry": "isla-mujeres-catamaran-or-ferry.html",
+           "weather": "isla-mujeres-catamaran-bad-weather.html"},
     "es": {"kids": "catamaran-isla-mujeres-con-ninos.html", "deps": "horarios-catamaran-isla-mujeres.html",
-           "where": "donde-reservar-catamaran-isla-mujeres.html", "ferry": "catamaran-o-ferry-isla-mujeres.html"},
+           "where": "donde-reservar-catamaran-isla-mujeres.html", "ferry": "catamaran-o-ferry-isla-mujeres.html",
+           "weather": "catamaran-isla-mujeres-mal-tiempo.html"},
 }
 NAME = {
     "en": {"kids": "Isla Mujeres catamaran with kids: price by age", "deps": "Departure times and which one to choose",
-           "where": "Where to book the Isla Mujeres catamaran", "ferry": "Catamaran tour or ferry to Isla Mujeres?"},
+           "where": "Where to book the Isla Mujeres catamaran", "ferry": "Catamaran tour or ferry to Isla Mujeres?",
+           "weather": "Isla Mujeres catamaran and bad weather: what happens"},
     "es": {"kids": "Catamarán a Isla Mujeres con niños: precio por edad", "deps": "Horarios de salida y cuál elegir",
-           "where": "Dónde reservar el catamarán a Isla Mujeres", "ferry": "¿Tour en catamarán o ferry a Isla Mujeres?"},
+           "where": "Dónde reservar el catamarán a Isla Mujeres", "ferry": "¿Tour en catamarán o ferry a Isla Mujeres?",
+           "weather": "Catamarán a Isla Mujeres con mal tiempo: qué pasa"},
 }
 
 
@@ -48,6 +54,16 @@ def pages(lang, brand, adult, child, dep_labels, zone_dep_ranges, links):
                        f"<p>Sí. La recogida en tu hotel de Playa del Carmen está incluida en el mismo precio de ${adult} por adulto.</p>"
                        f"<p>Para la salida de {dep_short[0]} la van pasa entre {pdc[0]}; para la de {dep_short[-1]}, entre {pdc[-1]}.</p>"
                        f"<p>Escribe tu hotel en el formulario para ver tu hora exacta de recogida antes de pagar.</p>")
+    weather = {
+        "en": f"""<p class="hint">{UPD_W['en']}</p><p class="lead-d"><b>Whether the catamaran sails is decided by the port authority (Capitanía de Puerto).</b> If the port closes for weather, you choose a <b>new date or a full refund</b> to your card. Before that, you can cancel free or change your date or departure up to 24 hours before. The tour is ${adult} per adult with hotel pickup.</p>
+<h2>What happens in each case</h2>{_t([["The port closes for weather", "New date or 100% refund, your choice"], ["You cancel 24 h or more before", "100% refund to the same card"], ["You change date or departure 24 h or more before", "Free, subject to availability"], ["Less than 24 h before, or no-show", "No refund"]], ["", "What you get"])}
+<h2>How to plan around the weather</h2>{_ul(["<b>Book Isla Mujeres early in your stay.</b> If the port closes, you still have days left for a new date.", "<b>Check the forecast 2 days before.</b> Cancelling or moving the date is free until 24 hours before your departure.", f"<b>Pick the departure that fits:</b> there are 5 a day ({', '.join(dep_short)}) and every one gives 2.5 hours on the island.", "<b>Refunds go back through Stripe</b> to the same card or wallet; banks usually show them in 5 to 10 business days."])}
+<p>To cancel or change, email info@excursionscancun.net with your booking reference. The 24 hours count from when we receive your written request. Full <a href="{links['cancel']}">cancellation policy</a>.</p>""",
+        "es": f"""<p class="hint">{UPD_W['es']}</p><p class="lead-d"><b>Si el catamarán sale o no lo decide Capitanía de Puerto.</b> Si cierra el puerto por clima, eliges <b>otra fecha o el reembolso completo</b> a tu tarjeta. Antes de eso, puedes cancelar gratis o cambiar fecha o salida hasta 24 horas antes. El tour cuesta ${adult} por adulto con recogida en tu hotel.</p>
+<h2>Qué pasa en cada caso</h2>{_t([["Capitanía cierra el puerto por clima", "Otra fecha o reembolso del 100 %, tú eliges"], ["Cancelas con 24 h o más", "Reembolso del 100 % a la misma tarjeta"], ["Cambias fecha o salida con 24 h o más", "Gratis, según disponibilidad"], ["Menos de 24 h antes, o no te presentas", "Sin reembolso"]], ["", "Lo que recibes"])}
+<h2>Cómo planear según el clima</h2>{_ul(["<b>Reserva Isla Mujeres al inicio de tu viaje.</b> Si cierran el puerto, todavía te quedan días para otra fecha.", "<b>Mira el pronóstico 2 días antes.</b> Cancelar o mover la fecha es gratis hasta 24 horas antes de tu salida.", f"<b>Elige la salida que te convenga:</b> hay 5 al día ({', '.join(dep_short)}) y todas dan 2.5 horas en la isla.", "<b>El reembolso vuelve por Stripe</b> a la misma tarjeta o billetera; el banco suele mostrarlo en 5 a 10 días hábiles."])}
+<p>Para cancelar o cambiar, escribe a info@excursionscancun.net con tu número de reserva. Las 24 horas cuentan desde que recibimos tu solicitud por escrito. <a href="{links['cancel']}">Política de cancelación</a> completa.</p>""",
+    }[lang]
     if lang == "en":
         kids = up + f"""<p class="lead-d"><b>Children 0–4 ride free, children 5–11 pay ${child} and from age 12 they pay the adult price of ${adult}.</b> Hotel pickup, the catamaran, the open bar, box lunch and snorkel gear are included. Snorkeling is for ages 10 to 60; younger kids stay on board or enjoy the island.</p>
 <h2>Price by age</h2>{_t([["0–4", "Free"], ["5–11", f"${child}"], ["12 and up", f"${adult}"]], ["Age", "Price"])}
@@ -69,7 +85,8 @@ def pages(lang, brand, adult, child, dep_labels, zone_dep_ranges, links):
         return {"kids": (f"Isla Mujeres catamaran with kids: price by age (0–4 free) | {brand}", f"Kids 0–4 free, 5–11 ${child}, 12+ ${adult}. Family totals, snorkel age and tips for the Isla Mujeres catamaran from Cancún.", f"<h1>{NAME['en']['kids']}</h1>{kids}"),
                 "deps": (f"Isla Mujeres catamaran departure times and pickup by area | {brand}", "5 departures a day from Punta Norte and Las Perlas, with the hotel pickup range by area for each one.", f"<h1>Isla Mujeres catamaran: {NAME['en']['deps'].lower()}</h1>{deps}"),
                 "where": (f"Where to book the Isla Mujeres catamaran (what to check) | {brand}", f"What to check before booking the Isla Mujeres catamaran from Cancún: pickup, what is included, cancellation and payment. ${adult} per adult.", f"<h1>{NAME['en']['where']}</h1>{where}"),
-                "ferry": (f"Isla Mujeres: catamaran tour or ferry? | {brand}", "Ferry vs catamaran tour to Isla Mujeres from Cancún: pickup, drinks, lunch, snorkel and time on the island compared.", f"<h1>{NAME['en']['ferry']}</h1>{ferry}")}
+                "ferry": (f"Isla Mujeres: catamaran tour or ferry? | {brand}", "Ferry vs catamaran tour to Isla Mujeres from Cancún: pickup, drinks, lunch, snorkel and time on the island compared.", f"<h1>{NAME['en']['ferry']}</h1>{ferry}"),
+                "weather": (f"Isla Mujeres catamaran and bad weather: what happens | {brand}", "If the port authority closes the port, new date or full refund. Free cancellation and free date or departure change up to 24 h before. How to plan your Isla Mujeres day around the weather.", f"<h1>{NAME['en']['weather']}</h1>{weather}")}
     kids = up + f"""<p class="lead-d"><b>Los niños de 0 a 4 años van gratis, de 5 a 11 pagan ${child} y desde los 12 pagan el precio de adulto, ${adult}.</b> Incluye recogida en tu hotel, el catamarán, la barra libre, el box lunch y el equipo de snorkel. El snorkel es para edades de 10 a 60; los más pequeños se quedan en el barco o disfrutan la isla.</p>
 <h2>Precio por edad</h2>{_t([["0 a 4", "Gratis"], ["5 a 11", f"${child}"], ["12 o más", f"${adult}"]], ["Edad", "Precio"])}
 <h2>Cuánto paga una familia en total</h2>{_t([[(f"{a} adulto{'s' if a > 1 else ''}" + (f" + {c} niño{'s' if c > 1 else ''} (5 a 11)" if c else "")), f"<b>${tot(a, c)}</b>"] for a, c in fam], ["Grupo", "Total"])}
@@ -90,4 +107,5 @@ def pages(lang, brand, adult, child, dep_labels, zone_dep_ranges, links):
     return {"kids": (f"Catamarán a Isla Mujeres con niños: precio por edad (0 a 4 gratis) | {brand}", f"Niños de 0 a 4 gratis, de 5 a 11 ${child}, 12+ ${adult}. Totales por familia, edad para snorkel y consejos para el catamarán a Isla Mujeres desde Cancún.", f"<h1>{NAME['es']['kids']}</h1>{kids}"),
             "deps": (f"Horarios del catamarán a Isla Mujeres y recogida por zona | {brand}", "5 salidas al día desde Punta Norte y Las Perlas, con el rango de recogida por zona para cada una.", f"<h1>Catamarán a Isla Mujeres: {NAME['es']['deps'].lower()}</h1>{deps}"),
             "where": (f"Dónde reservar el catamarán a Isla Mujeres (qué revisar) | {brand}", f"Qué revisar antes de reservar el catamarán a Isla Mujeres desde Cancún: recogida, qué incluye, cancelación y pago. ${adult} por adulto.", f"<h1>{NAME['es']['where']}</h1>{where}"),
-            "ferry": (f"Isla Mujeres: ¿tour en catamarán o ferry? | {brand}", "Ferry o tour en catamarán a Isla Mujeres desde Cancún: recogida, bebidas, comida, snorkel y tiempo en la isla comparados.", f"<h1>{NAME['es']['ferry']}</h1>{ferry}")}
+            "ferry": (f"Isla Mujeres: ¿tour en catamarán o ferry? | {brand}", "Ferry o tour en catamarán a Isla Mujeres desde Cancún: recogida, bebidas, comida, snorkel y tiempo en la isla comparados.", f"<h1>{NAME['es']['ferry']}</h1>{ferry}"),
+            "weather": (f"Catamarán a Isla Mujeres con mal tiempo: qué pasa | {brand}", "Si Capitanía de Puerto cierra el puerto, otra fecha o reembolso completo. Cancelación y cambio de fecha o salida gratis hasta 24 h antes. Cómo planear tu día en Isla Mujeres según el clima.", f"<h1>{NAME['es']['weather']}</h1>{weather}")}

@@ -16,7 +16,7 @@ import guides as G
 import art as AR
 
 ROOT = B.ROOT
-V = "c1130l"
+V = "c1202m"  # app.js con "Envíame esta reserva por correo" (PR #12/#13)
 DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
 DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
 ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",
@@ -99,10 +99,10 @@ def llms_txt(hs, top):
          f"- Contact: {B.EMAIL} · WhatsApp +{B.WHATSAPP}", "",
          "## Pages (English)", f"- [Tour and booking]({url('en', 'index.html')})", f"- [Price]({url('en', en['price'])})",
          f"- [Pickup time by hotel]({url('en', he['pick_page'])})", f"- [How the day works]({url('en', he['day_page'])})"]
-    L += [f"- [{G.NAME['en'][x]}]({url('en', G.SLUG['en'][x])})" for x in ("deps", "kids", "where", "ferry", "weather")]
+    L += [f"- [{G.LLMS_NAME['en'].get(x, G.NAME['en'][x])}]({url('en', G.SLUG['en'][x])})" for x in G.KEYS]
     L += [f"- [How to book and pay]({url('en', en['how'])})", "", "## Páginas (español)", f"- [Tour y reserva]({url('es', 'index.html')})",
           f"- [Precio]({url('es', es['price'])})", f"- [Hora de recogida por hotel]({url('es', hs_['pick_page'])})"]
-    L += [f"- [{G.NAME['es'][x]}]({url('es', G.SLUG['es'][x])})" for x in ("deps", "kids", "where", "ferry", "weather")]
+    L += [f"- [{G.LLMS_NAME['es'].get(x, G.NAME['es'][x])}]({url('es', G.SLUG['es'][x])})" for x in G.KEYS]
     L += ["", "## Pickup time by hotel (hotel pickup time for each departure: " + " / ".join(d.split(" · ")[0] for d in DEP_LABELS) + ")"]
     for disp, (n, z, tm) in top:
         ts = " / ".join(x or "—" for x in tm)
@@ -122,15 +122,15 @@ def build():
         t, h, k = B.T[lang], B.H[lang], c["k"][lang]
         d = t["dir"]
         other = "es" if lang == "en" else "en"
-        lk_all = [(t["price"], t["price_h1"]), (h["day_page"], h["nav_day"]), (h["pick_page"], h["nav_pick"])] + \
+        lk_all = [(G.SLUG[lang]["tomorrow"], G.NAME[lang]["tomorrow"]), (t["price"], t["price_h1"]), (h["day_page"], h["nav_day"]), (h["pick_page"], h["nav_pick"])] + \
                  [(G.SLUG[lang][x], G.NAME[lang][x]) for x in ("deps", "kids", "where", "ferry", "weather")] + \
                  [(t["how"], t["how_h1"]), (POL.SLUG[lang]["about"], POL.NAME[lang]["about"]), (POL.SLUG[lang]["cancel"], POL.NAME[lang]["cancel"])]
         fmt = {"brand": B.BRAND, "legal": B.LEGAL, "email": B.EMAIL}
 
-        def A(key, fn, lang=lang, k=k, lk_all=lk_all, fmt=fmt):
+        def A(key, fn, lang=lang, k=k, lk_all=lk_all, fmt=fmt, faq_x=(), final=None):
             kick, crumb, idx = AR.META[lang][key]
-            faq = [k["faq"][i] for i in idx] + [(q.format(**fmt), a.format(**fmt)) for q, a in AR.FAQ[lang].get(key, [])]
-            return {"kick": kick, "crumb": crumb, "more": [x for x in lk_all if x[0] != fn], "faq": faq}
+            faq = [k["faq"][i] for i in idx] + [(q.format(**fmt), a.format(**fmt)) for q, a in AR.FAQ[lang].get(key, [])] + list(faq_x)
+            return {"kick": kick, "crumb": crumb, "more": [x for x in lk_all if x[0] != fn], "faq": faq, "final": final}
         # tour (portada)
         ld = [c["agency"], trip_ld(c, lang, "index.html", "Isla Mujeres Full Experience"), faq_ld(k["faq"])]
         write(d + "index.html", P.tour_page(c, lang, "index.html", "index.html", t["title"], t["desc"], ld))
@@ -192,7 +192,8 @@ def build():
         zdr = [(zname(z, lang), [rng([tm[i] for tm in by_z[z]]) for i in range(5)]) for z in ZONE_ORDER if z in by_z]
         lk = {"pick": h["pick_page"], "day": h["day_page"], "price": t["price"], "cancel": POL.SLUG[lang]["cancel"], "about": POL.SLUG[lang]["about"]}
         for key, (gtitle, gdesc, gbody) in G.pages(lang, B.BRAND, B.ADULT, B.CHILD, DEP_LABELS, zdr, lk).items():
-            write(d + G.SLUG[lang][key], P.plain_page(c, lang, G.SLUG[lang][key], G.SLUG[other][key], gtitle, gdesc, gbody + AR.extra(lang, key, B.ADULT, B.CHILD, None), art=A(key, G.SLUG[lang][key])))
+            fx, fin = G.tomorrow_extra(lang, B.ADULT, DEP_LABELS, zdr) if key == "tomorrow" else ((), None)
+            write(d + G.SLUG[lang][key], P.plain_page(c, lang, G.SLUG[lang][key], G.SLUG[other][key], gtitle, gdesc, gbody + AR.extra(lang, key, B.ADULT, B.CHILD, None), art=A(key, G.SLUG[lang][key], faq_x=fx, final=fin)))
             sm.append(url(lang, G.SLUG[lang][key]))
         # políticas (términos, cancelación y reembolso, privacidad, quiénes somos) — requisito de Stripe
         pol = POL.pages(lang, B.BRAND, B.LEGAL, B.EMAIL, B.ADULT, B.CHILD, lambda k: POL.SLUG[lang][k])

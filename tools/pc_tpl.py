@@ -218,7 +218,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items)
     faq_ask = (f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_p"]}</p><a class="btn btn-wa" href="{wa_url}" target="_blank" rel="noopener">{WA_SVG}<span>{k["ask_wa"]}</span></a></div>' if c["wa"] else
                f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_mail"]}</p><a class="btn btn-sea" href="mailto:{c["email"]}">{c["email"]}</a></div>')
-    guides = " · ".join(f'<a href="{d}{p}">{n}</a>' for p, n in [(t["price"], t["price_h1"]), (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"]), (t["how"], t["how_h1"])] + [(G.SLUG[lang][k], G.NAME[lang][k]) for k in ("kids", "deps", "where", "ferry", "weather")])
+    guides = " · ".join(f'<a href="{d}{p}">{n}</a>' for p, n in [(t["price"], t["price_h1"]), (h["pick_page"], h["nav_pick"]), (h["day_page"], h["nav_day"]), (t["how"], t["how_h1"])] + [(G.SLUG[lang][k], G.NAME[lang][k]) for k in ("kids", "deps", "where", "ferry", "weather", "tomorrow")])
     hero_vid = (f'<div class="hero-media" aria-hidden="true"><video class="hv hv-d" data-src="{pre}media/hero_desk.mp4?v={c["v"]}" muted playsinline loop preload="none"></video>'
                 f'<video class="hv hv-m" data-src="{pre}media/hero_mob.mp4?v={c["v"]}" muted playsinline loop preload="none"></video></div>')
     mbar_wa = (f'<a class="btn btn-wa mbar-wa" href="{wa_url}" target="_blank" rel="noopener" aria-label="{k["ask_wa"]}">{WA_SVG}</a>' if c["wa"] else "")
@@ -269,6 +269,6 @@ def plain_page(c, lang, fn, ofn, title, desc, body, ld=None, noindex=False, art=
         ld = ld + [{"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in art["faq"]]}]
     out = head(c, lang, fn, ofn, title, desc, ld, noindex).replace("<body>", '<body class="art-pg">', 1) + header(c, lang, ofn)
     if art is not None:  # plantilla de artículo de Punta Cana
-        return out + '<main id="main">' + AR.wrap(lang, d, body, art.get("kick", ""), art.get("crumb", ""), art.get("more"), art.get("faq"), c["adult"]) + "</main>" + footer(c, lang, ofn)
+        return out + '<main id="main">' + AR.wrap(lang, d, body, art.get("kick", ""), art.get("crumb", ""), art.get("more"), art.get("faq"), c["adult"], art.get("final")) + "</main>" + footer(c, lang, ofn)
     out += f"""<main id="main"><div class="wrap narrow page">{body}<p class="pg-cta"><a class="btn btn-sea btn-lg" href="{d}index.html#bk-side">{t['book']} · ${c['adult']}</a> <a href="{d}index.html">{t['back']}</a></p></div></main>"""
     return out + footer(c, lang, ofn)

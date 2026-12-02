@@ -4,25 +4,62 @@
 - dónde reservar (qué revisar antes de pagar)
 - catamarán o ferry (qué incluye cada uno, sin precios de terceros)
 - mal tiempo (Capitanía cierra el puerto → otra fecha o reembolso; política de 24 h)
+- para mañana (PR #11 hecho a mano el 2-dic, pasado a tools el 2-dic para que no se pierda al regenerar)
 """
+import re
+
 UPD = {"en": "Updated November 28, 2026", "es": "Actualizado el 28 de noviembre de 2026"}
+UPD_T = {"en": "Updated December 2, 2026", "es": "Actualizado el 2 de diciembre de 2026"}  # guía para mañana (PR #11)
 UPD_W = {"en": "Updated December 1, 2026", "es": "Actualizado el 1 de diciembre de 2026"}  # guía mal tiempo (PR #9, pasada a tools 1-dic)
 SLUG = {
     "en": {"kids": "isla-mujeres-catamaran-with-kids.html", "deps": "isla-mujeres-catamaran-departure-times.html",
            "where": "where-to-book-isla-mujeres-catamaran.html", "ferry": "isla-mujeres-catamaran-or-ferry.html",
-           "weather": "isla-mujeres-catamaran-bad-weather.html"},
+           "weather": "isla-mujeres-catamaran-bad-weather.html", "tomorrow": "isla-mujeres-catamaran-tomorrow.html"},
     "es": {"kids": "catamaran-isla-mujeres-con-ninos.html", "deps": "horarios-catamaran-isla-mujeres.html",
            "where": "donde-reservar-catamaran-isla-mujeres.html", "ferry": "catamaran-o-ferry-isla-mujeres.html",
-           "weather": "catamaran-isla-mujeres-mal-tiempo.html"},
+           "weather": "catamaran-isla-mujeres-mal-tiempo.html", "tomorrow": "catamaran-isla-mujeres-manana.html"},
 }
 NAME = {
     "en": {"kids": "Isla Mujeres catamaran with kids: price by age", "deps": "Departure times and which one to choose",
            "where": "Where to book the Isla Mujeres catamaran", "ferry": "Catamaran tour or ferry to Isla Mujeres?",
-           "weather": "Isla Mujeres catamaran and bad weather: what happens"},
+           "weather": "Isla Mujeres catamaran and bad weather: what happens", "tomorrow": "Isla Mujeres catamaran tomorrow: book tonight"},
     "es": {"kids": "Catamarán a Isla Mujeres con niños: precio por edad", "deps": "Horarios de salida y cuál elegir",
            "where": "Dónde reservar el catamarán a Isla Mujeres", "ferry": "¿Tour en catamarán o ferry a Isla Mujeres?",
-           "weather": "Catamarán a Isla Mujeres con mal tiempo: qué pasa"},
+           "weather": "Catamarán a Isla Mujeres con mal tiempo: qué pasa", "tomorrow": "Catamarán a Isla Mujeres mañana: reserva hoy"},
 }
+
+# llms.txt: nombre más largo para la guía de mañana
+LLMS_NAME = {"en": {"tomorrow": "Isla Mujeres catamaran tomorrow: book tonight, pickup by area"},
+             "es": {"tomorrow": "Catamarán a Isla Mujeres mañana: reserva hoy, recogida por zona"}}
+# orden de guías en listas (portada, hoteles, llms.txt)
+KEYS = ("deps", "kids", "where", "ferry", "weather", "tomorrow")
+TOM_ZONES = {"en": ("Cancún Hotel Zone", "Playa Mujeres", "Playa del Carmen"), "es": ("Zona Hotelera de Cancún", "Playa Mujeres", "Playa del Carmen")}
+WA_NUM = "13072426393"
+
+
+def tomorrow_extra(lang, adult, dep_labels, zone_dep_ranges):
+    """Botón y bloque final propios de la guía de mañana + preguntas con la hora real de la Zona Hotelera."""
+    dep_short = [d.split(" · ")[0] for d in dep_labels]
+    hz = dict(zone_dep_ranges).get(TOM_ZONES[lang][0])
+    if lang == "en":
+        hz_a = ", ".join(f"{t} for {'the ' if i == 0 else ''}{d}{' departure' if i == 0 else ''}" for i, (d, t) in enumerate(zip(dep_short, hz))) if hz else ""
+        hz_a = re.sub(r", ([^,]*)$", r" and \1", hz_a)
+        faq = [("Can I book the Isla Mujeres catamaran for tomorrow?", f"Yes. Book online tonight, choose \"Tomorrow\" and your departure ({', '.join(dep_short[:-1])} or {dep_short[-1]}). The ticket arrives by email as soon as you pay."),
+               ("What time is pickup from the Cancún Hotel Zone tomorrow?", f"About {hz_a}. Your exact time shows when you type your hotel."),
+               ("How much is it?", f"${adult} per adult and $69 per child 5 to 11; children 0 to 4 free. Hotel pickup, open bar, box lunch, snorkel gear and the dock fee are included."),
+               ("Can I book for today?", f"Message us on WhatsApp at +1 307 242 6393 and we check with the operator before you pay.")]
+        final = ("Going tomorrow?", "You see your pickup time and the total before paying.", f"Book for tomorrow · ${adult}",
+                 f"https://wa.me/{WA_NUM}?text=Hi%21%20We%20want%20the%20Isla%20Mujeres%20catamaran%20for%20tomorrow.%20Our%20hotel%20is%20", "Ask on WhatsApp")
+    else:
+        hz_a = ", ".join(f"{t} para la{' salida de' if i == 0 else ' de'} {d}" for i, (d, t) in enumerate(zip(dep_short, hz))) if hz else ""
+        hz_a = re.sub(r", ([^,]*)$", r" y \1", hz_a)
+        faq = [("¿Puedo reservar el catamarán a Isla Mujeres para mañana?", f"Sí. Reserva hoy en línea, elige \"Mañana\" y tu salida ({', '.join(dep_short[:-1])} o {dep_short[-1]}). El ticket llega por correo al pagar."),
+               ("¿A qué hora recogen en la Zona Hotelera de Cancún mañana?", f"Cerca de las {hz_a}. Tu hora exacta aparece al escribir tu hotel."),
+               ("¿Cuánto cuesta?", f"${adult} por adulto y $69 por niño de 5 a 11; de 0 a 4 gratis. Incluye recogida en tu hotel, barra libre, box lunch, equipo de snorkel y cargo de muelle."),
+               ("¿Puedo reservar para hoy?", "Escríbenos por WhatsApp al +1 307 242 6393 y lo consultamos con el operador antes de que pagues.")]
+        final = ("¿Vas mañana?", "Ves tu hora de recogida y el total antes de pagar.", f"Reservar para mañana · ${adult}",
+                 f"https://wa.me/{WA_NUM}?text=%C2%A1Hola%21%20Queremos%20el%20catamar%C3%A1n%20a%20Isla%20Mujeres%20para%20ma%C3%B1ana.%20Nuestro%20hotel%20es%20", "Pregunta por WhatsApp")
+    return faq, final
 
 
 def _t(rows, head):
@@ -64,6 +101,11 @@ def pages(lang, brand, adult, child, dep_labels, zone_dep_ranges, links):
 <h2>Cómo planear según el clima</h2>{_ul(["<b>Reserva Isla Mujeres al inicio de tu viaje.</b> Si cierran el puerto, todavía te quedan días para otra fecha.", "<b>Mira el pronóstico 2 días antes.</b> Cancelar o mover la fecha es gratis hasta 24 horas antes de tu salida.", f"<b>Elige la salida que te convenga:</b> hay 5 al día ({', '.join(dep_short)}) y todas dan 2.5 horas en la isla.", "<b>El reembolso vuelve por Stripe</b> a la misma tarjeta o billetera; el banco suele mostrarlo en 5 a 10 días hábiles."])}
 <p>Para cancelar o cambiar, escribe a info@excursionscancun.net con tu número de reserva. Las 24 horas cuentan desde que recibimos tu solicitud por escrito. <a href="{links['cancel']}">Política de cancelación</a> completa.</p>""",
     }[lang]
+    tz = [r for r in zone_tbl_rows if r[0] in TOM_ZONES[lang]]
+    tomorrow = {
+        "en": f"""<p class="hint">{UPD_T['en']}</p><p class="lead-d"><b>Yes, you can still book the Isla Mujeres catamaran for tomorrow.</b> Choose "Tomorrow" and your departure, type your hotel to see your pickup time, and pay online. Your ticket arrives by email as soon as you pay. ${adult} per adult and ${child} per child 5–11 (0–4 free), with hotel pickup, open bar, box lunch, snorkel gear and the dock fee included.</p><h2>Tomorrow's departures and pickup by area</h2><p>Ranges are the earliest and latest hotel pickup in each area (operator data, November 2026). Your exact time shows when you type your hotel in the booking form. Be in the lobby 10 minutes before.</p>{_t(tz, ["Area"] + dep_short)}<p>Every hotel and its time: <a href="{links['pick']}">pickup by hotel</a>.</p><h2>For today</h2><p>To go today, message us on WhatsApp at +1 307 242 6393 and we check with the operator if a later departure still has room before you pay.</p><h2>What to bring tomorrow</h2><p>Swimsuit, sunscreen, a hat, a towel and some cash for the optional IXI beach club ($5), photos and tips. Everything else is included.</p><h2>Changes and cancellation</h2><p>Free cancellation or date change up to 24 hours before your departure. If the port authority closes the port for weather, you choose a new date or a full refund.</p>""",
+        "es": f"""<p class="hint">{UPD_T['es']}</p><p class="lead-d"><b>Sí, todavía puedes reservar el catamarán a Isla Mujeres para mañana.</b> Elige "Mañana" y tu salida, escribe tu hotel para ver tu hora de recogida y paga en línea. El ticket te llega por correo al pagar. ${adult} por adulto y ${child} por niño de 5 a 11 (0 a 4 gratis), con recogida en tu hotel, barra libre, box lunch, equipo de snorkel y cargo de muelle incluidos.</p><h2>Salidas de mañana y recogida por zona</h2><p>Los rangos son la primera y la última recogida de hotel en cada zona (datos del operador, noviembre de 2026). Tu hora exacta aparece al escribir tu hotel en el formulario. Espera en el lobby 10 minutos antes.</p>{_t(tz, ["Zona"] + dep_short)}<p>Cada hotel y su hora: <a href="{links['pick']}">recogida por hotel</a>.</p><h2>Para hoy</h2><p>Para ir hoy, escríbenos por WhatsApp al +1 307 242 6393 y consultamos con el operador si una salida más tarde todavía tiene lugar antes de que pagues.</p><h2>Qué llevar mañana</h2><p>Traje de baño, protector solar, gorra, toalla y algo de efectivo para el club de playa IXI ($5, opcional), fotos y propinas. Lo demás está incluido.</p><h2>Cambios y cancelación</h2><p>Cancelación o cambio de fecha gratis hasta 24 horas antes de tu salida. Si Capitanía de Puerto cierra el puerto por clima, eliges otra fecha o el reembolso completo.</p>""",
+    }[lang]
     if lang == "en":
         kids = up + f"""<p class="lead-d"><b>Children 0–4 ride free, children 5–11 pay ${child} and from age 12 they pay the adult price of ${adult}.</b> Hotel pickup, the catamaran, the open bar, box lunch and snorkel gear are included. Snorkeling is for ages 10 to 60; younger kids stay on board or enjoy the island.</p>
 <h2>Price by age</h2>{_t([["0–4", "Free"], ["5–11", f"${child}"], ["12 and up", f"${adult}"]], ["Age", "Price"])}
@@ -86,7 +128,8 @@ def pages(lang, brand, adult, child, dep_labels, zone_dep_ranges, links):
                 "deps": (f"Isla Mujeres catamaran departure times and pickup by area | {brand}", "5 departures a day from Punta Norte and Las Perlas, with the hotel pickup range by area for each one.", f"<h1>Isla Mujeres catamaran: {NAME['en']['deps'].lower()}</h1>{deps}"),
                 "where": (f"Where to book the Isla Mujeres catamaran (what to check) | {brand}", f"What to check before booking the Isla Mujeres catamaran from Cancún: pickup, what is included, cancellation and payment. ${adult} per adult.", f"<h1>{NAME['en']['where']}</h1>{where}"),
                 "ferry": (f"Isla Mujeres: catamaran tour or ferry? | {brand}", "Ferry vs catamaran tour to Isla Mujeres from Cancún: pickup, drinks, lunch, snorkel and time on the island compared.", f"<h1>{NAME['en']['ferry']}</h1>{ferry}"),
-                "weather": (f"Isla Mujeres catamaran and bad weather: what happens | {brand}", "If the port authority closes the port, new date or full refund. Free cancellation and free date or departure change up to 24 h before. How to plan your Isla Mujeres day around the weather.", f"<h1>{NAME['en']['weather']}</h1>{weather}")}
+                "weather": (f"Isla Mujeres catamaran and bad weather: what happens | {brand}", "If the port authority closes the port, new date or full refund. Free cancellation and free date or departure change up to 24 h before. How to plan your Isla Mujeres day around the weather.", f"<h1>{NAME['en']['weather']}</h1>{weather}"),
+                "tomorrow": (f"Isla Mujeres catamaran tomorrow from Cancún: book tonight | {brand}", f"Book tonight for tomorrow: ${adult} per adult, ${child} kids 5–11, hotel pickup in Cancún, Playa Mujeres and Playa del Carmen, 5 departures. Ticket by email when you pay.", f"<h1>Isla Mujeres catamaran tomorrow from Cancún</h1>{tomorrow}")}
     kids = up + f"""<p class="lead-d"><b>Los niños de 0 a 4 años van gratis, de 5 a 11 pagan ${child} y desde los 12 pagan el precio de adulto, ${adult}.</b> Incluye recogida en tu hotel, el catamarán, la barra libre, el box lunch y el equipo de snorkel. El snorkel es para edades de 10 a 60; los más pequeños se quedan en el barco o disfrutan la isla.</p>
 <h2>Precio por edad</h2>{_t([["0 a 4", "Gratis"], ["5 a 11", f"${child}"], ["12 o más", f"${adult}"]], ["Edad", "Precio"])}
 <h2>Cuánto paga una familia en total</h2>{_t([[(f"{a} adulto{'s' if a > 1 else ''}" + (f" + {c} niño{'s' if c > 1 else ''} (5 a 11)" if c else "")), f"<b>${tot(a, c)}</b>"] for a, c in fam], ["Grupo", "Total"])}
@@ -108,4 +151,5 @@ def pages(lang, brand, adult, child, dep_labels, zone_dep_ranges, links):
             "deps": (f"Horarios del catamarán a Isla Mujeres y recogida por zona | {brand}", "5 salidas al día desde Punta Norte y Las Perlas, con el rango de recogida por zona para cada una.", f"<h1>Catamarán a Isla Mujeres: {NAME['es']['deps'].lower()}</h1>{deps}"),
             "where": (f"Dónde reservar el catamarán a Isla Mujeres (qué revisar) | {brand}", f"Qué revisar antes de reservar el catamarán a Isla Mujeres desde Cancún: recogida, qué incluye, cancelación y pago. ${adult} por adulto.", f"<h1>{NAME['es']['where']}</h1>{where}"),
             "ferry": (f"Isla Mujeres: ¿tour en catamarán o ferry? | {brand}", "Ferry o tour en catamarán a Isla Mujeres desde Cancún: recogida, bebidas, comida, snorkel y tiempo en la isla comparados.", f"<h1>{NAME['es']['ferry']}</h1>{ferry}"),
-            "weather": (f"Catamarán a Isla Mujeres con mal tiempo: qué pasa | {brand}", "Si Capitanía de Puerto cierra el puerto, otra fecha o reembolso completo. Cancelación y cambio de fecha o salida gratis hasta 24 h antes. Cómo planear tu día en Isla Mujeres según el clima.", f"<h1>{NAME['es']['weather']}</h1>{weather}")}
+            "weather": (f"Catamarán a Isla Mujeres con mal tiempo: qué pasa | {brand}", "Si Capitanía de Puerto cierra el puerto, otra fecha o reembolso completo. Cancelación y cambio de fecha o salida gratis hasta 24 h antes. Cómo planear tu día en Isla Mujeres según el clima.", f"<h1>{NAME['es']['weather']}</h1>{weather}"),
+            "tomorrow": (f"Catamarán a Isla Mujeres mañana desde Cancún: reserva hoy | {brand}", f"Reserva hoy para mañana: ${adult} por adulto, ${child} niños de 5 a 11, recogida en Cancún, Playa Mujeres y Playa del Carmen, 5 salidas. Ticket por correo al pagar.", f"<h1>Catamarán a Isla Mujeres mañana desde Cancún</h1>{tomorrow}")}

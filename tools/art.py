@@ -24,7 +24,8 @@ META = {
            "deps": ("Isla Mujeres · departures", "Departure times", [4, 5]),
            "where": ("Isla Mujeres · where to book", "Where to book", [8, 9]),
            "ferry": ("Isla Mujeres · ferry or tour", "Catamaran or ferry", [1, 3]),
-           "weather": ("Isla Mujeres · weather", "Bad weather", [0])},
+           "weather": ("Isla Mujeres · weather", "Bad weather", [0]),
+           "tomorrow": ("Isla Mujeres · tomorrow", "Tomorrow", [])},
     "es": {"price": ("Precio · Isla Mujeres", "Precio", [0, 2, 3, 11]),
            "day": ("Itinerario · Isla Mujeres", "Cómo es el día", [2, 4, 7, 10]),
            "pick": ("Recogida · por hotel", "Recogida por hotel", [5, 6]),
@@ -34,7 +35,8 @@ META = {
            "deps": ("Isla Mujeres · horarios", "Horarios de salida", [4, 5]),
            "where": ("Isla Mujeres · dónde reservar", "Dónde reservar", [8, 9]),
            "ferry": ("Isla Mujeres · ferry o tour", "Catamarán o ferry", [1, 3]),
-           "weather": ("Isla Mujeres · clima", "Mal tiempo", [0])},
+           "weather": ("Isla Mujeres · clima", "Mal tiempo", [0]),
+           "tomorrow": ("Isla Mujeres · mañana", "Mañana", [])},
 }
 
 # preguntas propias de cada página
@@ -114,7 +116,7 @@ def faq_html(items):
     return '<div class="faq">' + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in items) + "</div>"
 
 
-def wrap(lang, d, body, kick, crumb, more, faq, adult):
+def wrap(lang, d, body, kick, crumb, more, faq, adult, final=None):
     """Convierte el cuerpo simple (h1 + lead + secciones) en el artículo de Punta Cana."""
     t = L[lang]
     m = re.match(r"\s*<h1>(.*?)</h1>(.*)\Z", body, re.S)
@@ -128,7 +130,8 @@ def wrap(lang, d, body, kick, crumb, more, faq, adult):
     if mi:
         intro, rest = mi.group(1), mi.group(2)
     rest = rest.replace('class="tbl kv"', 'class="art-tbl"').replace('class="tbl"', 'class="art-tbl"')
-    cta = f'<a class="btn btn-sea btn-lg" href="{d}index.html#bk-side">{"Book Isla Mujeres" if lang == "en" else "Reservar Isla Mujeres"} · ${adult}</a>'
+    cta_txt = final[2] if final else f'{"Book Isla Mujeres" if lang == "en" else "Reservar Isla Mujeres"} · ${adult}'
+    cta = f'<a class="btn btn-sea btn-lg" href="{d}index.html#bk-side">{cta_txt}</a>'
     crumbs = f'<nav class="art-crumb" aria-label="Breadcrumb"><a href="{d}index.html">{t["home"]}</a><span aria-hidden="true">/</span><a href="{d}index.html">{t["isla"]}</a><span aria-hidden="true">/</span><span>{crumb}</span></nav>' if crumb else ""
     out = f'<article class="art"><div class="wrap narrow">{crumbs}'
     out += f'<p class="kick">{kick}</p>' if kick else ""
@@ -141,5 +144,7 @@ def wrap(lang, d, body, kick, crumb, more, faq, adult):
         out += f'<h2>{t["faq"]}</h2>' + faq_html(faq)
     out += f'<p class="art-upd">{upd}</p>' if upd else ""
     out += "</div></article>"
-    out += f'<section class="final"><div class="wrap final-in"><div><h2>{t["ready"]}</h2><p>{t["ready_p"]}</p></div><div class="final-b">{cta.replace("btn-lg", "btn-lg hero-cta")}</div></div></section>'
+    fh, fp = (final[0], final[1]) if final else (t["ready"], t["ready_p"])
+    wa = f'<a class="btn btn-wa btn-lg" href="{final[3]}" target="_blank" rel="noopener"><span>{final[4]}</span></a>' if final else ""
+    out += f'<section class="final"><div class="wrap final-in"><div><h2>{fh}</h2><p>{fp}</p></div><div class="final-b">{cta.replace("btn-lg", "btn-lg hero-cta")}{wa}</div></div></section>'
     return out

@@ -1,4 +1,5 @@
-# Anti-regreso SEO: ninguna URL del sitemap puede tener noindex.
+# Anti-regreso SEO: ninguna URL del sitemap puede tener noindex, y regenerar con tools/site.py no cambia nada
+# (HTML hecho a mano en #9, #11 y #15 se perdía al regenerar).
 name: Check indexables
 on:
   pull_request:
@@ -12,3 +13,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/check_indexables.py
+      - run: python3 tools/check_regen.py

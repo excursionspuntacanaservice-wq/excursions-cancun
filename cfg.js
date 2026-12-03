@@ -1,8 +1,2 @@
 /* Configuración Cancún. checkout vacío = reserva en línea aún no abierta (muestra aviso). whatsapp vacío = se ocultan botones de WhatsApp. */
 window.EIM_CFG={checkout:'https://hook.us2.make.com/qyh4p3c6ntp2osc7w387rtb1g2rcedol',lead:'https://hook.us2.make.com/iddf4mz2bibs6wwzd726jhqi6by6jsrf',walog:'',half:'https://hook.us2.make.com/rtqdidsel0iy1s7m22oftfb7hwu8fgmj',whatsapp:'13072426393',email:'info@excursionscancun.net'};
-
-/* Contador de visitas propio (respaldo de Clarity, 3-dic): 1 aviso por visita real (3 s en pantalla, sin robots), con la fuente. Sin datos personales. */
-(function(){try{var n=navigator;if(n.webdriver||/bot|crawl|spider|slurp|preview|lighthouse|headless/i.test(n.userAgent||''))return;try{if(sessionStorage.getItem('epc_hit'))return;}catch(e){}
-var q=new URLSearchParams(location.search),u=(q.get('utm_source')||'').toLowerCase(),r='';try{r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';}catch(e){}
-if(r===location.hostname.replace(/^www\./,''))r='';var s=/chatgpt|openai/.test(u+r)?'chatgpt':/gclid|gbraid|wbraid/.test(location.search)?'google-ads':/google\./.test(r)?'google':/bing\./.test(r)?'bing':/perplexity/.test(u+r)?'perplexity':/instagram|facebook|fb|ig/.test(u)||/instagram|facebook/.test(r)?'instagram':/pinterest/.test(u+r)?'pinterest':/stripe/.test(r)?'stripe':u?u.slice(0,30):r?r.slice(0,40):'directo';
-setTimeout(function(){if(document.visibilityState==='hidden')return;try{sessionStorage.setItem('epc_hit','1');}catch(e){}var url='https://sofia-bot-0s0d.onrender.com/hit?s='+encodeURIComponent(s);var img=function(){try{(new Image()).src=url+'&g='+Date.now();}catch(e){}};try{fetch(url,{method:'POST',mode:'no-cors',keepalive:true,body:'1'}).catch(img);}catch(e){img();}},3000);}catch(e){}})();

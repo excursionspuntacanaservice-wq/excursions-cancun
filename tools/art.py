@@ -25,7 +25,9 @@ META = {
            "where": ("Isla Mujeres · where to book", "Where to book", [8, 9]),
            "ferry": ("Isla Mujeres · ferry or tour", "Catamaran or ferry", [1, 3]),
            "weather": ("Isla Mujeres · weather", "Bad weather", [0]),
-           "tomorrow": ("Isla Mujeres · tomorrow", "Tomorrow", [])},
+           "tomorrow": ("Isla Mujeres · tomorrow", "Tomorrow", []),
+           "couples": ("Isla Mujeres · couples", "For couples", []),
+           "safe": ("Cancún · booking", "Book safely", [])},
     "es": {"price": ("Precio · Isla Mujeres", "Precio", [0, 2, 3, 11]),
            "day": ("Itinerario · Isla Mujeres", "Cómo es el día", [2, 4, 7, 10]),
            "pick": ("Recogida · por hotel", "Recogida por hotel", [5, 6]),
@@ -36,7 +38,9 @@ META = {
            "where": ("Isla Mujeres · dónde reservar", "Dónde reservar", [8, 9]),
            "ferry": ("Isla Mujeres · ferry o tour", "Catamarán o ferry", [1, 3]),
            "weather": ("Isla Mujeres · clima", "Mal tiempo", [0]),
-           "tomorrow": ("Isla Mujeres · mañana", "Mañana", [])},
+           "tomorrow": ("Isla Mujeres · mañana", "Mañana", []),
+           "couples": ("Isla Mujeres · parejas", "En pareja", []),
+           "safe": ("Cancún · reservas", "Reservar seguro", [])},
 }
 
 # preguntas propias de cada página

@@ -1,0 +1,27 @@
+# Avisa a Bing (IndexNow) de las páginas cambiadas en cada push a main, y de todo el sitemap cada día.
+name: IndexNow
+on:
+  push:
+    branches: [main]
+    paths: ['**.html', 'sitemap.xml']
+  schedule:
+    - cron: '17 11 * * *'   # 7:17 AM RD
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Enviar a IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            FILES=$(git diff --name-only HEAD~1 HEAD -- '*.html' | tr '\n' ' ')
+            if git diff --name-only HEAD~1 HEAD | grep -qx sitemap.xml; then FILES="--all"; fi
+            python3 tools/indexnow.py $FILES
+          else
+            python3 tools/indexnow.py --all
+          fi

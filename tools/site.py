@@ -122,7 +122,7 @@ def build():
         t, h, k = B.T[lang], B.H[lang], c["k"][lang]
         d = t["dir"]
         other = "es" if lang == "en" else "en"
-        lk_all = [(G.SLUG[lang]["tomorrow"], G.NAME[lang]["tomorrow"]), (t["price"], t["price_h1"]), (h["day_page"], h["nav_day"]), (h["pick_page"], h["nav_pick"])] + \
+        lk_all = [(G.SLUG[lang][x], G.NAME[lang][x]) for x in G.EXTRA_KEYS] + [(G.SLUG[lang]["tomorrow"], G.NAME[lang]["tomorrow"]), (t["price"], t["price_h1"]), (h["day_page"], h["nav_day"]), (h["pick_page"], h["nav_pick"])] + \
                  [(G.SLUG[lang][x], G.NAME[lang][x]) for x in ("deps", "kids", "where", "ferry", "weather")] + \
                  [(t["how"], t["how_h1"]), (POL.SLUG[lang]["about"], POL.NAME[lang]["about"]), (POL.SLUG[lang]["cancel"], POL.NAME[lang]["cancel"])]
         fmt = {"brand": B.BRAND, "legal": B.LEGAL, "email": B.EMAIL}
@@ -194,6 +194,9 @@ def build():
         for key, (gtitle, gdesc, gbody) in G.pages(lang, B.BRAND, B.ADULT, B.CHILD, DEP_LABELS, zdr, lk).items():
             fx, fin = G.tomorrow_extra(lang, B.ADULT, DEP_LABELS, zdr) if key == "tomorrow" else ((), None)
             write(d + G.SLUG[lang][key], P.plain_page(c, lang, G.SLUG[lang][key], G.SLUG[other][key], gtitle, gdesc, gbody + AR.extra(lang, key, B.ADULT, B.CHILD, None), art=A(key, G.SLUG[lang][key], faq_x=fx, final=fin)))
+            sm.append(url(lang, G.SLUG[lang][key]))
+        for key, (gtitle, gdesc, gbody, gfaq) in G.extra_pages(lang, B.BRAND, B.ADULT, B.LEGAL, B.EMAIL).items():  # PR #15 pasado a tools
+            write(d + G.SLUG[lang][key], P.plain_page(c, lang, G.SLUG[lang][key], G.SLUG[other][key], gtitle, gdesc, gbody, art=A(key, G.SLUG[lang][key], faq_x=gfaq)))
             sm.append(url(lang, G.SLUG[lang][key]))
         # políticas (términos, cancelación y reembolso, privacidad, quiénes somos) — requisito de Stripe
         pol = POL.pages(lang, B.BRAND, B.LEGAL, B.EMAIL, B.ADULT, B.CHILD, lambda k: POL.SLUG[lang][k])

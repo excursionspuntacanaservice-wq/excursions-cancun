@@ -5,6 +5,7 @@
 - catamarán o ferry (qué incluye cada uno, sin precios de terceros)
 - mal tiempo (Capitanía cierra el puerto → otra fecha o reembolso; política de 24 h)
 - para mañana (PR #11 hecho a mano el 2-dic, pasado a tools el 2-dic para que no se pierda al regenerar)
+- en pareja y reservar sin riesgo (PR #15 hecho a mano el 2-dic, pasado a tools el 3-dic: extra_pages)
 """
 import re
 
@@ -14,25 +15,31 @@ UPD_W = {"en": "Updated December 1, 2026", "es": "Actualizado el 1 de diciembre 
 SLUG = {
     "en": {"kids": "isla-mujeres-catamaran-with-kids.html", "deps": "isla-mujeres-catamaran-departure-times.html",
            "where": "where-to-book-isla-mujeres-catamaran.html", "ferry": "isla-mujeres-catamaran-or-ferry.html",
-           "weather": "isla-mujeres-catamaran-bad-weather.html", "tomorrow": "isla-mujeres-catamaran-tomorrow.html"},
+           "weather": "isla-mujeres-catamaran-bad-weather.html", "tomorrow": "isla-mujeres-catamaran-tomorrow.html",
+           "couples": "isla-mujeres-catamaran-for-couples.html", "safe": "book-cancun-tours-safely.html"},
     "es": {"kids": "catamaran-isla-mujeres-con-ninos.html", "deps": "horarios-catamaran-isla-mujeres.html",
            "where": "donde-reservar-catamaran-isla-mujeres.html", "ferry": "catamaran-o-ferry-isla-mujeres.html",
-           "weather": "catamaran-isla-mujeres-mal-tiempo.html", "tomorrow": "catamaran-isla-mujeres-manana.html"},
+           "weather": "catamaran-isla-mujeres-mal-tiempo.html", "tomorrow": "catamaran-isla-mujeres-manana.html",
+           "couples": "catamaran-isla-mujeres-en-pareja.html", "safe": "reservar-tour-cancun-seguro.html"},
 }
 NAME = {
     "en": {"kids": "Isla Mujeres catamaran with kids: price by age", "deps": "Departure times and which one to choose",
            "where": "Where to book the Isla Mujeres catamaran", "ferry": "Catamaran tour or ferry to Isla Mujeres?",
-           "weather": "Isla Mujeres catamaran and bad weather: what happens", "tomorrow": "Isla Mujeres catamaran tomorrow: book tonight"},
+           "weather": "Isla Mujeres catamaran and bad weather: what happens", "tomorrow": "Isla Mujeres catamaran tomorrow: book tonight",
+           "couples": "Isla Mujeres catamaran for couples", "safe": "How to book a Cancún tour safely online"},
     "es": {"kids": "Catamarán a Isla Mujeres con niños: precio por edad", "deps": "Horarios de salida y cuál elegir",
            "where": "Dónde reservar el catamarán a Isla Mujeres", "ferry": "¿Tour en catamarán o ferry a Isla Mujeres?",
-           "weather": "Catamarán a Isla Mujeres con mal tiempo: qué pasa", "tomorrow": "Catamarán a Isla Mujeres mañana: reserva hoy"},
+           "weather": "Catamarán a Isla Mujeres con mal tiempo: qué pasa", "tomorrow": "Catamarán a Isla Mujeres mañana: reserva hoy",
+           "couples": "Catamarán a Isla Mujeres en pareja", "safe": "Cómo reservar un tour en Cancún sin riesgo"},
 }
 
 # llms.txt: nombre más largo para la guía de mañana
 LLMS_NAME = {"en": {"tomorrow": "Isla Mujeres catamaran tomorrow: book tonight, pickup by area"},
              "es": {"tomorrow": "Catamarán a Isla Mujeres mañana: reserva hoy, recogida por zona"}}
 # orden de guías en listas (portada, hoteles, llms.txt)
-KEYS = ("deps", "kids", "where", "ferry", "weather", "tomorrow")
+KEYS = ("deps", "kids", "where", "ferry", "weather", "tomorrow", "couples", "safe")
+EXTRA_KEYS = ("couples", "safe")  # guías de PR #15 (orden de llms.txt y de "Más guías" igual que lo publicado)
+UPD_C = {"en": "Updated December 2, 2026", "es": "Actualizado el 2 de diciembre de 2026"}
 TOM_ZONES = {"en": ("Cancún Hotel Zone", "Playa Mujeres", "Playa del Carmen"), "es": ("Zona Hotelera de Cancún", "Playa Mujeres", "Playa del Carmen")}
 WA_NUM = "13072426393"
 
@@ -153,3 +160,34 @@ def pages(lang, brand, adult, child, dep_labels, zone_dep_ranges, links):
             "ferry": (f"Isla Mujeres: ¿tour en catamarán o ferry? | {brand}", "Ferry o tour en catamarán a Isla Mujeres desde Cancún: recogida, bebidas, comida, snorkel y tiempo en la isla comparados.", f"<h1>{NAME['es']['ferry']}</h1>{ferry}"),
             "weather": (f"Catamarán a Isla Mujeres con mal tiempo: qué pasa | {brand}", "Si Capitanía de Puerto cierra el puerto, otra fecha o reembolso completo. Cancelación y cambio de fecha o salida gratis hasta 24 h antes. Cómo planear tu día en Isla Mujeres según el clima.", f"<h1>{NAME['es']['weather']}</h1>{weather}"),
             "tomorrow": (f"Catamarán a Isla Mujeres mañana desde Cancún: reserva hoy | {brand}", f"Reserva hoy para mañana: ${adult} por adulto, ${child} niños de 5 a 11, recogida en Cancún, Playa Mujeres y Playa del Carmen, 5 salidas. Ticket por correo al pagar.", f"<h1>Catamarán a Isla Mujeres mañana desde Cancún</h1>{tomorrow}")}
+
+
+def extra_pages(lang, brand, adult, legal, email):
+    """Guías en pareja y reservar sin riesgo (PR #15). Devuelve {clave: (title, desc, body, faq)}."""
+    two = 2 * adult
+    up = f'<p class="hint">{UPD_C[lang]}</p>'
+    if lang == "en":
+        couples = up + f"""<p class="lead-d">For a couple, the Isla Mujeres catamaran from Cancún costs <b>${two} for two</b> (${adult} per adult), with <b>hotel pickup, open bar on board, box lunch, a 25-minute snorkel stop and 2.5 hours free on Isla Mujeres</b>. The dock fee is already included and cancellation is free up to 24 hours before.</p><div class="tbl kv"><table><tr><td>Price for two adults</td><td><b>${two}</b></td></tr><tr><td>Tour length</td><td><b>About 5 hours + hotel ride</b></td></tr><tr><td>Free time on the island</td><td><b>2.5 hours</b></td></tr><tr><td>Cancellation</td><td><b>Free up to 24 h before</b></td></tr></table></div><h2>What you do together</h2><ul class="chk"><li>Sail from Cancún with drinks from the bar on board</li><li>Snorkel together for 25 minutes, gear included</li><li>Spend 2.5 hours free on Isla Mujeres: beach, a walk around town, or the optional IXI beach club ($5 entry)</li><li>Box lunch on board and a bilingual host</li></ul><h2>What is not included</h2><p>Entry to IXI beach club ($5, optional), photos and tips.</p>"""
+        safe = up + f"""<p class="lead-d">To book safely, pay <b>by card on a secure checkout</b>, get a <b>ticket by email</b>, check that <b>cancellation is free</b>, and make sure <b>hotel pickup and the dock fee</b> are in the price, not charged on the day. Avoid paying cash to street sellers.</p><h2>4 checks before you pay</h2><ol><li><b>Card payment on a secure page.</b> With us you pay by card in US dollars on Stripe’s checkout. Any card enabled for international purchases works.</li><li><b>A ticket by email</b> with your date and pickup details.</li><li><b>Free cancellation</b> up to 24 hours before, with a full refund.</li><li><b>No surprise charges.</b> Many tours look cheaper because hotel transport and the $20 dock fee are charged apart. Our ${adult} already includes both.</li></ol><h2>Who is behind it</h2><p>{brand} is operated by {legal}, with email {email}.</p>"""
+        return {
+            "couples": ("Isla Mujeres catamaran for couples: price and what to expect", f"Isla Mujeres catamaran from Cancún for couples: ${two} for two with hotel pickup, open bar, box lunch, snorkel and 2.5 hours free on the island. Free cancellation 24 h.", f"<h1>{NAME['en']['couples']}</h1>{couples}",
+                        [("How much is the Isla Mujeres catamaran for a couple?", f"${two} for two adults (${adult} each), with hotel pickup, open bar on board, box lunch, snorkel gear and the dock fee included."),
+                         ("How long is the tour?", "About 5 hours, with 2.5 hours free on Isla Mujeres, plus the ride from and back to your hotel."),
+                         ("Can we cancel if plans change?", "Yes. Cancellation is free up to 24 hours before, with a full refund.")]),
+            "safe": ("How to book a Cancún tour safely online (2026)", "How to book a Cancún tour online without risk: card payment on Stripe, ticket by email, free cancellation up to 24 hours, hotel pickup and dock fee included in the price.", "<h1>How to book a Cancún tour safely</h1>" + safe,
+                     [("Is it safe to book a Cancún tour online?", f"Yes, if you pay by card on a secure checkout, get a ticket by email and have free cancellation. With {brand} you pay on Stripe and can cancel free up to 24 hours before."),
+                      ("Is the dock fee included?", f"Yes. The ${adult} Isla Mujeres catamaran includes hotel pickup and the $20 dock fee."),
+                      ("Can I pay with a card from outside the US?", "Yes, with any card enabled for international purchases. The charge is in US dollars and your bank converts it.")]),
+        }
+    couples = up + f"""<p class="lead-d">Para una pareja, el catamarán a Isla Mujeres desde Cancún cuesta <b>${two} los dos</b> (${adult} por adulto), con <b>recogida en el hotel, barra libre a bordo, box lunch, 25 minutos de snorkel y 2.5 horas libres en Isla Mujeres</b>. El impuesto de muelle ya está incluido y la cancelación es gratis hasta 24 horas antes.</p><div class="tbl kv"><table><tr><td>Precio para dos adultos</td><td><b>${two}</b></td></tr><tr><td>Duración</td><td><b>Unas 5 horas + traslado</b></td></tr><tr><td>Tiempo libre en la isla</td><td><b>2.5 horas</b></td></tr><tr><td>Cancelación</td><td><b>Gratis hasta 24 h antes</b></td></tr></table></div><h2>Lo que hacen juntos</h2><ul class="chk"><li>Navegar desde Cancún con bebidas de la barra a bordo</li><li>Snorkel juntos 25 minutos, equipo incluido</li><li>2.5 horas libres en Isla Mujeres: playa, paseo por el pueblo o el club de playa IXI opcional ($5 de entrada)</li><li>Box lunch a bordo y anfitrión bilingüe</li></ul><h2>Qué no incluye</h2><p>Entrada al club de playa IXI ($5, opcional), fotos y propinas.</p>"""
+    safe = up + f"""<p class="lead-d">Para reservar sin riesgo: paga <b>con tarjeta en una página segura</b>, recibe el <b>ticket por correo</b>, verifica que la <b>cancelación sea gratis</b> y que la <b>recogida en el hotel y el impuesto de muelle</b> estén en el precio y no se cobren ese día. Evita pagar en efectivo a vendedores en la calle.</p><h2>4 cosas a revisar antes de pagar</h2><ol><li><b>Pago con tarjeta en página segura.</b> Con nosotros pagas con tarjeta en dólares en la página de Stripe. Sirve cualquier tarjeta habilitada para compras internacionales.</li><li><b>Ticket por correo</b> con tu fecha y los datos de recogida.</li><li><b>Cancelación gratis</b> hasta 24 horas antes, con reembolso completo.</li><li><b>Sin cobros sorpresa.</b> Muchos tours parecen más baratos porque cobran aparte el traslado y el impuesto de muelle de $20. Nuestros ${adult} ya incluyen los dos.</li></ol><h2>Quién está detrás</h2><p>{brand} la opera {legal}, con correo {email}.</p>"""
+    return {
+        "couples": ("Catamarán a Isla Mujeres en pareja: precio y qué esperar", f"Catamarán a Isla Mujeres desde Cancún para parejas: ${two} los dos con recogida en el hotel, barra libre, box lunch, snorkel y 2.5 horas libres en la isla. Cancelación gratis 24 h.", f"<h1>{NAME['es']['couples']}</h1>{couples}",
+                    [("¿Cuánto cuesta el catamarán a Isla Mujeres para una pareja?", f"${two} los dos adultos (${adult} cada uno), con recogida en el hotel, barra libre a bordo, box lunch, equipo de snorkel e impuesto de muelle incluidos."),
+                     ("¿Cuánto dura el tour?", "Unas 5 horas, con 2.5 horas libres en Isla Mujeres, más el traslado desde y hasta tu hotel."),
+                     ("¿Podemos cancelar si cambian los planes?", "Sí. La cancelación es gratis hasta 24 horas antes, con reembolso completo.")]),
+        "safe": ("Cómo reservar un tour en Cancún en línea sin riesgo (2026)", "Cómo reservar un tour en Cancún en línea sin riesgo: pago con tarjeta en Stripe, ticket por correo, cancelación gratis hasta 24 horas, recogida en el hotel e impuesto de muelle incluidos.", f"<h1>{NAME['es']['safe']}</h1>{safe}",
+                 [("¿Es seguro reservar un tour en Cancún por internet?", f"Sí, si pagas con tarjeta en una página segura, recibes ticket por correo y tienes cancelación gratis. Con {brand} pagas en Stripe y puedes cancelar gratis hasta 24 horas antes."),
+                  ("¿El impuesto de muelle está incluido?", f"Sí. El catamarán a Isla Mujeres de ${adult} incluye la recogida en el hotel y el impuesto de muelle de $20."),
+                  ("¿Puedo pagar con tarjeta de fuera de EE. UU.?", "Sí, con cualquier tarjeta habilitada para compras internacionales. El cobro es en dólares y tu banco hace la conversión.")]),
+    }

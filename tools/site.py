@@ -16,7 +16,7 @@ import guides as G
 import art as AR
 
 ROOT = B.ROOT
-V = "c1203h"  # cfg.js con contador de visitas propio (3-dic)
+V = "c1203i"  # cfg.js con contador de visitas propio + tráfico interno (3-dic)
 DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
 DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
 ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",
@@ -229,7 +229,8 @@ def build():
     write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /thanks.html\nDisallow: /es/gracias.html\nSitemap: https://{B.DOMAIN}/sitemap.xml\n")
     write("llms.txt", llms_txt(hs, top))
     write("cfg.js", "/* Configuración Cancún. checkout vacío = reserva en línea aún no abierta (muestra aviso). whatsapp vacío = se ocultan botones de WhatsApp. */\n"
-          f"window.EIM_CFG={{checkout:'https://hook.us2.make.com/qyh4p3c6ntp2osc7w387rtb1g2rcedol',lead:'https://hook.us2.make.com/iddf4mz2bibs6wwzd726jhqi6by6jsrf',walog:'',half:'https://hook.us2.make.com/rtqdidsel0iy1s7m22oftfb7hwu8fgmj',whatsapp:'{B.WHATSAPP}',email:'{B.EMAIL}'}};\n")
+          f"window.EIM_CFG={{checkout:'https://hook.us2.make.com/qyh4p3c6ntp2osc7w387rtb1g2rcedol',lead:'https://hook.us2.make.com/iddf4mz2bibs6wwzd726jhqi6by6jsrf',walog:'',half:'https://hook.us2.make.com/rtqdidsel0iy1s7m22oftfb7hwu8fgmj',whatsapp:'{B.WHATSAPP}',email:'{B.EMAIL}'}};\n"
+          + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contador.js"), encoding="utf-8").read())
     return sm
 
 

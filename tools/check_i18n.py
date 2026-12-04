@@ -28,5 +28,16 @@ if shutil.which('node'):
     if r.returncode: bad.append('PK_SHIFTS no evaluable: ' + r.stderr[-200:])
     else:
         for x in json.loads(r.stdout or '[]'): bad.append('turno sin traducir ' + x)
+# JSON-LD: @type nunca traducido (4-dic)
+VALID = {'FAQPage', 'Question', 'Answer', 'Offer', 'TouristTrip', 'TravelAgency', 'Organization', 'LocalBusiness', 'BreadcrumbList', 'ListItem',
+         'WebSite', 'WebPage', 'Place', 'PostalAddress', 'AggregateOffer', 'Product', 'Review', 'Rating', 'AggregateRating', 'Person', 'ItemList',
+         'HowTo', 'HowToStep', 'Article', 'ImageObject', 'VideoObject', 'TouristAttraction', 'Trip', 'GeoCoordinates', 'ContactPoint', 'Brand',
+         'OpeningHoursSpecification', 'City', 'Country', 'AdministrativeArea', 'Event', 'Thing', 'SearchAction', 'EntryPoint', 'Service', 'Duration',
+         'TouristDestination', 'Boat', 'BoatTrip', 'PriceSpecification', 'UnitPriceSpecification', 'DefinedTerm', 'SpeakableSpecification', 'Schedule'}
+root = pathlib.Path(__file__).resolve().parent.parent
+for f in root.rglob('*.html'):
+    if '.git' in f.parts: continue
+    for t in re.findall(r'"@type":\s*"([^"]+)"', f.read_text(errors='ignore')):
+        if t not in VALID: bad.append(f'{f.relative_to(root)}: @type "{t}" no es de schema.org')
 print('\n'.join(bad) if bad else 'i18n OK: todo el formulario traducido en FR/PT/DE/IT/PL')
 sys.exit(1 if bad else 0)

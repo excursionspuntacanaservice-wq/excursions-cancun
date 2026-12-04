@@ -82,9 +82,13 @@ def tr_text(s, d, miss):
     return s
 
 
+KEEP_LD = {"priceCurrency", "price", "availability", "url", "telephone", "email", "addressCountry", "currency"}
+
+
 def tr_ld(obj, d, l, miss):
     if isinstance(obj, dict):
-        return {k: (l if k == "inLanguage" else tr_ld(v, d, l, miss)) for k, v in obj.items()}
+        # @type, @context, códigos y precios nunca se traducen ("Answer" → "Réponse" invalidaba el FAQ en Google, arreglado 4-dic)
+        return {k: (l if k == "inLanguage" else v if (k.startswith("@") or k in KEEP_LD) else tr_ld(v, d, l, miss)) for k, v in obj.items()}
     if isinstance(obj, list):
         return [tr_ld(v, d, l, miss) for v in obj]
     if isinstance(obj, str):

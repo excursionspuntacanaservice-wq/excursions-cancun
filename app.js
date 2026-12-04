@@ -302,6 +302,19 @@
     return { el: btn, input: input, pick: pick, first: iso(min) };
   }
 
+  // pista concreta por campo cuando falla la validación del paso 2 (4-dic)
+  var HINT = {
+    email: { es: 'Escribe un correo como nombre@gmail.com', en: 'Enter an email like name@gmail.com', fr: 'Saisissez un e-mail comme nom@gmail.com', pt: 'Digite um e-mail como nome@gmail.com', de: 'Geben Sie eine E-Mail wie name@gmail.com ein', it: 'Inserisci un’e-mail come nome@gmail.com', pl: 'Wpisz e-mail, np. imie@gmail.com' },
+    hotel: { es: 'Escribe el nombre de tu hotel (por ejemplo, Riu Caribe) o elígelo de la lista', en: 'Type your hotel name (for example, Riu Caribe) or pick it from the list', fr: 'Saisissez le nom de votre hôtel (par ex. Riu Caribe) ou choisissez-le dans la liste', pt: 'Digite o nome do seu hotel (por exemplo, Riu Caribe) ou escolha na lista', de: 'Geben Sie Ihr Hotel ein (z. B. Riu Caribe) oder wählen Sie es aus der Liste', it: 'Scrivi il nome del tuo hotel (ad es. Riu Caribe) o sceglilo dall’elenco', pl: 'Wpisz nazwę hotelu (np. Riu Caribe) lub wybierz ją z listy' },
+    near: { es: 'Escribe tu dirección o un lugar conocido cerca', en: 'Type your address or a known place nearby', fr: 'Saisissez votre adresse ou un lieu connu à proximité', pt: 'Digite seu endereço ou um lugar conhecido perto', de: 'Geben Sie Ihre Adresse oder einen bekannten Ort in der Nähe ein', it: 'Scrivi il tuo indirizzo o un luogo noto vicino', pl: 'Wpisz adres lub znane miejsce w pobliżu' }
+  };
+  function fldHint(i, L) { var h = HINT[i.name]; return h ? (h[lg(L)] || h.en) : ''; }
+  function showHint(i, t) {
+    var h = i._hint;
+    if (!h) { h = document.createElement('p'); h.className = 'msg fld-msg'; h.setAttribute('role', 'alert'); var at = i.closest('.fld') || i; at.parentNode.insertBefore(h, at.nextSibling); i._hint = h; }
+    h.textContent = t; h.hidden = false;
+  }
+
   function setup(form) {
     var L = lg(form.dataset.lang), T = S[L] || S.en;
     var adult = parseFloat(form.dataset.adult) || 0, child = parseFloat(form.dataset.child) || 0, mode = form.dataset.mode;
@@ -545,13 +558,20 @@
         if (i.closest('[hidden]')) return;
         var ok = i.checkValidity() && i.value.trim().length >= (i.name === 'name' || i.name === 'hotel' || i.name === 'near' ? 2 : 1);
         if (i.name === 'whatsapp') ok = ok && i.value.replace(/\D/g, '').length >= 8;
+        if (i.name === 'email') ok = ok && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(i.value.trim()); // correo sin punto: Make lo rechaza (4-dic, igual que PC)
         if (i.name === 'date') ok = ok && i.value >= tomorrow();
         i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(i);
       });
       if (date && !(date.value && date.value >= tomorrow())) { dp.el.setAttribute('aria-invalid', 'true'); bad.unshift(dp.el); } else if (dp) { dp.el.setAttribute('aria-invalid', 'false'); }
       if (bad.length) {
         var lbE = bad[0].id ? $('label[for="' + bad[0].id + '"]', form) : null, fl = bad[0].closest('.fld'), nm = lbE ? lbE.textContent : (fl && $('.lbl', fl) ? $('.lbl', fl).textContent : '');
-        msg.textContent = T.err_fields + (nm ? ' (' + nm.trim() + ')' : ''); msg.hidden = false; ev('book_missing_fields'); bad[0].focus(); return; }
+        // 4-dic: el aviso iba debajo del botón (fuera de pantalla en móvil, botón fijo). Ahora: pista concreta bajo cada campo + aviso justo encima del botón pagar
+        bad.forEach(function (i) { var h = fldHint(i, L); if (h) showHint(i, h); });
+        msg.textContent = T.err_fields + (nm ? ' (' + nm.trim() + ')' : ''); msg.hidden = false;
+        if (pay && pay.parentNode && msg.nextElementSibling !== pay) pay.parentNode.insertBefore(msg, pay);
+        ev('book_missing_fields'); ev('book_missing_' + (bad[0].name || 'date')); bad[0].focus();
+        try { bad[0].scrollIntoView({ block: 'center' }); } catch (x) {}
+        return; }
       if (form._vehBad && form._vehBad()) { msg.textContent = form._vehBad(); msg.hidden = false; ev('book_veh_seats'); return; }
       if (grp === 'snk' && shiftIdx === 1 && c && +c.value > 0) { msg.textContent = X(L, 'El barco de las 3:00 PM es solo para adultos (18+). Con niños, elige el barco familiar de las 12:00 PM.', 'The 3:00 PM boat is adults only (18+). With children, choose the 12:00 PM family boat.'); msg.hidden = false; ev('book_snk_kids_pm'); return; }
       if (zone85() && pax() < 4) { msg.textContent = X(L, 'En hoteles de Uvero Alto y Cap Cana este tour sale desde 4 personas. Escríbenos por WhatsApp y te ayudamos.', 'From Uvero Alto and Cap Cana hotels this tour runs with 4 people or more. Message us on WhatsApp and we will help you.'); msg.hidden = false; ev('book_zone_min4'); try { window.open(waLink(waText()), '_blank', 'noopener'); } catch (e) {} return; }
@@ -579,7 +599,7 @@
           msg.textContent = T.err_pay; msg.hidden = false; ev('book_pay_error'); if (chat) chat.focus();
         });
     });
-    $$('input', form).forEach(function (i) { i.addEventListener('input', function () { if (i.getAttribute('aria-invalid') === 'true') i.setAttribute('aria-invalid', 'false'); }); });
+    $$('input', form).forEach(function (i) { i.addEventListener('input', function () { if (i.getAttribute('aria-invalid') === 'true') i.setAttribute('aria-invalid', 'false'); if (i._hint) i._hint.hidden = true; if (!$('[aria-invalid="true"]', form)) msg.hidden = true; }); });
     // landing "Saona mañana": fecha ya puesta en el primer día que se puede reservar (mañana, o pasado mañana tras las 10 PM RD)
     if (dp && dpRoot.hasAttribute('data-preset') && !date.value) dp.pick(dp.first);
   }

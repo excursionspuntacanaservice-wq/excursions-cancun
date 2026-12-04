@@ -1048,3 +1048,8 @@ body:has(.wa-back) .wa-fab{display:none}
 @media (min-width:860px){.ftr-in{grid-template-columns:1.4fr 1fr 1fr 1fr}}
 .page{padding-block:28px 48px}.page h1{font-size:clamp(34px,5vw,52px);margin:0 0 8px}.page h2{font-size:clamp(22px,2.6vw,28px);margin:28px 0 8px}.page td,.page th{overflow-wrap:anywhere;white-space:normal!important}.kv table{min-width:0}
 .page ul{list-style:disc;padding-left:1.3em;margin:.6em 0 1em}.page li{margin:.4em 0}.page ul.hlc,.page ul.bk-notes{list-style:none;padding-left:0}
+.vip-b p{margin:0;font-size:.95rem;color:var(--muted,#4a5a66)}
+/* Paso 2 en el celular (4-dic): Clarity 30 d, 79 sesiones llegaron al paso 2 y solo 11 tocaron "pagar" (14 %).
+   El botón quedaba 1–2 pantallas más abajo (tras garantía y reseñas). Se queda pegado abajo mientras se ve el
+   formulario; garantía y reseñas siguen en su sitio. Medir 11-dic: book_step2 → book_submit (base 14 %). */
+@media (max-width:979px){.modal form.bk.st2 button.pay,form.bk[data-one] button.pay{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:6;box-shadow:0 0 0 6px rgba(255,255,255,.92),0 10px 24px rgba(12,40,54,.28)}}

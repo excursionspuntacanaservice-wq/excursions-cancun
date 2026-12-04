@@ -49,14 +49,37 @@
       return (old.s + (cur && cur !== old.s ? ' | ultimo: ' + cur : '')).slice(0, 200) + gs;
     } catch (e) { return (cur || 'directo').slice(0, 200); }
   })();
+  // Punta Cana Partners (copia de PC, 4-dic): socio referidor comparte excursionscancun.net/?r=CODIGO. Se guarda 30 días, gana el
+  // PRIMER socio. Viaja en "fuente" → Stripe metadata y Sheet. Formato: letras + 2 dígitos (MARIA27).
+  var SOCIO = (function () {
+    try {
+      var q = (new URLSearchParams(window.location.search).get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g, ''), o = null;
+      try { o = JSON.parse(localStorage.getItem('epc_socio') || 'null'); } catch (e) {}
+      if (o && (!o.c || (Date.now() - o.t) > 30 * 864e5)) o = null;
+      if (!o && /^[A-Z]{2,10}[0-9]{2}$/.test(q)) { o = { c: q, t: Date.now() }; localStorage.setItem('epc_socio', JSON.stringify(o)); }
+      return o ? o.c : '';
+    } catch (e) { return ''; }
+  })();
+  if (SOCIO) SRC = SRC + ' | socio:' + SOCIO;
+  window.EPC_SOCIO = SOCIO;
   function ev(name) { try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (e) {} }
   function fbev(name) { try { if (typeof window.fbq === 'function') window.fbq('track', name); } catch (e) {} }
   function conv(label) { try { if (typeof window.gtag === 'function') window.gtag('event', 'conversion', { send_to: 'AW-18525941849/' + label }); } catch (e) {} }
   var CV_BOOK = 'JUcZCPfonaUdENng7YFF', CV_WA = 'Qk6_CPronaUdENng7YFF';
   document.addEventListener('click', function (e) {
     var l = e.target && e.target.closest ? e.target.closest('a[href*="wa.me/"]') : null;
-    if (l) { waFix(l); conv(CV_WA); ev('whatsapp_click'); waLog(l); waBack.t = Date.now(); waBack.href = l.href; }
+    if (l) { waFix(l); waSocio(l); conv(CV_WA); ev('whatsapp_click'); waLog(l); waBack.t = Date.now(); waBack.href = l.href; }
   }, true);
+  var SOCIO_W = { es: 'código', en: 'code', fr: 'code', pt: 'código', de: 'Code', it: 'codice', pl: 'kod' };
+  function waSocio(a) {
+    try {
+      if (!SOCIO) return;
+      var u = new URL(a.href), txt = (u.searchParams.get('text') || '').trim();
+      if (txt.indexOf(SOCIO) >= 0) return;
+      var k = (document.documentElement.lang || 'en').slice(0, 2);
+      u.searchParams.set('text', (txt ? txt + ' ' : '') + '(' + (SOCIO_W[k] || 'code') + ' ' + SOCIO + ')'); a.href = u.toString();
+    } catch (e) {}
+  }
   // Mensaje de WhatsApp siempre completo y listo para enviar: sin chat vacío ni frases a medio llenar
   // ("Mi hotel es ", "___"). Agrega tour, fecha y personas si el visitante ya los eligió en la página.
   var WA_END = { es: '¿Me envían el link de pago?', en: 'Can you send me the payment link?', fr: 'Pouvez-vous m’envoyer le lien de paiement ?', pt: 'Podem me enviar o link de pagamento?', de: 'Können Sie mir den Zahlungslink schicken?', it: 'Potete inviarmi il link di pagamento?', pl: 'Czy możecie wysłać mi link do płatności?' };

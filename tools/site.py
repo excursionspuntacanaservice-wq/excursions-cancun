@@ -16,7 +16,7 @@ import guides as G
 import art as AR
 
 ROOT = B.ROOT
-V = "c1204i"  # app.js: paso 2 en FR/PT/DE/IT/PL sin textos en inglés (4-dic)
+V = "c1204j"  # app.js: pista bajo correo/hotel y aviso encima del botón pagar (4-dic)
 DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
 DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
 ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",

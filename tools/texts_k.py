@@ -61,6 +61,7 @@ def K(ADULT, CHILD, EMAIL):
    ("Can I cancel?", "Yes. Free cancellation up to 24 hours before, with a full refund to your card."),
    ("What if the weather is bad?", "If the port authority closes the port for weather, you choose a new date or get a full refund."),
    ("Can I pay with a card from outside the US?", "Yes, with any card enabled for international purchases. The charge is in US dollars and your bank converts it."),
+   ("Can I book the Isla Mujeres catamaran for tomorrow?", "Yes. You can book online for tomorrow until midnight, Canc\u00fan time. Pick tomorrow's date, type your hotel and you see your exact pickup time before paying. Your ticket arrives by email as soon as you pay."),  # 4-dic: reservar para mañana (corte web 12 de la noche Cancún; Joel cierra 2 h antes de cada salida)
   ],
   "ready": "Ready for Isla Mujeres?", "ready_p": f"${ADULT} per adult with hotel pickup. Free cancellation up to 24 h.", "close": "Close",
  },
@@ -123,6 +124,7 @@ def K(ADULT, CHILD, EMAIL):
    ("¿Puedo cancelar?", "Sí. Cancelación gratis hasta 24 horas antes, con reembolso completo a tu tarjeta."),
    ("¿Y si hace mal tiempo?", "Si capitanía de puerto cierra el puerto por clima, eliges otra fecha o te devolvemos todo."),
    ("¿Puedo pagar con tarjeta de otro país?", "Sí, con cualquier tarjeta habilitada para compras internacionales. El cobro es en dólares y tu banco lo convierte."),
+   ("¿Puedo reservar el catamarán a Isla Mujeres para mañana?", "Sí. Puedes reservar en línea para mañana hasta las 12 de la noche, hora de Cancún. Elige la fecha de mañana, escribe tu hotel y ves tu hora exacta de recogida antes de pagar. El ticket te llega por correo apenas pagas."),
   ],
   "ready": "¿Listo para Isla Mujeres?", "ready_p": f"${ADULT} por adulto con recogida en tu hotel. Cancelación gratis hasta 24 h.", "close": "Cerrar",
  },

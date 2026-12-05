@@ -18,9 +18,101 @@ LOCALE = {"fr": "fr_FR", "pt": "pt_BR", "de": "de_DE", "it": "it_IT", "pl": "pl_
 PAGES = ["index.html", "isla-mujeres-tour-price.html", "isla-mujeres-tour-itinerary.html", "isla-mujeres-pickup-by-hotel.html",
          "isla-mujeres-catamaran-departure-times.html", "isla-mujeres-catamaran-with-kids.html",
          "where-to-book-isla-mujeres-catamaran.html", "isla-mujeres-catamaran-or-ferry.html", "how-to-book-and-pay.html"]
+# 5-dic (portado de PC #236/#237): las páginas por hotel también en FR/PT/DE/IT/PL. En PC las de hotel traen el 52 % de los
+# clics de Google; en Cancún solo existían en EN/ES. Se generan desde la EN (mismos precios y horas por construcción).
+PAGES += sorted(f for f in os.listdir(ROOT) if f.startswith("isla-mujeres-catamaran-from-") and f.endswith(".html")
+                and 'hreflang="es"' in open(os.path.join(ROOT, f), encoding="utf-8").read())  # riu-caribe = aviso viejo noindex
 TEXT_ATTRS = ("alt", "title", "aria-label", "placeholder")
 META_TEXT = re.compile(r'(name|property)="(description|og:title|og:description|twitter:title|twitter:description)"')
 URL_ATTRS = ("href", "src", "data-src", "action", "poster")
+
+
+# 5-dic: frases de las páginas por hotel (llevan el nombre del hotel dentro, no caben en en.json).
+H = r"(?P<h>.+?)"
+PAT_SRC = [
+ (r"Isla Mujeres Catamaran from {H} – \$99 with Pickup", {
+   "fr": "Catamaran pour Isla Mujeres depuis {h} – 99 $ avec prise en charge", "pt": "Catamarã a Isla Mujeres saindo do {h} – US$ 99 com busca",
+   "de": "Katamaran nach Isla Mujeres ab {h} – 99 $ mit Abholung", "it": "Catamarano a Isla Mujeres da {h} – 99 $ con ritiro",
+   "pl": "Katamaran na Isla Mujeres z {h} – 99 $ z odbiorem"}),
+ (r"Isla Mujeres catamaran tour with pickup at {H}: Privilege bar, box lunch, snorkel and 2\.5 hours on the island\. \$99 per adult\.", {
+   "fr": "Excursion en catamaran à Isla Mujeres avec prise en charge à {h} : bar Privilege, box lunch, snorkeling et 2,5 heures sur l’île. 99 $ par adulte.",
+   "pt": "Passeio de catamarã a Isla Mujeres com busca no {h}: bar Privilege, box lunch, snorkel e 2,5 horas na ilha. US$ 99 por adulto.",
+   "de": "Katamaran-Tour nach Isla Mujeres mit Abholung am {h}: Privilege-Bar, Lunchbox, Schnorcheln und 2,5 Stunden auf der Insel. 99 $ pro Erwachsenem.",
+   "it": "Tour in catamarano a Isla Mujeres con ritiro al {h}: bar Privilege, box lunch, snorkeling e 2,5 ore sull’isola. 99 $ a adulto.",
+   "pl": "Rejs katamaranem na Isla Mujeres z odbiorem z {h}: bar Privilege, lunch box, snorkeling i 2,5 godziny na wyspie. 99 $ za osobę dorosłą."}),
+ (r"Isla Mujeres catamaran from {H}", {
+   "fr": "Catamaran pour Isla Mujeres depuis {h}", "pt": "Catamarã a Isla Mujeres saindo do {h}", "de": "Katamaran nach Isla Mujeres ab {h}",
+   "it": "Catamarano a Isla Mujeres da {h}", "pl": "Katamaran na Isla Mujeres z {h}"}),
+ (r"Pickup time at {H} for each departure\.", {
+   "fr": "Heure de prise en charge à {h} pour chaque départ.", "pt": "Horário de busca no {h} para cada saída.", "de": "Abholzeit am {h} für jede Abfahrt.",
+   "it": "Orario di ritiro al {h} per ogni partenza.", "pl": "Godzina odbioru z {h} dla każdego rejsu."}),
+ (r"Pickup · {H}", {"fr": "Prise en charge · {h}", "pt": "Busca · {h}", "de": "Abholung · {h}", "it": "Ritiro · {h}", "pl": "Odbiór · {h}"}),
+ (r"What time is pickup from {H}\?", {
+   "fr": "À quelle heure est la prise en charge à {h} ?", "pt": "A que horas é a busca no {h}?", "de": "Um wie viel Uhr ist die Abholung am {h}?",
+   "it": "A che ora è il ritiro al {h}?", "pl": "O której jest odbiór z {h}?"}),
+ (r"Pickup at {H} \((?P<z>[^()]+)\)\. Pick your departure and see your exact pickup time before you pay\.", {
+   "fr": "Prise en charge à {h} ({z}). Choisissez votre départ et voyez l’heure exacte de prise en charge avant de payer.",
+   "pt": "Busca no {h} ({z}). Escolha a sua saída e veja o horário exato de busca antes de pagar.",
+   "de": "Abholung am {h} ({z}). Wählen Sie Ihre Abfahrt und sehen Sie die genaue Abholzeit vor dem Bezahlen.",
+   "it": "Ritiro al {h} ({z}). Scegli la partenza e vedi l’orario esatto di ritiro prima di pagare.",
+   "pl": "Odbiór z {h} ({z}). Wybierz rejs i zobacz dokładną godzinę odbioru przed płatnością."}),
+ (r"Pickup at {H} by departure: (?P<t>.+)\. The time also comes with your ticket\.", {
+   "fr": "Prise en charge à {h} selon le départ : {t}. L’heure figure aussi sur votre billet.",
+   "pt": "Busca no {h} conforme a saída: {t}. O horário também vem no seu ingresso.",
+   "de": "Abholung am {h} je nach Abfahrt: {t}. Die Uhrzeit steht auch auf Ihrem Ticket.",
+   "it": "Ritiro al {h} in base alla partenza: {t}. L’orario arriva anche con il biglietto.",
+   "pl": "Odbiór z {h} według rejsu: {t}. Godzina jest też na Twoim bilecie."}),
+ (r"for the (?P<t>\d{1,2}:\d{2} [AP]M) departure\. Your ticket arrives by email as soon as you pay\.", {
+   "fr": "pour le départ de {t}. Votre billet arrive par e-mail dès le paiement.", "pt": "para a saída das {t}. O ingresso chega por e-mail assim que você paga.",
+   "de": "für die Abfahrt um {t}. Ihr Ticket kommt per E-Mail, sobald Sie bezahlen.", "it": "per la partenza delle {t}. Il biglietto arriva via e-mail appena paghi.",
+   "pl": "na rejs o {t}. Bilet przyjdzie e-mailem zaraz po płatności."}),
+]
+EXACT = {
+ "Going tomorrow?": {"fr": "Vous partez demain ?", "pt": "Vai amanhã?", "de": "Sie fahren morgen?", "it": "Parti domani?", "pl": "Jedziesz jutro?"},
+ "Book here tonight, even late, and we pick you up at": {"fr": "Réservez ici ce soir, même tard, et nous venons vous chercher à", "pt": "Reserve aqui hoje à noite, mesmo tarde, e buscamos você no", "de": "Buchen Sie heute Abend hier, auch spät, und wir holen Sie ab am", "it": "Prenota qui stasera, anche tardi, e ti veniamo a prendere al", "pl": "Zarezerwuj tu dziś wieczorem, nawet późno, a odbierzemy Cię z"},
+ "at": {"fr": "à", "pt": "às", "de": "um", "it": "alle", "pl": "o"},
+ "Ask on WhatsApp": {"fr": "Demander sur WhatsApp", "pt": "Perguntar no WhatsApp", "de": "Auf WhatsApp fragen", "it": "Chiedi su WhatsApp", "pl": "Zapytaj na WhatsApp"},
+ "Chat on WhatsApp": {"fr": "Écrire sur WhatsApp", "pt": "Conversar no WhatsApp", "de": "Auf WhatsApp chatten", "it": "Scrivici su WhatsApp", "pl": "Napisz na WhatsApp"},
+ "Message us on WhatsApp": {"fr": "Écrivez-nous sur WhatsApp", "pt": "Fale com a gente no WhatsApp", "de": "Schreiben Sie uns auf WhatsApp", "it": "Scrivici su WhatsApp", "pl": "Napisz do nas na WhatsApp"},
+ "Message us on WhatsApp and we reply right away.": {"fr": "Écrivez-nous sur WhatsApp, nous répondons tout de suite.", "pt": "Fale com a gente no WhatsApp e respondemos na hora.", "de": "Schreiben Sie uns auf WhatsApp, wir antworten sofort.", "it": "Scrivici su WhatsApp e ti rispondiamo subito.", "pl": "Napisz do nas na WhatsApp, odpowiadamy od razu."},
+ "Questions first?": {"fr": "Des questions avant ?", "pt": "Dúvidas antes?", "de": "Erst Fragen?", "it": "Domande prima?", "pl": "Najpierw pytania?"},
+ "Departure": {"fr": "Départ", "pt": "Saída", "de": "Abfahrt", "it": "Partenza", "pl": "Rejs"},
+ "Isla Mujeres catamaran and bad weather: what happens": {"fr": "Catamaran pour Isla Mujeres et mauvais temps : que se passe-t-il", "pt": "Catamarã a Isla Mujeres e mau tempo: o que acontece", "de": "Katamaran nach Isla Mujeres bei schlechtem Wetter: was passiert", "it": "Catamarano a Isla Mujeres e maltempo: cosa succede", "pl": "Katamaran na Isla Mujeres a zła pogoda: co się dzieje"},
+ "Isla Mujeres catamaran for couples": {"fr": "Catamaran pour Isla Mujeres en couple", "pt": "Catamarã a Isla Mujeres para casais", "de": "Katamaran nach Isla Mujeres für Paare", "it": "Catamarano a Isla Mujeres per coppie", "pl": "Katamaran na Isla Mujeres dla par"},
+ "Isla Mujeres catamaran tomorrow: book tonight": {"fr": "Catamaran pour Isla Mujeres demain : réservez ce soir", "pt": "Catamarã a Isla Mujeres amanhã: reserve hoje à noite", "de": "Katamaran nach Isla Mujeres morgen: heute Abend buchen", "it": "Catamarano a Isla Mujeres domani: prenota stasera", "pl": "Katamaran na Isla Mujeres jutro: zarezerwuj dziś wieczorem"},
+ "How to book a Cancún tour safely online": {"fr": "Comment réserver une excursion à Cancún en ligne en toute sécurité", "pt": "Como reservar um passeio em Cancún online com segurança", "de": "So buchen Sie eine Tour in Cancún sicher online", "it": "Come prenotare un tour a Cancún online in sicurezza", "pl": "Jak bezpiecznie zarezerwować wycieczkę w Cancún online"},
+ "Cancún downtown": {"fr": "Centre de Cancún", "pt": "Centro de Cancún", "de": "Cancún Zentrum", "it": "Centro di Cancún", "pl": "Centrum Cancún"},
+}
+PATTERNS = [(re.compile("^" + r.replace("{H}", H) + "$"), t) for r, t in PAT_SRC]
+
+
+def tr_extra(core, l, base=None):
+    if core in EXACT:
+        return EXACT[core][l]
+    for rx, t in PATTERNS:
+        m = rx.match(core)
+        if m:
+            g = m.groupdict()
+            if base is not None and g.get("z") and dict.__contains__(base, g["z"]):
+                g["z"] = dict.__getitem__(base, g["z"])  # zona traducida (Zone hôtelière de Cancún)
+            return t[l].format(**g)
+    return None
+
+
+class Tr(dict):
+    """Diccionario de un idioma que además entiende EXACT y las frases con nombre de hotel (PATTERNS)."""
+    def __init__(self, d, l):
+        super().__init__(d)
+        self.l = l
+
+    def __contains__(self, k):
+        return dict.__contains__(self, k) or tr_extra(k, self.l, self) is not None
+
+    def __getitem__(self, k):
+        return dict.__getitem__(self, k) if dict.__contains__(self, k) else tr_extra(k, self.l, self)
+
+    def get(self, k, default=None):
+        return self[k] if k in self else default
 
 
 def load():
@@ -28,7 +120,7 @@ def load():
     tr = {}
     for l in LANGS:
         d = json.load(open(os.path.join(ROOT, "tools", "i18n", l + ".json"), encoding="utf-8"))
-        tr[l] = {en[int(k)]: v for k, v in d.items()}
+        tr[l] = Tr({en[int(k)]: v for k, v in d.items()}, l)
     return en, tr
 
 
@@ -88,7 +180,7 @@ KEEP_LD = {"priceCurrency", "price", "availability", "url", "telephone", "email"
 def tr_ld(obj, d, l, miss):
     if isinstance(obj, dict):
         # @type, @context, códigos y precios nunca se traducen ("Answer" → "Réponse" invalidaba el FAQ en Google, arreglado 4-dic)
-        return {k: (l if k == "inLanguage" else v if (k.startswith("@") or k in KEEP_LD) else tr_ld(v, d, l, miss)) for k, v in obj.items()}
+        return {k: (l if k == "inLanguage" else v if ((k.startswith("@") and k != "@graph") or k in KEEP_LD) else tr_ld(v, d, l, miss)) for k, v in obj.items()}  # @graph: se entra (5-dic, FAQ de hotel salía en inglés)
     if isinstance(obj, list):
         return [tr_ld(v, d, l, miss) for v in obj]
     if isinstance(obj, str):

@@ -208,6 +208,16 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
         rows = "".join(f'<tr><th scope="row">{dl}</th><td class="tm">{tm or "—"}</td></tr>' for dl, tm in zip(c["dep_labels"], hotel[2]))
         pk_tbl = f'<table><thead><tr><th scope="col">{k["dep"]}</th><th scope="col">{k["pickup"]} · {e(hn)}</th></tr></thead><tbody>{rows}</tbody></table>'
         pk_intro = k["pk_intro_hotel"].format(h=hn)
+        # 6-dic: lo único de cada hotel (antes la página era igual a las demás salvo 5 horas). Datos del sistema de Joel.
+        lead, near = hotel[3] if len(hotel) > 3 else (None, [])
+        if lead:
+            r = str(lead[0]) if lead[0] == lead[1] else f"{lead[0]}–{lead[1]}"
+            pk_tbl += "<p class=\"hint\">" + (f"From {e(hn)}, pickup is {r} minutes before the boat leaves, depending on the departure."
+                       if lang == "en" else f"Desde {e(hn)}, la recogida es {r} minutos antes de que salga el barco, según la salida.") + "</p>"
+        if near:
+            nh = "Hotels on the same pickup route (time for the 8:30 AM departure)" if lang == "en" else "Hoteles en la misma ruta de recogida (hora para la salida de 8:30 AM)"
+            nrows = "".join(f'<tr><th scope="row"><a href="{d}{h["hotel_pre"]}{sl}.html">{e(n2)}</a></th><td class="tm">{tm2[0] or "—"}</td></tr>' for n2, sl, tm2 in near)
+            pk_tbl += f'<h3 style="margin-top:1rem">{nh}</h3><table><thead><tr><th scope="col">Hotel</th><th scope="col">{c["dep_labels"][0]}</th></tr></thead><tbody>{nrows}</tbody></table>'
     else:
         # como los buggys de Punta Cana: tabla plegable hotel × salida, con las horas del sistema de Joel
         heads = "".join(f'<th scope="col">{dl.split(" · ")[0]}</th>' for dl in c["dep_labels"])

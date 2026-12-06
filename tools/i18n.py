@@ -66,8 +66,15 @@ PAT_SRC = [
    "fr": "pour le départ de {t}. Votre billet arrive par e-mail dès le paiement.", "pt": "para a saída das {t}. O ingresso chega por e-mail assim que você paga.",
    "de": "für die Abfahrt um {t}. Ihr Ticket kommt per E-Mail, sobald Sie bezahlen.", "it": "per la partenza delle {t}. Il biglietto arriva via e-mail appena paghi.",
    "pl": "na rejs o {t}. Bilet przyjdzie e-mailem zaraz po płatności."}),
+ (r"From {H}, pickup is (?P<r>\d+(?:–\d+)?) minutes before the boat leaves, depending on the departure\.", {  # 6-dic bloque único por hotel
+   "fr": "Depuis {h}, la prise en charge a lieu {r} minutes avant le départ du bateau, selon le départ.",
+   "pt": "Do {h}, a busca é {r} minutos antes de o barco sair, conforme a saída.",
+   "de": "Ab {h} ist die Abholung {r} Minuten vor der Abfahrt des Boots, je nach Abfahrt.",
+   "it": "Dal {h}, il ritiro è {r} minuti prima della partenza della barca, a seconda della partenza.",
+   "pl": "Z {h} odbiór jest {r} minut przed wypłynięciem łodzi, zależnie od rejsu."}),
 ]
 EXACT = {
+ "Hotels on the same pickup route (time for the 8:30 AM departure)": {"fr": "Hôtels sur la même route de prise en charge (heure pour le départ de 8:30 AM)", "pt": "Hotéis na mesma rota de busca (horário para a saída das 8:30 AM)", "de": "Hotels auf derselben Abholroute (Zeit für die Abfahrt um 8:30 AM)", "it": "Hotel sullo stesso percorso di ritiro (orario per la partenza delle 8:30 AM)", "pl": "Hotele na tej samej trasie odbioru (godzina dla rejsu o 8:30 AM)"},
  "Going tomorrow?": {"fr": "Vous partez demain ?", "pt": "Vai amanhã?", "de": "Sie fahren morgen?", "it": "Parti domani?", "pl": "Jedziesz jutro?"},
  "Book here tonight, even late, and we pick you up at": {"fr": "Réservez ici ce soir, même tard, et nous venons vous chercher à", "pt": "Reserve aqui hoje à noite, mesmo tarde, e buscamos você no", "de": "Buchen Sie heute Abend hier, auch spät, und wir holen Sie ab am", "it": "Prenota qui stasera, anche tardi, e ti veniamo a prendere al", "pl": "Zarezerwuj tu dziś wieczorem, nawet późno, a odbierzemy Cię z"},
  "at": {"fr": "à", "pt": "às", "de": "um", "it": "alle", "pl": "o"},

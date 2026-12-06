@@ -60,6 +60,32 @@ def url(lang, page):
     return B.url(lang, page)
 
 
+def mins(x):
+    """'7:50 AM' -> minutos desde medianoche."""
+    hh, mm = x.split()[0].split(":")
+    return int(hh) % 12 * 60 + int(mm) + (720 if x.endswith("PM") else 0)
+
+
+def route(top):
+    """6-dic: bloque único por hotel (90 páginas 'rastreadas sin indexar' en GSC = casi iguales entre sí).
+    Datos reales del sistema de Joel: minutos entre recogida y salida, y hoteles con horas de recogida más parecidas
+    (misma ruta de la van). Nada inventado: sin distancias ni minutos de viaje."""
+    dm = [mins(x.split(" · ")[0]) for x in DEP_LABELS]
+    out = {}
+    for disp, (n, z, tm) in top:
+        lead = [d - mins(t) for d, t in zip(dm, tm) if t]
+        near = []
+        for d2, (n2, z2, tm2) in top:
+            if d2 == disp:
+                continue
+            diffs = [abs(mins(a) - mins(b)) for a, b in zip(tm, tm2) if a and b]
+            if diffs:
+                near.append((max(diffs), z2 != z, d2, tm2))
+        near.sort(key=lambda x: (x[0], x[1], x[2]))
+        out[disp] = ((min(lead), max(lead)) if lead else None, [(d2, B.slug(d2), tm2) for _, _, d2, tm2 in near[:5]])
+    return out
+
+
 def ctx(hs):
     agency = {"@type": "TravelAgency", "name": B.BRAND, "url": f"https://{B.DOMAIN}/", "email": B.EMAIL, "legalName": B.LEGAL,
               "areaServed": ["Cancún", "Isla Mujeres", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen"],
@@ -116,7 +142,8 @@ def build():
     c = ctx(hs)
     by = {n.lower(): (n, z, t) for n, z, t in hs}
     top = [(disp, by[a.lower()]) for a, disp in B.TOP if a.lower() in by]
-    c["top_tm"] = [(disp, B.slug(disp), tm) for disp, (_, _, tm) in top]  # portada: hora por hotel y salida (como buggy en PC)
+    c["top_tm"] = [(disp, B.slug(disp), tm) for disp, (_, _, tm) in top]
+    rt = route(top)  # portada: hora por hotel y salida (como buggy en PC)
     sm = []
     for lang in ("en", "es"):
         t, h, k = B.T[lang], B.H[lang], c["k"][lang]
@@ -143,7 +170,7 @@ def build():
             desc = h["hotel_desc"].format(h=disp)
             q = (h["hotel_q"].format(h=disp), h["hotel_a2"].format(h=disp, t=", ".join(f"{a} → {b}" for a, b in zip(DEP_LABELS, tm) if b)))
             ld = [c["agency"], trip_ld(c, lang, fn, f"Isla Mujeres catamaran from {disp}"), faq_ld([q] + k["faq"])]
-            write(d + fn, P.tour_page(c, lang, fn, ofn, title, desc, ld, hotel=(disp, zname(z, lang), tm)))
+            write(d + fn, P.tour_page(c, lang, fn, ofn, title, desc, ld, hotel=(disp, zname(z, lang), tm, rt[disp])))
             sm.append(url(lang, fn))
         # recogida por hotel: tabla por zona con las 5 salidas
         tops = {by_n.lower(): disp for disp, (by_n, _, _) in top}

@@ -79,6 +79,18 @@ def _ul(xs):
     return "<ul>" + "".join(f"<li>{x}</li>" for x in xs) + "</ul>"
 
 
+def fam_total(lang, adult, child):
+    """7-dic (portado de PC #215, precio por familia en la página de precio): total por grupo también en la página de
+    precio, no solo en la guía con niños. Mismas frases que la guía con niños (ya traducidas en tools/i18n)."""
+    fam = [(2, 0), (2, 1), (2, 2), (2, 3), (1, 1)]
+    tot = lambda a, c: a * adult + c * child
+    if lang == "en":
+        rows = [[(f"{a} adult{'s' if a > 1 else ''}" + (f" + {c} kid{'s' if c > 1 else ''} (5–11)" if c else "")), f"<b>${tot(a, c)}</b>"] for a, c in fam]
+        return f'<h2 id="total">What a family pays in total</h2>{_t(rows, ["Group", "Total"])}<p>Kids under 5 are added for free and do not change the total. Prices are in US dollars, paid once online. Nothing to pay at pickup.</p>'
+    rows = [[(f"{a} adulto{'s' if a > 1 else ''}" + (f" + {c} niño{'s' if c > 1 else ''} (5 a 11)" if c else "")), f"<b>${tot(a, c)}</b>"] for a, c in fam]
+    return f'<h2 id="total">Cuánto paga una familia en total</h2>{_t(rows, ["Grupo", "Total"])}<p>Los menores de 5 se agregan gratis y no cambian el total. Precios en dólares, un solo pago en línea. Nada que pagar en la recogida.</p>'
+
+
 def pages(lang, brand, adult, child, dep_labels, zone_dep_ranges, links):
     """zone_dep_ranges: [(zona, [rango por salida x5])]; links: dict con pick, day, price, cancel, about, home."""
     up = f'<p class="hint">{UPD[lang]}</p>'

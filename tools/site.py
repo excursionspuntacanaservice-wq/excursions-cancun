@@ -206,7 +206,7 @@ def build():
         crow = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td><td>{x}</td></tr>" for a, b, x in t["cmp"])
         cmp = f'<h2 id="medio-o-completo">{t["cmp_h"]}</h2><p>{t["cmp_p"]}</p><div class="tbl kv"><table><thead><tr>{cth}</tr></thead><tbody>{crow}</tbody></table></div><p class="hint">{t["cmp_n"]}</p>'
         write(d + t["price"], P.plain_page(c, lang, t["price"], B.T[other]["price"], t["price_title"], t["price_desc"],
-              f"<h1>{t['price_h1']}</h1><div class=\"tbl kv\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>" + cmp, art=A("price", t["price"])))
+              f"<h1>{t['price_h1']}</h1><div class=\"tbl kv\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>" + G.fam_total(lang, B.ADULT, B.CHILD) + cmp, art=A("price", t["price"])))
         steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
         write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], AR.HOW[lang](B.EMAIL, steps), art=A("how", t["how"])))
         # guías SEO/AEO (con niños, horarios, dónde reservar, catamarán o ferry)

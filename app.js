@@ -1042,6 +1042,31 @@
     if (el.matches('ol.day li, ol.iti li') && !pkT) return;
     el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
     el.addEventListener('click', goPk); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') goPk(); }); });
+  // De PC #247 (7-dic, Clarity: 13 clics muertos en tablas de hotel que llegan de ChatGPT). En "Pickup time by hotel" la fila
+  // de una salida no hacia nada al tocarla: ahora marca esa salida en el formulario y abre la reserva (hoja en movil, formulario en PC).
+  // La fila de otro hotel de la misma ruta lleva a la pagina de ese hotel.
+  $$('.pk table').forEach(function (tb, ti) {
+    $$('tbody tr', tb).forEach(function (tr, ri) {
+      var links = $$('a[href]', tr);
+      if ($('button,input,select', tr)) return;
+      if (links.length === 1) {
+        var h = links[0].getAttribute('href') || '';
+        if (!/^[a-z0-9\/._-]+\.html$/i.test(h)) return;
+        tr.style.cursor = 'pointer';
+        tr.addEventListener('click', function (e) { if (e.target.closest('a,button,summary')) return; ev('deadtap_tblrow'); window.location.href = h; });
+        return;
+      }
+      if (links.length || ti > 0 || !bkT) return;
+      tr.style.cursor = 'pointer'; tr.setAttribute('role', 'button'); tr.setAttribute('tabindex', '0');
+      var go = function () {
+        $$('form.bk').forEach(function (f) { var r = $('input[name="' + f.id + '-shift"][value="' + ri + '"]', f); if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); } });
+        if (modal && window.matchMedia('(max-width:979px)').matches) openM();
+        else { try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } }
+        ev('deadtap_tblrow');
+      };
+      tr.addEventListener('click', go); tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
+    });
+  });
   var revT = document.getElementById('reviews');
   $$('.bk-rate').forEach(function (el) { if (!revT || el.closest('a,button')) return; el.style.cursor = 'pointer';
     el.addEventListener('click', function () { try { revT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { revT.scrollIntoView(); } ev('deadtap_stars'); }); });

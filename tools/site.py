@@ -16,7 +16,7 @@ import guides as G
 import art as AR
 
 ROOT = B.ROOT
-V = "tr1207"  # app.js: filas de la tabla de recogida tocables (7-dic, de PC #247)
+V = "pk1207"  # app.js: "recogida en tu hotel" de la oferta tocable (7-dic, de PC #250)
 DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
 DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
 ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",

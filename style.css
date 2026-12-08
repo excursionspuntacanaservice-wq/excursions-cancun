@@ -1069,3 +1069,11 @@ body:has(.wa-back) .wa-fab{display:none}
 
 .bk-sum.ok .bk-wa2{display:block;margin-top:4px;font-size:.88rem;font-weight:600;color:#128C4B;text-decoration:underline;text-underline-offset:2px}
 .bk-sum.ok .bk-wa2::before{content:"💬 "}
+/* 8-dic noche (port PC #256): "Mañana · fecha" en la primera pantalla del móvil, como el Party Boat de Punta Cana */
+@media (max-width:979px){
+  .sa-tight.offer{gap:9px}
+  .sa-tight .v2-strip{margin-bottom:4px}
+  .sa-tight .v2-strip img{height:54px}
+  .sa-tight .offer-kids{font-size:.76rem}
+  .sa-tight .qk .dp>.lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}

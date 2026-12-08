@@ -1085,3 +1085,6 @@ body:has(.wa-back) .wa-fab{display:none}
 .rsm .x{position:absolute;top:6px;right:6px}
 body.rs-on .save{display:none}
 @media (min-width:980px){.rsm{left:24px;right:auto;bottom:24px;width:400px;margin:0}}
+
+/* 8-dic: título legible sobre la foto (port PC #264) */
+.th-v2 h1,.th-tour.th-v2 h1{text-shadow:0 1px 3px rgba(0,0,0,.6),0 2px 18px rgba(0,0,0,.55)}

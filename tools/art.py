@@ -15,7 +15,7 @@ L = {
 
 # etiqueta (kick), miga corta y preguntas de la portada que aplican (índices de k["faq"])
 META = {
-    "en": {"price": ("Price · Isla Mujeres", "Price", [0, 2, 3, 11]),
+    "en": {"price": ("Price · Isla Mujeres", "Price", [0, 2, 3, 11, 13]),
            "day": ("Itinerary · Isla Mujeres", "How the day goes", [2, 4, 7, 10]),
            "pick": ("Pickup · by hotel", "Pickup by hotel", [5, 6]),
            "how": ("Booking and payment", "How to book and pay", []),
@@ -28,7 +28,7 @@ META = {
            "tomorrow": ("Isla Mujeres · tomorrow", "Tomorrow", []),
            "couples": ("Isla Mujeres · couples", "For couples", []),
            "safe": ("Cancún · booking", "Book safely", [])},
-    "es": {"price": ("Precio · Isla Mujeres", "Precio", [0, 2, 3, 11]),
+    "es": {"price": ("Precio · Isla Mujeres", "Precio", [0, 2, 3, 11, 13]),
            "day": ("Itinerario · Isla Mujeres", "Cómo es el día", [2, 4, 7, 10]),
            "pick": ("Recogida · por hotel", "Recogida por hotel", [5, 6]),
            "how": ("Reserva y pago", "Cómo reservar y pagar", []),

@@ -380,3 +380,12 @@ pt/isla-mujeres-catamaran-from-sun-palace-cancun.html
 pt/isla-mujeres-catamaran-from-temptation-cancun-resort.html
 pt/isla-mujeres-catamaran-from-westin-lagunamar.html
 pt/isla-mujeres-catamaran-from-wyndham-alltra-cancun.html
+es/catamaran-isla-mujeres-desde-argentina.html
+es/catamaran-isla-mujeres-desde-chile.html
+es/catamaran-isla-mujeres-desde-colombia.html
+es/catamaran-isla-mujeres-desde-espana.html
+es/catamaran-isla-mujeres-desde-mexico.html
+es/catamaran-isla-mujeres-desde-peru.html
+isla-mujeres-catamaran-for-canadian-travelers.html
+isla-mujeres-catamaran-for-uk-travelers.html
+isla-mujeres-catamaran-for-us-travelers.html

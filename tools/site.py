@@ -17,7 +17,7 @@ import paises as PA  # 8-dic: páginas por país (port PC #254)
 import art as AR
 
 ROOT = B.ROOT
-V = "dq1208"  # app.js: "¿Cuándo vas?" fecha primero en visor de fotos y artículos (8-dic, de PC #252)
+V = "wa1208"  # app.js: atajo WhatsApp con datos en el paso 2 (8-dic, de PC #255)
 DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
 DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
 ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",

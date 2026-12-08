@@ -17,7 +17,7 @@ import paises as PA  # 8-dic: páginas por país (port PC #254)
 import art as AR
 
 ROOT = B.ROOT
-V = "rs1208"  # 8-dic: "Retoma tu reserva" (port PC #262); antes tt1208: 8-dic noche: fecha "Mañana" en la primera pantalla del móvil (port PC #256); antes wa1208 atajo WhatsApp paso 2
+V = "rs1208b"  # slug EN/ES; 8-dic: "Retoma tu reserva" (port PC #262); antes tt1208: 8-dic noche: fecha "Mañana" en la primera pantalla del móvil (port PC #256); antes wa1208 atajo WhatsApp paso 2
 DEPS = ["08:30", "10:00", "11:30", "13:00", "14:30"]
 DEP_LABELS = ["8:30 AM · Punta Norte", "10:00 AM · Las Perlas", "11:30 AM · Punta Norte", "1:00 PM · Las Perlas", "2:30 PM · Punta Norte"]
 ZONE_ORDER = ["Cancún Hotel Zone", "Cancún", "Cancún downtown", "Playa Mujeres", "Costa Mujeres", "Puerto Morelos", "Playa del Carmen", "Playacar",

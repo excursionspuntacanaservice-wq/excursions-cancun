@@ -13,6 +13,7 @@ from texts_k import K
 import policies as POL
 import dark as DK
 import guides as G
+import paises as PA  # 8-dic: páginas por país (port PC #254)
 import art as AR
 
 ROOT = B.ROOT
@@ -126,9 +127,11 @@ def llms_txt(hs, top):
          "## Pages (English)", f"- [Tour and booking]({url('en', 'index.html')})", f"- [Price]({url('en', en['price'])})",
          f"- [Pickup time by hotel]({url('en', he['pick_page'])})", f"- [How the day works]({url('en', he['day_page'])})"]
     L += [f"- [{G.LLMS_NAME['en'].get(x, G.NAME['en'][x])}]({url('en', G.SLUG['en'][x])})" for x in G.KEYS]
+    L += [f"- [{PA.name('en', c)}]({url('en', fn)})" for fn, c, _ in PA.EN]  # 8-dic páginas por país
     L += [f"- [How to book and pay]({url('en', en['how'])})", "", "## Páginas (español)", f"- [Tour y reserva]({url('es', 'index.html')})",
           f"- [Precio]({url('es', es['price'])})", f"- [Hora de recogida por hotel]({url('es', hs_['pick_page'])})"]
     L += [f"- [{G.LLMS_NAME['es'].get(x, G.NAME['es'][x])}]({url('es', G.SLUG['es'][x])})" for x in G.KEYS]
+    L += [f"- [{PA.name('es', c)}]({url('es', fn)})" for fn, c, _ in PA.ES]  # 8-dic páginas por país
     L += ["", "## Pickup time by hotel (hotel pickup time for each departure: " + " / ".join(d.split(" · ")[0] for d in DEP_LABELS) + ")"]
     for disp, (n, z, tm) in top:
         ts = " / ".join(x or "—" for x in tm)
@@ -209,7 +212,7 @@ def build():
               f"<h1>{t['price_h1']}</h1><div class=\"tbl kv\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>" + G.fam_total(lang, B.ADULT, B.CHILD) + cmp, art=A("price", t["price"]),
               ld=[c["agency"], trip_ld(c, lang, "index.html", "Isla Mujeres Full Experience")]))  # 7-dic: precios en schema (portado de PC #249)
         steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
-        write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], AR.HOW[lang](B.EMAIL, steps), art=A("how", t["how"])))
+        write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], AR.HOW[lang](B.EMAIL, steps) + PA.hub(lang), art=A("how", t["how"])))
         # guías SEO/AEO (con niños, horarios, dónde reservar, catamarán o ferry)
         by_z = {}
         for n, z, tm in hs:
@@ -227,6 +230,12 @@ def build():
         for key, (gtitle, gdesc, gbody, gfaq) in G.extra_pages(lang, B.BRAND, B.ADULT, B.LEGAL, B.EMAIL).items():  # PR #15 pasado a tools
             write(d + G.SLUG[lang][key], P.plain_page(c, lang, G.SLUG[lang][key], G.SLUG[other][key], gtitle, gdesc, gbody, art=A(key, G.SLUG[lang][key], faq_x=gfaq)))
             sm.append(url(lang, G.SLUG[lang][key]))
+        # páginas por país (8-dic, port PC #254): sin hreflang, cada país es una página distinta
+        for fn, ptitle, pdesc, pbody, pfaq, pcrumb, pkick, pfinal in PA.pages(lang, B.ADULT, B.CHILD, B.WHATSAPP):
+            pg = P.plain_page(c, lang, fn, B.T[other]["how"], ptitle, pdesc, pbody, art={"kick": pkick, "crumb": pcrumb, "more": [x for x in lk_all if x[0] != fn], "faq": pfaq, "final": pfinal})
+            pg = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", pg)
+            write(d + fn, pg)
+            sm.append(url(lang, fn))
         # políticas (términos, cancelación y reembolso, privacidad, quiénes somos) — requisito de Stripe
         pol = POL.pages(lang, B.BRAND, B.LEGAL, B.EMAIL, B.ADULT, B.CHILD, lambda k: POL.SLUG[lang][k])
         for key, (ptitle, pdesc, pbody) in pol.items():

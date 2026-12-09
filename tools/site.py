@@ -30,6 +30,11 @@ B.H["en"].update(hotel_p2="Pickup at {h} ({z}). Pick your departure and see your
                  hotel_a2="Pickup at {h} by departure: {t}. The time also comes with your ticket.")
 B.H["es"].update(hotel_p2="Recogida en {h} ({z}). Elige tu salida y mira la hora exacta de recogida antes de pagar.",
                  hotel_a2="Recogida en {h} según la salida: {t}. La hora también llega con tu ticket.")
+# 9-dic agente diario: GSC 28 d = páginas de hotel en pos. 5–11 con ~130 impresiones y 0 clics. El snippet decía lo mismo
+# en las 43 (bar, lunch, snorkel). Ahora lleva la hora real de recogida de ESE hotel (salida 8:30, datos de Joel) + todo
+# incluido (muelle) + cancelación gratis 24 h. FR/PT/DE/IT/PL: patrón en tools/i18n.py. Medir clics de hoteles el 23-dic.
+B.H["en"]["hotel_desc"] = "Pickup at {h} at {t} for the 8:30 AM boat. $99 with open bar, lunch, snorkel and dock fee included. Free cancellation up to 24 h."
+B.H["es"]["hotel_desc"] = "Recogida en {h} a las {t} para el barco de las 8:30 AM. $99 con barra libre, almuerzo, snorkel y muelle incluidos. Cancelación gratis hasta 24 h antes."
 B.H["en"]["day_note"] = "Return times for each departure are being confirmed with the operator."
 B.H["es"]["day_note"] = "Estamos confirmando con el operador la hora de regreso de cada salida."
 
@@ -170,7 +175,7 @@ def build():
             fn = h["hotel_pre"] + B.slug(disp) + ".html"
             ofn = B.H[other]["hotel_pre"] + B.slug(disp) + ".html"
             title = h["hotel_title"].format(h=disp)
-            desc = h["hotel_desc"].format(h=disp)
+            desc = h["hotel_desc"].format(h=disp, t=tm[0])
             q = (h["hotel_q"].format(h=disp), h["hotel_a2"].format(h=disp, t=", ".join(f"{a} → {b}" for a, b in zip(DEP_LABELS, tm) if b)))
             ld = [c["agency"], trip_ld(c, lang, fn, f"Isla Mujeres catamaran from {disp}"), faq_ld([q] + k["faq"])]
             write(d + fn, P.tour_page(c, lang, fn, ofn, title, desc, ld, hotel=(disp, zname(z, lang), tm, rt[disp])))

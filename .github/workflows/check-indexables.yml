@@ -21,3 +21,4 @@ jobs:
       - run: python3 tools/check_resume.py
       - run: python3 tools/check_hero_legible.py
       - run: python3 tools/check_ret_yield.py
+      - run: python3 tools/check_hotel_desc.py

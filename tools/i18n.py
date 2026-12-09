@@ -40,6 +40,12 @@ PAT_SRC = [
    "de": "Katamaran-Tour nach Isla Mujeres mit Abholung am {h}: Privilege-Bar, Lunchbox, Schnorcheln und 2,5 Stunden auf der Insel. 99 $ pro Erwachsenem.",
    "it": "Tour in catamarano a Isla Mujeres con ritiro al {h}: bar Privilege, box lunch, snorkeling e 2,5 ore sull’isola. 99 $ a adulto.",
    "pl": "Rejs katamaranem na Isla Mujeres z odbiorem z {h}: bar Privilege, lunch box, snorkeling i 2,5 godziny na wyspie. 99 $ za osobę dorosłą."}),
+ (r"Pickup at {H} at (?P<t>\d{1,2}:\d{2} [AP]M) for the 8:30 AM boat\. \$99 with open bar, lunch, snorkel and dock fee included\. Free cancellation up to 24 h\.", {  # 9-dic snippet de hotel
+   "fr": "Prise en charge à {h} à {t} pour le bateau de 8:30 AM. 99 $ avec open bar, déjeuner, snorkeling et taxe du quai inclus. Annulation gratuite jusqu’à 24 h avant.",
+   "pt": "Busca no {h} às {t} para o barco das 8:30 AM. US$ 99 com open bar, almoço, snorkel e taxa do píer incluídos. Cancelamento grátis até 24 h antes.",
+   "de": "Abholung am {h} um {t} für das Boot um 8:30 AM. 99 $ inkl. Open Bar, Mittagessen, Schnorcheln und Hafengebühr. Kostenlose Stornierung bis 24 h vorher.",
+   "it": "Ritiro al {h} alle {t} per la barca delle 8:30 AM. 99 $ con open bar, pranzo, snorkeling e tassa del molo inclusi. Cancellazione gratuita fino a 24 h prima.",
+   "pl": "Odbiór z {h} o {t} na łódź o 8:30 AM. 99 $ z open barem, lunchem, snorkelingiem i opłatą portową w cenie. Bezpłatne anulowanie do 24 h przed."}),
  (r"Isla Mujeres catamaran from {H}", {
    "fr": "Catamaran pour Isla Mujeres depuis {h}", "pt": "Catamarã a Isla Mujeres saindo do {h}", "de": "Katamaran nach Isla Mujeres ab {h}",
    "it": "Catamarano a Isla Mujeres da {h}", "pl": "Katamaran na Isla Mujeres z {h}"}),

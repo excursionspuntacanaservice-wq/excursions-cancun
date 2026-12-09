@@ -389,3 +389,5 @@ es/catamaran-isla-mujeres-desde-peru.html
 isla-mujeres-catamaran-for-canadian-travelers.html
 isla-mujeres-catamaran-for-uk-travelers.html
 isla-mujeres-catamaran-for-us-travelers.html
+cancun-spring-break-catamaran-groups.html
+es/spring-break-cancun-catamaran-grupos.html

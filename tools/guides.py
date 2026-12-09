@@ -16,21 +16,25 @@ SLUG = {
     "en": {"kids": "isla-mujeres-catamaran-with-kids.html", "deps": "isla-mujeres-catamaran-departure-times.html",
            "where": "where-to-book-isla-mujeres-catamaran.html", "ferry": "isla-mujeres-catamaran-or-ferry.html",
            "weather": "isla-mujeres-catamaran-bad-weather.html", "tomorrow": "isla-mujeres-catamaran-tomorrow.html",
-           "couples": "isla-mujeres-catamaran-for-couples.html", "safe": "book-cancun-tours-safely.html"},
+           "couples": "isla-mujeres-catamaran-for-couples.html", "safe": "book-cancun-tours-safely.html",
+           "springbreak": "cancun-spring-break-catamaran-groups.html"},
     "es": {"kids": "catamaran-isla-mujeres-con-ninos.html", "deps": "horarios-catamaran-isla-mujeres.html",
            "where": "donde-reservar-catamaran-isla-mujeres.html", "ferry": "catamaran-o-ferry-isla-mujeres.html",
            "weather": "catamaran-isla-mujeres-mal-tiempo.html", "tomorrow": "catamaran-isla-mujeres-manana.html",
-           "couples": "catamaran-isla-mujeres-en-pareja.html", "safe": "reservar-tour-cancun-seguro.html"},
+           "couples": "catamaran-isla-mujeres-en-pareja.html", "safe": "reservar-tour-cancun-seguro.html",
+           "springbreak": "spring-break-cancun-catamaran-grupos.html"},
 }
 NAME = {
     "en": {"kids": "Isla Mujeres catamaran with kids: price by age", "deps": "Departure times and which one to choose",
            "where": "Where to book the Isla Mujeres catamaran", "ferry": "Catamaran tour or ferry to Isla Mujeres?",
            "weather": "Isla Mujeres catamaran and bad weather: what happens", "tomorrow": "Isla Mujeres catamaran tomorrow: book tonight",
-           "couples": "Isla Mujeres catamaran for couples", "safe": "How to book a Cancún tour safely online"},
+           "couples": "Isla Mujeres catamaran for couples", "safe": "How to book a Cancún tour safely online",
+           "springbreak": "Spring break in Cancún: Isla Mujeres catamaran for groups"},
     "es": {"kids": "Catamarán a Isla Mujeres con niños: precio por edad", "deps": "Horarios de salida y cuál elegir",
            "where": "Dónde reservar el catamarán a Isla Mujeres", "ferry": "¿Tour en catamarán o ferry a Isla Mujeres?",
            "weather": "Catamarán a Isla Mujeres con mal tiempo: qué pasa", "tomorrow": "Catamarán a Isla Mujeres mañana: reserva hoy",
-           "couples": "Catamarán a Isla Mujeres en pareja", "safe": "Cómo reservar un tour en Cancún sin riesgo"},
+           "couples": "Catamarán a Isla Mujeres en pareja", "safe": "Cómo reservar un tour en Cancún sin riesgo",
+           "springbreak": "Spring break en Cancún: catamarán a Isla Mujeres para grupos"},
 }
 
 # llms.txt: nombre más largo para la guía de mañana
@@ -38,7 +42,7 @@ LLMS_NAME = {"en": {"tomorrow": "Isla Mujeres catamaran tomorrow: book tonight, 
              "es": {"tomorrow": "Catamarán a Isla Mujeres mañana: reserva hoy, recogida por zona"}}
 # orden de guías en listas (portada, hoteles, llms.txt)
 KEYS = ("deps", "kids", "where", "ferry", "weather", "tomorrow", "couples", "safe")
-EXTRA_KEYS = ("couples", "safe")  # guías de PR #15 (orden de llms.txt y de "Más guías" igual que lo publicado)
+EXTRA_KEYS = ("couples", "safe", "springbreak")  # springbreak: Carlos 9-dic (grupos spring break)  # guías de PR #15 (orden de llms.txt y de "Más guías" igual que lo publicado)
 UPD_C = {"en": "Updated December 2, 2026", "es": "Actualizado el 2 de diciembre de 2026"}
 TOM_ZONES = {"en": ("Cancún Hotel Zone", "Playa Mujeres", "Playa del Carmen"), "es": ("Zona Hotelera de Cancún", "Playa Mujeres", "Playa del Carmen")}
 WA_NUM = "13072426393"
@@ -190,6 +194,7 @@ def extra_pages(lang, brand, adult, legal, email):
                      [("Is it safe to book a Cancún tour online?", f"Yes, if you pay by card on a secure checkout, get a ticket by email and have free cancellation. With {brand} you pay on Stripe and can cancel free up to 24 hours before."),
                       ("Is the dock fee included?", f"Yes. The ${adult} Isla Mujeres catamaran includes hotel pickup and the $20 dock fee."),
                       ("Can I pay with a card from outside the US?", "Yes, with any card enabled for international purchases. The charge is in US dollars and your bank converts it.")]),
+            "springbreak": _springbreak("en", adult, up),
         }
     couples = up + f"""<p class="lead-d">Para una pareja, el catamarán a Isla Mujeres desde Cancún cuesta <b>${two} los dos</b> (${adult} por adulto), con <b>recogida en el hotel, barra libre a bordo, box lunch, 25 minutos de snorkel y 2.5 horas libres en Isla Mujeres</b>. El impuesto de muelle ya está incluido y la cancelación es gratis hasta 24 horas antes.</p><div class="tbl kv"><table><tr><td>Precio para dos adultos</td><td><b>${two}</b></td></tr><tr><td>Duración</td><td><b>Unas 5 horas + traslado</b></td></tr><tr><td>Tiempo libre en la isla</td><td><b>2.5 horas</b></td></tr><tr><td>Cancelación</td><td><b>Gratis hasta 24 h antes</b></td></tr></table></div><h2>Lo que hacen juntos</h2><ul class="chk"><li>Navegar desde Cancún con bebidas de la barra a bordo</li><li>Snorkel juntos 25 minutos, equipo incluido</li><li>2.5 horas libres en Isla Mujeres: playa, paseo por el pueblo o el club de playa IXI opcional ($5 de entrada)</li><li>Box lunch a bordo y anfitrión bilingüe</li></ul><h2>Qué no incluye</h2><p>Entrada al club de playa IXI ($5, opcional), fotos y propinas.</p>"""
     safe = up + f"""<p class="lead-d">Para reservar sin riesgo: paga <b>con tarjeta en una página segura</b>, recibe el <b>ticket por correo</b>, verifica que la <b>cancelación sea gratis</b> y que la <b>recogida en el hotel y el impuesto de muelle</b> estén en el precio y no se cobren ese día. Evita pagar en efectivo a vendedores en la calle.</p><h2>4 cosas a revisar antes de pagar</h2><ol><li><b>Pago con tarjeta en página segura.</b> Con nosotros pagas con tarjeta en dólares en la página de Stripe. Sirve cualquier tarjeta habilitada para compras internacionales.</li><li><b>Ticket por correo</b> con tu fecha y los datos de recogida.</li><li><b>Cancelación gratis</b> hasta 24 horas antes, con reembolso completo.</li><li><b>Sin cobros sorpresa.</b> Muchos tours parecen más baratos porque cobran aparte el traslado y el impuesto de muelle de $20. Nuestros ${adult} ya incluyen los dos.</li></ol><h2>Quién está detrás</h2><p>{brand} la opera {legal}, con correo {email}.</p>"""
@@ -202,4 +207,30 @@ def extra_pages(lang, brand, adult, legal, email):
                  [("¿Es seguro reservar un tour en Cancún por internet?", f"Sí, si pagas con tarjeta en una página segura, recibes ticket por correo y tienes cancelación gratis. Con {brand} pagas en Stripe y puedes cancelar gratis hasta 24 horas antes."),
                   ("¿El impuesto de muelle está incluido?", f"Sí. El catamarán a Isla Mujeres de ${adult} incluye la recogida en el hotel y el impuesto de muelle de $20."),
                   ("¿Puedo pagar con tarjeta de fuera de EE. UU.?", "Sí, con cualquier tarjeta habilitada para compras internacionales. El cobro es en dólares y tu banco hace la conversión.")]),
+        "springbreak": _springbreak("es", adult, up),
     }
+
+
+def _springbreak(lang, adult, up):
+    """Spring break en Cancún para grupos (Carlos 9-dic-2026). Solo hechos: precio normal, sin descuento de grupo."""
+    wa = "https://wa.me/" + WA_NUM + "?text=" + ("Hi!%20Spring%20break%20group%20for%20Isla%20Mujeres%3A%20people%20%2F%20date%20%2F%20hotels%3A%20" if lang == "en" else "Hola!%20Grupo%20de%20spring%20break%20para%20Isla%20Mujeres%3A%20personas%20%2F%20fecha%20%2F%20hoteles%3A%20")
+    sizes = (10, 15, 20, 30, 40)
+    if lang == "en":
+        rows = "".join(f"<tr><td>{n} adults</td><td><b>${n*adult:,}</b></td></tr>" for n in sizes)
+        body = up + f"""<p class="lead-d">For a spring break group in Cancún, the Isla Mujeres catamaran is <b>${adult} per adult</b> with <b>hotel pickup, open bar on board, box lunch, a 25-minute snorkel stop with gear and the dock fee</b> included. About 5 hours plus the hotel ride, with 2.5 hours free on Isla Mujeres. Free cancellation up to 24 hours before.</p><p><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">Send us your group on WhatsApp</a></p><h2>Group totals</h2><div class="tbl kv"><table>{rows}</table></div><p>Kids 5 to 11 pay $69 and 0 to 4 go free. Tips and the optional IXI beach club entry ($5) are not included.</p><h2>How it works for a group</h2><ul class="chk"><li><b>Tell us 3 things:</b> how many people, the date and departure you like, and the hotels where the group is staying.</li><li><b>Space for the whole group:</b> for 10 or more we confirm space on the same departure before you pay.</li><li><b>One pickup per hotel</b>, with the pickup point and time for each hotel.</li><li><b>One organizer pays</b> by card on Stripe's secure page, in US dollars (Apple Pay and Google Pay work). Tickets by email.</li><li><b>Free cancellation</b> up to 24 hours before with a full refund; if the port closes for weather, new date or full refund.</li></ul>"""
+        faq = [("How much is the Isla Mujeres catamaran for a spring break group in Cancún?", f"${adult} per adult with hotel pickup and drop-off, open bar on board, box lunch, a 25-minute snorkel stop with gear and the dock fee included. A group of 10 pays ${10*adult:,} and a group of 20 pays ${20*adult:,}."),
+               ("Can our group stay in different hotels?", "Yes. Each hotel gets its own pickup. Send us the hotels before you pay and we tell you the pickup point and time for each one."),
+               ("Can one person pay for the whole group?", "Yes. One organizer pays the total by card on Stripe's secure page, in US dollars. Tickets arrive by email."),
+               ("Can a big group go on the same boat?", "For groups of 10 or more, message us with the date, departure and number of people first: we confirm space for the whole group before you pay.")]
+        return ("Cancún spring break catamaran to Isla Mujeres for groups: price and pickup",
+                f"Spring break in Cancún: Isla Mujeres catamaran with open bar, snorkel and box lunch, ${adult} per adult with hotel pickup. Groups: one organizer pays, pickup at each hotel, free cancellation 24 h.",
+                f"<h1>{NAME['en']['springbreak']}</h1>{body}", faq)
+    rows = "".join(f"<tr><td>{n} adultos</td><td><b>${n*adult:,}</b></td></tr>" for n in sizes)
+    body = up + f"""<p class="lead-d">Para un grupo de spring break en Cancún, el catamarán a Isla Mujeres cuesta <b>${adult} por adulto</b> con <b>recogida en el hotel, barra libre a bordo, box lunch, 25 minutos de snorkel con equipo e impuesto de muelle</b> incluidos. Unas 5 horas más el traslado, con 2.5 horas libres en Isla Mujeres. Cancelación gratis hasta 24 horas antes.</p><p><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener">Mándanos tu grupo por WhatsApp</a></p><h2>Total por grupo</h2><div class="tbl kv"><table>{rows}</table></div><p>Niños de 5 a 11 pagan $69 y de 0 a 4 van gratis. No incluye propinas ni la entrada opcional al club IXI ($5).</p><h2>Cómo funciona para un grupo</h2><ul class="chk"><li><b>Dinos 3 cosas:</b> cuántos son, la fecha y salida que prefieren, y los hoteles donde se hospeda el grupo.</li><li><b>Lugar para todo el grupo:</b> con 10 o más confirmamos lugar en la misma salida antes de pagar.</li><li><b>Una recogida por hotel</b>, con el punto y la hora de cada uno.</li><li><b>Un organizador paga</b> con tarjeta en la página segura de Stripe, en dólares. Tickets por correo.</li><li><b>Cancelación gratis</b> hasta 24 horas antes con reembolso completo; si cierran el puerto por clima, otra fecha o reembolso.</li></ul>"""
+    faq = [("¿Cuánto cuesta el catamarán a Isla Mujeres para un grupo de spring break?", f"${adult} por adulto con recogida y regreso al hotel, barra libre a bordo, box lunch, snorkel con equipo e impuesto de muelle. Un grupo de 10 paga ${10*adult:,} y uno de 20 paga ${20*adult:,}."),
+           ("¿El grupo puede estar en hoteles distintos?", "Sí. Cada hotel tiene su propia recogida. Mándanos los hoteles antes de pagar y te decimos el punto y la hora de cada uno."),
+           ("¿Puede pagar una sola persona por todo el grupo?", "Sí. Un organizador paga el total con tarjeta en la página segura de Stripe, en dólares. Los tickets llegan por correo."),
+           ("¿Un grupo grande puede ir en el mismo barco?", "Con 10 o más, escríbenos primero con fecha, salida y número de personas: confirmamos lugar para todo el grupo antes de pagar.")]
+    return ("Spring break en Cancún: catamarán a Isla Mujeres para grupos, precio y recogida",
+            f"Spring break en Cancún: catamarán a Isla Mujeres con barra libre, snorkel y box lunch, ${adult} por adulto con recogida en el hotel. Grupos: paga un organizador, recogida en cada hotel, cancelación gratis 24 h.",
+            f"<h1>{NAME['es']['springbreak']}</h1>{body}", faq)

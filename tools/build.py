@@ -72,8 +72,8 @@ T = {
  "es": {
   "dir": "es/", "home": "index.html", "price": "precio-tour-isla-mujeres.html", "how": "como-reservar-y-pagar.html",
   "thanks": "gracias.html", "terms": "terminos.html",
-  "title": "Tour a Isla Mujeres en catamarán desde Cancún – $99 Full Experience",
-  "desc": "Catamarán a Isla Mujeres desde Cancún: barra Privilege a bordo, box lunch, snorkel de 25 minutos con equipo y 2.5 horas libres en la isla. $99 por adulto.",
+  "title": "Excursión a Isla Mujeres desde Cancún: tour en catamarán $99",  # 11-dic: GSC "excursion isla mujeres" (17 impr., pos 69,6) = consulta n.º 1 y la portada ES no decía "excursión"
+  "desc": "Excursión a Isla Mujeres desde Cancún en catamarán con recogida en tu hotel: barra Privilege a bordo, box lunch, snorkel de 25 minutos con equipo y 2.5 horas libres en la isla. $99 por adulto.",
   "h1": "Tour a Isla Mujeres en catamarán desde Cancún",
   "lead": "Navega a Isla Mujeres, haz snorkel en agua turquesa y disfruta 2.5 horas libres en la isla. Pagas en línea y recibes tu ticket por correo.",
   "per": "por adulto", "kids": f"Niños 5–11 ${CHILD} · 0–4 gratis",

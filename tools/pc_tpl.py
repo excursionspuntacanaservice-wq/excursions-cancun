@@ -224,7 +224,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
         rows = "".join(f'<tr><th scope="row"><a href="{d}{h["hotel_pre"]}{sl}.html">{e(n)}</a></th>' + "".join(f'<td class="tm">{x or "—"}</td>' for x in tm) + "</tr>" for n, sl, tm in c["top_tm"])
         pk_tbl = f'<details class="pkt"><summary>{k["pk_sum"]}</summary><div class="tbl"><table><thead><tr><th scope="col">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div></details>'
         pk_intro = k["pk_intro"]
-    faq_items = ([(h["hotel_q"].format(h=hn), h["hotel_a2"].format(h=hn, t=", ".join(f"{dl} → {tm}" for dl, tm in zip(c["dep_labels"], hotel[2]) if tm)))] if hotel else []) + k["faq"]
+    faq_items = (list(hotel[4]) + k["faq"]) if hotel and len(hotel) > 4 else ([(h["hotel_q"].format(h=hn), h["hotel_a2"].format(h=hn, t=", ".join(f"{dl} → {tm}" for dl, tm in zip(c["dep_labels"], hotel[2]) if tm)))] if hotel else []) + k["faq"]
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items)
     faq_ask = (f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_p"]}</p><a class="btn btn-wa" href="{wa_url}" target="_blank" rel="noopener">{WA_SVG}<span>{k["ask_wa"]}</span></a></div>' if c["wa"] else
                f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_mail"]}</p><a class="btn btn-sea" href="mailto:{c["email"]}">{c["email"]}</a></div>')

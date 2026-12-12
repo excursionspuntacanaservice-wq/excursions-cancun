@@ -68,6 +68,15 @@ PAT_SRC = [
    "de": "Abholung am {h} je nach Abfahrt: {t}. Die Uhrzeit steht auch auf Ihrem Ticket.",
    "it": "Ritiro al {h} in base alla partenza: {t}. L’orario arriva anche con il biglietto.",
    "pl": "Odbiór z {h} według rejsu: {t}. Godzina jest też na Twoim bilecie."}),
+ (r"What excursions can I book from {H}\?", {  # 12-dic consultas "<hotel> excursions"
+   "fr": "Quelles excursions puis-je réserver depuis {h} ?", "pt": "Quais passeios posso reservar saindo do {h}?", "de": "Welche Ausflüge kann ich ab {h} buchen?",
+   "it": "Quali escursioni posso prenotare dal {h}?", "pl": "Jakie wycieczki mogę zarezerwować z {h}?"}),
+ (r"From {H} we offer the Isla Mujeres catamaran excursion \(about 5 hours\): pickup at your hotel at (?P<t>\d{1,2}:\d{2} [AP]M) for the 8:30 AM boat, with open bar, lunch, snorkel and dock fee included\. \$99 per adult, \$69 for kids 5–11, free cancellation up to 24 h\.", {
+   "fr": "Depuis {h}, nous proposons l’excursion en catamaran à Isla Mujeres (environ 5 heures) : prise en charge à votre hôtel à {t} pour le bateau de 8:30 AM, avec open bar, déjeuner, snorkeling et taxe du quai inclus. 99 $ par adulte, 69 $ pour les enfants de 5 à 11 ans, annulation gratuite jusqu’à 24 h avant.",
+   "pt": "Do {h} oferecemos o passeio de catamarã a Isla Mujeres (cerca de 5 horas): busca no seu hotel às {t} para o barco das 8:30 AM, com open bar, almoço, snorkel e taxa do píer incluídos. US$ 99 por adulto, US$ 69 crianças de 5 a 11 anos, cancelamento grátis até 24 h antes.",
+   "de": "Ab {h} bieten wir den Katamaran-Ausflug nach Isla Mujeres an (ca. 5 Stunden): Abholung an Ihrem Hotel um {t} für das Boot um 8:30 AM, inkl. Open Bar, Mittagessen, Schnorcheln und Hafengebühr. 99 $ pro Erwachsenem, 69 $ für Kinder von 5–11, kostenlose Stornierung bis 24 h vorher.",
+   "it": "Dal {h} offriamo l’escursione in catamarano a Isla Mujeres (circa 5 ore): ritiro in hotel alle {t} per la barca delle 8:30 AM, con open bar, pranzo, snorkeling e tassa del molo inclusi. 99 $ per adulto, 69 $ per bambini 5–11 anni, cancellazione gratuita fino a 24 h prima.",
+   "pl": "Z {h} oferujemy wycieczkę katamaranem na Isla Mujeres (ok. 5 godzin): odbiór z hotelu o {t} na łódź o 8:30 AM, z open barem, lunchem, snorkelingiem i opłatą portową w cenie. 99 $ za osobę dorosłą, 69 $ za dzieci 5–11 lat, bezpłatne anulowanie do 24 h przed."}),
  (r"for the (?P<t>\d{1,2}:\d{2} [AP]M) departure\. Your ticket arrives by email as soon as you pay\.", {
    "fr": "pour le départ de {t}. Votre billet arrive par e-mail dès le paiement.", "pt": "para a saída das {t}. O ingresso chega por e-mail assim que você paga.",
    "de": "für die Abfahrt um {t}. Ihr Ticket kommt per E-Mail, sobald Sie bezahlen.", "it": "per la partenza delle {t}. Il biglietto arriva via e-mail appena paghi.",

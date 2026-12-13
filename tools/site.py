@@ -35,6 +35,21 @@ B.H["es"].update(hotel_p2="Recogida en {h} ({z}). Elige tu salida y mira la hora
 # incluido (muelle) + cancelación gratis 24 h. FR/PT/DE/IT/PL: patrón en tools/i18n.py. Medir clics de hoteles el 23-dic.
 B.H["en"]["hotel_desc"] = "Pickup at {h} at {t} for the 8:30 AM boat. $99 with open bar, lunch, snorkel and dock fee included. Free cancellation up to 24 h."
 B.H["es"]["hotel_desc"] = "Recogida en {h} a las {t} para el barco de las 8:30 AM. $99 con barra libre, almuerzo, snorkel y muelle incluidos. Cancelación gratis hasta 24 h antes."
+# 12-dic agente diario: GSC 28 d = consultas "<hotel> excursions" (grand park royal, secrets the vine, riu kukulkan,
+# hard rock cancun) caen en páginas de hotel en pos. 17–46: la página no decía "excursions/excursiones" en ningún lado.
+# Respuesta exacta en la FAQ (visible + schema) con la hora real de recogida para el barco de 8:30. Medir 26-dic.
+B.H["en"].update(hotel_xq="What excursions can I book from {h}?",
+                 hotel_xa="From {h} we offer the Isla Mujeres catamaran excursion (about 5 hours): pickup at your hotel at {t} for the 8:30 AM boat, with open bar, lunch, snorkel and dock fee included. ${a} per adult, ${c} for kids 5–11, free cancellation up to 24 h.")
+B.H["es"].update(hotel_xq="¿Qué excursiones puedo reservar desde {h}?",
+                 hotel_xa="Desde {h} ofrecemos la excursión en catamarán a Isla Mujeres (unas 5 horas): recogida en tu hotel a las {t} para el barco de las 8:30 AM, con barra libre, almuerzo, snorkel y muelle incluidos. ${a} por adulto, ${c} niños de 5 a 11 y cancelación gratis hasta 24 h antes.")
+
+
+def hotel_faq(lang, disp, tm):
+    h = B.H[lang]
+    return [(h["hotel_q"].format(h=disp), h["hotel_a2"].format(h=disp, t=", ".join(f"{a} → {b}" for a, b in zip(DEP_LABELS, tm) if b))),
+            (h["hotel_xq"].format(h=disp), h["hotel_xa"].format(h=disp, t=tm[0], a=B.ADULT, c=B.CHILD))]
+
+
 B.H["en"]["day_note"] = "Return times for each departure are being confirmed with the operator."
 B.H["es"]["day_note"] = "Estamos confirmando con el operador la hora de regreso de cada salida."
 
@@ -176,9 +191,9 @@ def build():
             ofn = B.H[other]["hotel_pre"] + B.slug(disp) + ".html"
             title = h["hotel_title"].format(h=disp)
             desc = h["hotel_desc"].format(h=disp, t=tm[0])
-            q = (h["hotel_q"].format(h=disp), h["hotel_a2"].format(h=disp, t=", ".join(f"{a} → {b}" for a, b in zip(DEP_LABELS, tm) if b)))
-            ld = [c["agency"], trip_ld(c, lang, fn, f"Isla Mujeres catamaran from {disp}"), faq_ld([q] + k["faq"])]
-            write(d + fn, P.tour_page(c, lang, fn, ofn, title, desc, ld, hotel=(disp, zname(z, lang), tm, rt[disp])))
+            hq = hotel_faq(lang, disp, tm)
+            ld = [c["agency"], trip_ld(c, lang, fn, f"Isla Mujeres catamaran from {disp}"), faq_ld(hq + k["faq"])]
+            write(d + fn, P.tour_page(c, lang, fn, ofn, title, desc, ld, hotel=(disp, zname(z, lang), tm, rt[disp], hq)))
             sm.append(url(lang, fn))
         # recogida por hotel: tabla por zona con las 5 salidas
         tops = {by_n.lower(): disp for disp, (by_n, _, _) in top}

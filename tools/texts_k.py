@@ -15,7 +15,7 @@ def K(ADULT, CHILD, EMAIL):
   "notes": [("No extra fees.", "The total on the button is all you pay: catamaran, bar, box lunch, snorkel and hotel pickup included."), ("Free cancellation", "up to 24 h before, full refund to your card."), ("After payment:", "ticket by email at once, with your pickup time.")],
   "ask_wa": "Ask on WhatsApp", "q_first": "Questions first?", "chat_wa": "Chat on WhatsApp", "msg_wa": "Message us on WhatsApp",
   "hero_alt": "Catamaran sailing in turquoise water on the way to Isla Mujeres", "eyebrow": "Catamaran · snorkel · Isla Mujeres",
-  "lede": "Open bar on board, box lunch, a snorkel stop and 2.5 hours free on Isla Mujeres. Hotel pickup in Cancún.",
+  "lede": "$99 per adult with hotel pickup in Cancún: catamaran with Privilege open bar, box lunch, a 25-minute snorkel stop with gear and 2.5 hours free on Isla Mujeres, dock fee included. Free cancellation up to 24 h · booked direct with Excursions Cancún (CASTILLO GLOBAL LLC, USA).",
   "offer_kids": f"Kids 5–11 ${CHILD}<br>0–4 free · 12+ adult price", "key1": "Hotel pickup in Cancún", "key2": "Free cancellation 24 h",
   "offer_incl": "Catamaran · Privilege open bar · box lunch · 25-min snorkel with gear · 2.5 h on Isla Mujeres · nothing to pay at pickup",
   "qk_h": "Pick your date and see your total", "your_hotel": "Your hotel", "see_time": "(see your pickup time)", "continue": "Continue",
@@ -48,6 +48,7 @@ def K(ADULT, CHILD, EMAIL):
   "all_hotels": "See every hotel", "area": "Area", "hotels": "Hotels", "pickup": "Pickup", "dep": "Departure",
   "own_k": "A note from the owner", "own_q": f"“I'm Carlos. I run Excursions Punta Cana and now Cancún. You book directly with us, pay online and get your ticket by email. If anything goes wrong on your tour day, I fix it personally.”", "own_by": "Owner",
   "h_faq": "Questions and policies", "still_q": "Still have a question?", "still_p": "Message us on WhatsApp and we reply right away.", "still_mail": "Email us and we reply the same day.", "guides": "Guides",
+  "faq_home": [('Who operates your Isla Mujeres catamaran tour?', 'Excursions Cancún is run by CASTILLO GLOBAL LLC, a company registered in the United States. We answer WhatsApp ourselves. The day on the water is run by a local catamaran operator in Cancún that we work with directly. We are not a hotel tour desk and we do not resell through third-party platforms: you pay us directly by card through Stripe, and the price you see is the price you pay.')],
   "faq": [
    ("How much does the Isla Mujeres catamaran cost?", f"${ADULT} per adult and ${CHILD} per child aged 5 to 11. Children 0 to 4 go free and from 12 they pay the adult price. Hotel pickup, catamaran, open bar, box lunch and snorkel gear are included."),
    ("What is included?", "Catamaran to Isla Mujeres, Privilege open bar on board, box lunch, a 25-minute snorkel stop with gear, 2.5 hours free on the island, a bilingual host, the dock fee and hotel pickup."),
@@ -79,7 +80,7 @@ def K(ADULT, CHILD, EMAIL):
   "notes": [("Sin cargos extra.", "El total del botón es todo lo que pagas: catamarán, barra, box lunch, snorkel y recogida en el hotel incluidos."), ("Cancelación gratis", "hasta 24 h antes, reembolso completo a tu tarjeta."), ("Al pagar:", "ticket por correo al momento, con tu hora de recogida.")],
   "ask_wa": "Pregunta por WhatsApp", "q_first": "¿Dudas antes?", "chat_wa": "Escríbenos por WhatsApp", "msg_wa": "Escríbenos por WhatsApp",
   "hero_alt": "Catamarán navegando en agua turquesa rumbo a Isla Mujeres", "eyebrow": "Catamarán · snorkel · Isla Mujeres",
-  "lede": "Barra libre a bordo, box lunch, parada de snorkel y 2.5 horas libres en Isla Mujeres. Recogida en tu hotel de Cancún.",
+  "lede": "US$99 por adulto con recogida en tu hotel de Cancún: catamarán con barra libre Privilege, box lunch, 25 minutos de snorkel con equipo y 2.5 horas libres en Isla Mujeres, impuesto de muelle incluido. Cancelación gratis hasta 24 h · reserva directa con Excursions Cancún (CASTILLO GLOBAL LLC, EE. UU.).",
   "offer_kids": f"Niños 5–11 ${CHILD}<br>0–4 gratis · 12+ precio adulto", "key1": "Recogida en tu hotel de Cancún", "key2": "Cancelación gratis 24 h",
   "offer_incl": "Catamarán · barra libre Privilege · box lunch · snorkel de 25 min con equipo · 2.5 h en Isla Mujeres · nada que pagar en la recogida",
   "qk_h": "Elige tu fecha y mira tu total", "your_hotel": "Tu hotel", "see_time": "(mira tu hora de recogida)", "continue": "Continuar",
@@ -112,6 +113,7 @@ def K(ADULT, CHILD, EMAIL):
   "all_hotels": "Ver todos los hoteles", "area": "Zona", "hotels": "Hoteles", "pickup": "Recogida", "dep": "Salida",
   "own_k": "Una nota del dueño", "own_q": "“Soy Carlos. Tengo Excursions Punta Cana y ahora Cancún. Reservas directo con nosotros, pagas en línea y te llega tu ticket por correo. Si algo sale mal el día de tu tour, lo resuelvo yo.”", "own_by": "Dueño",
   "h_faq": "Preguntas y políticas", "still_q": "¿Tienes otra pregunta?", "still_p": "Escríbenos por WhatsApp y te respondemos al momento.", "still_mail": "Escríbenos y te respondemos el mismo día.", "guides": "Guías",
+  "faq_home": [('¿Quién opera tu tour en catamarán a Isla Mujeres?', 'Excursions Cancún es de CASTILLO GLOBAL LLC, empresa registrada en Estados Unidos. Contestamos nosotros mismos el WhatsApp. El día en el mar lo opera un operador local de catamarán en Cancún con el que trabajamos directamente. No somos un tour desk de hotel ni revendemos por plataformas: nos pagas directo con tarjeta por Stripe y el precio que ves es el que pagas.')],
   "faq": [
    ("¿Cuánto cuesta el catamarán a Isla Mujeres?", f"${ADULT} por adulto y ${CHILD} por niño de 5 a 11 años. Niños de 0 a 4 van gratis y desde los 12 pagan precio de adulto. Incluye recogida en tu hotel, catamarán, barra libre, box lunch y equipo de snorkel."),
    ("¿Qué incluye?", "Catamarán a Isla Mujeres, barra libre Privilege a bordo, box lunch, parada de snorkel de 25 minutos con equipo, 2.5 horas libres en la isla, anfitrión bilingüe, cargo de muelle y recogida en tu hotel."),

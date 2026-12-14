@@ -182,7 +182,7 @@ def build():
             faq = [k["faq"][i] for i in idx] + [(q.format(**fmt), a.format(**fmt)) for q, a in AR.FAQ[lang].get(key, [])] + list(faq_x)
             return {"kick": kick, "crumb": crumb, "more": [x for x in lk_all if x[0] != fn], "faq": faq, "final": final}
         # tour (portada)
-        ld = [c["agency"], trip_ld(c, lang, "index.html", "Isla Mujeres Full Experience"), faq_ld(k["faq"])]
+        ld = [c["agency"], trip_ld(c, lang, "index.html", "Isla Mujeres Full Experience"), faq_ld(k.get("faq_home", []) + k["faq"])]
         write(d + "index.html", P.tour_page(c, lang, "index.html", "index.html", t["title"], t["desc"], ld))
         sm.append(url(lang, "index.html"))
         # páginas por hotel

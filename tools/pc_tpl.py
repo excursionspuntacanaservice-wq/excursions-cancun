@@ -224,7 +224,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
         rows = "".join(f'<tr><th scope="row"><a href="{d}{h["hotel_pre"]}{sl}.html">{e(n)}</a></th>' + "".join(f'<td class="tm">{x or "—"}</td>' for x in tm) + "</tr>" for n, sl, tm in c["top_tm"])
         pk_tbl = f'<details class="pkt"><summary>{k["pk_sum"]}</summary><div class="tbl"><table><thead><tr><th scope="col">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div></details>'
         pk_intro = k["pk_intro"]
-    faq_items = (list(hotel[4]) + k["faq"]) if hotel and len(hotel) > 4 else ([(h["hotel_q"].format(h=hn), h["hotel_a2"].format(h=hn, t=", ".join(f"{dl} → {tm}" for dl, tm in zip(c["dep_labels"], hotel[2]) if tm)))] if hotel else []) + k["faq"]
+    faq_items = (list(hotel[4]) + k["faq"]) if hotel and len(hotel) > 4 else ([(h["hotel_q"].format(h=hn), h["hotel_a2"].format(h=hn, t=", ".join(f"{dl} → {tm}" for dl, tm in zip(c["dep_labels"], hotel[2]) if tm)))] if hotel else k.get("faq_home", [])) + k["faq"]
     faq = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq_items)
     faq_ask = (f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_p"]}</p><a class="btn btn-wa" href="{wa_url}" target="_blank" rel="noopener">{WA_SVG}<span>{k["ask_wa"]}</span></a></div>' if c["wa"] else
                f'<div class="faq-ask"><p><b>{k["still_q"]}</b> {k["still_mail"]}</p><a class="btn btn-sea" href="mailto:{c["email"]}">{c["email"]}</a></div>')
@@ -237,7 +237,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
                f'<a class="btn btn-sea" href="mailto:{c["email"]}">{c["email"]}</a>')
     out = head(c, lang, fn, ofn, title, desc, ld) + header(c, lang, ofn)
     out += f"""<main id="main"><section class="th th-tour th-v2"><picture class="th-img"><source media="(max-width:760px)" type="image/webp" srcset="{pre}img/hero_mob_poster.webp?v={c['v']}"><source media="(max-width:760px)" type="image/jpeg" srcset="{pre}img/hero_mob_poster.jpg?v={c['v']}"><source type="image/webp" srcset="{pre}img/hero_desk_poster.webp?v={c['v']}"><img src="{pre}img/hero_desk_poster.jpg?v={c['v']}" alt="{e(k['hero_alt'])}" width="1280" height="720" fetchpriority="high" decoding="async"></picture>{hero_vid}
-<div class="wrap th-in"><nav class="crumb" aria-label="Breadcrumb">{crumb}</nav><p class="eyebrow">{k['eyebrow']}</p><h1>{e(h1)}</h1><p class="lede">{e(lede)}</p></div></section>
+<div class="wrap th-in"><nav class="crumb" aria-label="Breadcrumb">{crumb}</nav><p class="eyebrow">{k['eyebrow']}</p><h1>{e(h1)}</h1><p class="lede{'' if hotel else ' lede-facts'}">{e(lede)}</p></div></section>
 <div class="wrap offer-w"><div class="offer sa-tight"><div class="v2-strip"><img src="{pre}img/jump-snorkel-800.webp" alt=""><img src="{pre}img/cheers-on-deck-800.webp" alt=""><img src="{pre}img/isla-mujeres-beach-800.webp" alt=""></div>
 <div class="offer-top"><div class="offer-p"><b>${c['adult']}</b><span>{t['per']}</span></div><p class="offer-kids">{k['offer_kids']}</p></div>
 <p class="offer-key"><span>✓ {k['key1']}</span><span>✓ {k['key2']}</span></p>

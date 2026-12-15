@@ -87,6 +87,16 @@ PAT_SRC = [
    "de": "Ab {h} ist die Abholung {r} Minuten vor der Abfahrt des Boots, je nach Abfahrt.",
    "it": "Dal {h}, il ritiro è {r} minuti prima della partenza della barca, a seconda della partenza.",
    "pl": "Z {h} odbiór jest {r} minut przed wypłynięciem łodzi, zależnie od rejsu."}),
+ (r"Can I book the Isla Mujeres catamaran for tomorrow from {H}\?", {  # 15-dic respuesta exacta "¿mañana desde <hotel>?"
+   "fr": "Puis-je réserver le catamaran pour Isla Mujeres pour demain depuis {h} ?", "pt": "Posso reservar o catamarã a Isla Mujeres para amanhã saindo do {h}?",
+   "de": "Kann ich den Katamaran nach Isla Mujeres für morgen ab {h} buchen?", "it": "Posso prenotare il catamarano a Isla Mujeres per domani dal {h}?",
+   "pl": "Czy mogę zarezerwować katamaran na Isla Mujeres na jutro z {h}?"}),
+ (r"Yes\. You can book online for tomorrow until midnight Cancún time: pickup at {H} is at (?P<t>\d{1,2}:\d{2} [AP]M) for the 8:30 AM boat, \$99 per adult, free cancellation up to 24 h, and your ticket arrives by email as soon as you pay\.", {
+   "fr": "Oui. Vous pouvez réserver en ligne pour demain jusqu’à minuit, heure de Cancún : prise en charge à {h} à {t} pour le bateau de 8:30 AM, 99 $ par adulte, annulation gratuite jusqu’à 24 h avant, et votre billet arrive par e-mail dès le paiement.",
+   "pt": "Sim. Você pode reservar online para amanhã até a meia-noite, horário de Cancún: busca no {h} às {t} para o barco das 8:30 AM, US$ 99 por adulto, cancelamento grátis até 24 h antes, e o ingresso chega por e-mail assim que você paga.",
+   "de": "Ja. Sie können online bis Mitternacht (Ortszeit Cancún) für morgen buchen: Abholung am {h} um {t} für das Boot um 8:30 AM, 99 $ pro Erwachsenem, kostenlose Stornierung bis 24 h vorher, und Ihr Ticket kommt per E-Mail, sobald Sie bezahlen.",
+   "it": "Sì. Puoi prenotare online per domani fino a mezzanotte, ora di Cancún: ritiro al {h} alle {t} per la barca delle 8:30 AM, 99 $ per adulto, cancellazione gratuita fino a 24 h prima, e il biglietto arriva via e-mail appena paghi.",
+   "pl": "Tak. Możesz zarezerwować online na jutro do północy czasu Cancún: odbiór z {h} o {t} na łódź o 8:30 AM, 99 $ za osobę dorosłą, bezpłatne anulowanie do 24 h przed, a bilet przyjdzie e-mailem zaraz po płatności."}),
 ]
 EXACT = {
  "Hotels on the same pickup route (time for the 8:30 AM departure)": {"fr": "Hôtels sur la même route de prise en charge (heure pour le départ de 8:30 AM)", "pt": "Hotéis na mesma rota de busca (horário para a saída das 8:30 AM)", "de": "Hotels auf derselben Abholroute (Zeit für die Abfahrt um 8:30 AM)", "it": "Hotel sullo stesso percorso di ritiro (orario per la partenza delle 8:30 AM)", "pl": "Hotele na tej samej trasie odbioru (godzina dla rejsu o 8:30 AM)"},

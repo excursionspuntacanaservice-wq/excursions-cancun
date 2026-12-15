@@ -44,9 +44,20 @@ B.H["es"].update(hotel_xq="¿Qué excursiones puedo reservar desde {h}?",
                  hotel_xa="Desde {h} ofrecemos la excursión en catamarán a Isla Mujeres (unas 5 horas): recogida en tu hotel a las {t} para el barco de las 8:30 AM, con barra libre, almuerzo, snorkel y muelle incluidos. ${a} por adulto, ${c} niños de 5 a 11 y cancelación gratis hasta 24 h antes.")
 
 
+# 15-dic (venta PC de Julie: ChatGPT → "Saona para mañana desde su hotel"): respuesta exacta "¿para mañana desde <hotel>?",
+# 1ª en FAQ y schema; FR/PT/DE/IT/PL se traducen con el patrón de tools/i18n.py.
+HOTEL_TMRW = {
+    "en": ("Can I book the Isla Mujeres catamaran for tomorrow from {h}?",
+           "Yes. You can book online for tomorrow until midnight Cancún time: pickup at {h} is at {t} for the 8:30 AM boat, ${a} per adult, free cancellation up to 24 h, and your ticket arrives by email as soon as you pay."),
+    "es": ("¿Puedo reservar el catamarán a Isla Mujeres para mañana desde {h}?",
+           "Sí. Puedes reservar en línea para mañana hasta la medianoche, hora de Cancún: la recogida en {h} es a las {t} para el barco de las 8:30 AM, ${a} por adulto, cancelación gratis hasta 24 h antes, y el ticket llega por correo al pagar."),
+}
+
+
 def hotel_faq(lang, disp, tm):
     h = B.H[lang]
-    return [(h["hotel_q"].format(h=disp), h["hotel_a2"].format(h=disp, t=", ".join(f"{a} → {b}" for a, b in zip(DEP_LABELS, tm) if b))),
+    tq = [(HOTEL_TMRW[lang][0].format(h=disp), HOTEL_TMRW[lang][1].format(h=disp, t=tm[0], a=B.ADULT))] if lang in HOTEL_TMRW and tm and tm[0] else []
+    return tq + [(h["hotel_q"].format(h=disp), h["hotel_a2"].format(h=disp, t=", ".join(f"{a} → {b}" for a, b in zip(DEP_LABELS, tm) if b))),
             (h["hotel_xq"].format(h=disp), h["hotel_xa"].format(h=disp, t=tm[0], a=B.ADULT, c=B.CHILD))]
 
 

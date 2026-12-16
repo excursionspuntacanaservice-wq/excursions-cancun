@@ -1156,7 +1156,15 @@
   // dead clicks (Clarity 23-nov, saona-island EN/ES): taps on the hero photo/price, the "Save ~$45" pill
   // and the booking-box stars did nothing. Hero + pill now take you to the booking form; stars go to reviews.
   var bkT = document.getElementById('bk-side');
-  var goBk = function (src) { if (!bkT) return; try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } ev('deadtap_' + src); };
+  // 16-dic (port PC #332): en el celular #bk-side mide 0×0, así que tocar la foto/título de arriba no hacía nada (clic
+  // muerto). Ahora baja a la tarjeta rápida (.qk) resaltada, o abre la hoja "Reservar". Prueba: tools/check_hero_tap_16dic.js
+  var goBk = function (src) { if (!bkT) return;
+    var seen = function (el) { return !!(el && el.offsetParent !== null && el.offsetWidth > 0 && el.offsetHeight > 0); };
+    var q = $('.qk'), t = seen(bkT) ? bkT : (seen(q) ? q : null), how = '';
+    if (!t) { var mb = $$('[data-open="bk-modal"]').filter(seen)[0]; if (mb) { mb.click(); ev('deadtap_' + src + '_sheet'); return; } t = bkT; }
+    if (t === q) { how = '_qk'; q.style.transition = 'box-shadow .3s'; q.style.boxShadow = '0 0 0 3px var(--sea, #0e7c86)';
+      setTimeout(function () { q.style.boxShadow = ''; }, 1600); }
+    try { t.scrollIntoView({ behavior: 'smooth', block: t === q ? 'center' : 'start' }); } catch (err) { t.scrollIntoView(); } ev('deadtap_' + src + how); };
   var hero = $('.th-tour');
   if (hero && bkT) {
     hero.style.cursor = 'pointer';

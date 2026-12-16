@@ -19,3 +19,5 @@ jobs:
           node-version: '20'
       - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
       - run: node tools/check_calendario_15dic.js
+      # 16-dic (port PC #332): tocar la portada de cada tour en el móvil lleva a reservar
+      - run: node tools/check_hero_tap_16dic.js

@@ -208,9 +208,28 @@ def build():
             ld = [c["agency"], trip_ld(c, lang, fn, f"Isla Mujeres catamaran from {disp}"), faq_ld(hq + k["faq"])]
             write(d + fn, P.tour_page(c, lang, fn, ofn, title, desc, ld, hotel=(disp, zname(z, lang), tm, rt[disp], hq)))
             sm.append(url(lang, fn))
+        by_z = {}
+        for n, z, tm in hs:
+            by_z.setdefault(z, []).append(tm)
+        def rng(ts):
+            ts = sorted([x for x in ts if x], key=lambda s: (s.endswith("PM"), int(s.split(":")[0]) % 12, s))
+            if not ts:
+                return "—"
+            if ts[0] == ts[-1]:
+                return ts[0]
+            # 19-dic: si el rango cruza mediodía se deja AM en la primera hora ("11:00 AM–12:10 PM", antes "11:00–12:10 PM")
+            a = ts[0] if ts[0][-2:] != ts[-1][-2:] else ts[0].replace(" AM", "").replace(" PM", "")
+            return f"{a}–{ts[-1]}"
+        zdr = [(zname(z, lang), [rng([tm[i] for tm in by_z[z]]) for i in range(5)]) for z in ZONE_ORDER if z in by_z]
+        # 19-dic: respuesta directa "hora de recogida por zona" arriba (Playa del Carmen, Puerto Morelos, Tulum…); datos reales de pickups.json
+        zh = {"en": ("Pickup time by area", "Earliest to latest hotel pickup time in each area, for each departure. Find your hotel below for its exact time.", "Area"),
+              "es": ("Hora de recogida por zona", "De la primera a la última hora de recogida en cada zona, para cada salida. Busca tu hotel abajo para ver su hora exacta.", "Zona")}[lang]
+        zrows = "".join(f"<tr><th scope=\"row\">{P.e(zn)}</th>" + "".join(f"<td class=\"tm\">{x}</td>" for x in rs) + "</tr>" for zn, rs in zdr)
+        zheads = "".join(f"<th scope=\"col\">{dl.split(' · ')[0]}</th>" for dl in DEP_LABELS)
         # recogida por hotel: tabla por zona con las 5 salidas
         tops = {by_n.lower(): disp for disp, (by_n, _, _) in top}
         body = f"<h1>{h['pick_h1']}</h1><p class=\"lead-d\">{h['pick_p']}</p>"
+        body += f"<h2 id=\"by-area\">{zh[0]}</h2><p>{zh[1]}</p><div class=\"tbl\"><table><thead><tr><th scope=\"col\">{zh[2]}</th>{zheads}</tr></thead><tbody>{zrows}</tbody></table></div>"
         groups = {}
         for n, z, tm in hs:
             groups.setdefault(z, []).append((n, tm))
@@ -247,13 +266,6 @@ def build():
         steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
         write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], AR.HOW[lang](B.EMAIL, steps) + PA.hub(lang), art=A("how", t["how"])))
         # guías SEO/AEO (con niños, horarios, dónde reservar, catamarán o ferry)
-        by_z = {}
-        for n, z, tm in hs:
-            by_z.setdefault(z, []).append(tm)
-        def rng(ts):
-            ts = sorted([x for x in ts if x], key=lambda s: (s.endswith("PM"), int(s.split(":")[0]) % 12, s))
-            return "—" if not ts else (ts[0] if ts[0] == ts[-1] else f"{ts[0].replace(' AM', '').replace(' PM', '')}–{ts[-1]}")
-        zdr = [(zname(z, lang), [rng([tm[i] for tm in by_z[z]]) for i in range(5)]) for z in ZONE_ORDER if z in by_z]
         lk = {"pick": h["pick_page"], "day": h["day_page"], "price": t["price"], "cancel": POL.SLUG[lang]["cancel"], "about": POL.SLUG[lang]["about"]}
         for key, (gtitle, gdesc, gbody) in G.pages(lang, B.BRAND, B.ADULT, B.CHILD, DEP_LABELS, zdr, lk).items():
             fx, fin = G.tomorrow_extra(lang, B.ADULT, DEP_LABELS, zdr) if key == "tomorrow" else ((), None)

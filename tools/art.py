@@ -64,7 +64,8 @@ FAQ = {
                     ("Can I cancel if the forecast looks bad?", "Yes. Cancellation is free up to 24 hours before your departure, with a 100% refund to the same card."),
                     ("Can I move my tour to another day?", "Yes, a date or departure change is free up to 24 hours before, subject to availability.")],
         "pick": [("My hotel is not on the list. What do I do?", "Choose \"I'm not in a hotel\" in the booking form and type your address or the closest hotel. We confirm your pickup point and time by email before the tour."),
-                 ("Is the pickup time exact?", "It is the time of the operator's route for your hotel and departure. We confirm it by email the day before.")],
+                 ("Is the pickup time exact?", "It is the time of the operator's route for your hotel and departure. We confirm it by email the day before."),
+                 ("Do you pick up in Playa del Carmen, Puerto Morelos and the Riviera Maya?", "Yes. Hotel pickup in Playa del Carmen, Playacar, Puerto Morelos, Puerto Aventuras, the Riviera Maya and Tulum is included in the same price. Pickup there is earlier than in Cancún because of the drive to the marina; the table by area shows the time range for each departure.")],
     },
     "es": {
         "how": [("¿Puedo pagar con una tarjeta de otro país?", "Sí, con cualquier tarjeta de crédito o débito habilitada para compras internacionales. El cobro se hace en dólares estadounidenses (USD) y tu banco lo convierte a tu moneda. Según tu país, el banco puede sumar impuestos o cargos por compras en el exterior; eso lo define tu banco, no nosotros."),
@@ -83,7 +84,8 @@ FAQ = {
                     ("¿Puedo cancelar si el pronóstico es malo?", "Sí. La cancelación es gratis hasta 24 horas antes de tu salida, con reembolso del 100 % a la misma tarjeta."),
                     ("¿Puedo mover mi tour a otro día?", "Sí, el cambio de fecha o de salida es gratis hasta 24 horas antes, según disponibilidad.")],
         "pick": [("Mi hotel no está en la lista. ¿Qué hago?", "Elige \"No estoy en un hotel\" en el formulario y escribe tu dirección o el hotel más cercano. Te confirmamos el punto y la hora de recogida por correo antes del tour."),
-                 ("¿La hora de recogida es exacta?", "Es la hora de la ruta del operador para tu hotel y tu salida. Te la confirmamos por correo el día antes.")],
+                 ("¿La hora de recogida es exacta?", "Es la hora de la ruta del operador para tu hotel y tu salida. Te la confirmamos por correo el día antes."),
+                 ("¿Recogen en Playa del Carmen, Puerto Morelos y la Riviera Maya?", "Sí. La recogida en hoteles de Playa del Carmen, Playacar, Puerto Morelos, Puerto Aventuras, la Riviera Maya y Tulum está incluida en el mismo precio. Allí la recogida es más temprano que en Cancún por el trayecto a la marina; la tabla por zona muestra el rango de horas de cada salida.")],
     },
 }
 

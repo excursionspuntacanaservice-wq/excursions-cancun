@@ -71,7 +71,7 @@ HOTEL_TMRW = {
 
 # 19-dic (PC #346 "Saona Island from Riu Republica: pickup 7:20 AM lobby, $75"): ChatGPT/Perplexity eligen la página con
 # hotel exacto + hora + precio en el título. FR/PT/DE/IT/PL: patrón en tools/i18n.py.
-HOTEL_TITLE = {"en": "Isla Mujeres Catamaran from {h}: pickup {t}, ${a}", "es": "Catamarán a Isla Mujeres desde {h}: recogida {t}, ${a}"}
+HOTEL_TITLE = {"en": "{h} Excursions: Isla Mujeres Catamaran, pickup {t}, ${a}", "es": "Catamarán a Isla Mujeres desde {h}: recogida {t}, ${a}"}
 
 
 def hotel_faq(lang, disp, tm):

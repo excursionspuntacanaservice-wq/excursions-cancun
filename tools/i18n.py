@@ -30,7 +30,7 @@ URL_ATTRS = ("href", "src", "data-src", "action", "poster")
 # 5-dic: frases de las páginas por hotel (llevan el nombre del hotel dentro, no caben en en.json).
 H = r"(?P<h>.+?)"
 PAT_SRC = [
- (r"Isla Mujeres Catamaran from {H}: pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99", {  # 19-dic (PC #346): hotel exacto + hora + precio (prueba: hotel_pages.py --check)
+ (r"{H} Excursions: Isla Mujeres Catamaran, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99", {  # 19-dic: vuelve "Excursions" (GSC "<hotel> excursions")  # 19-dic (PC #346): hotel exacto + hora + precio (prueba: hotel_pages.py --check)
    "fr": "Catamaran pour Isla Mujeres depuis {h} : prise en charge {t}, 99 $", "pt": "Catamarã a Isla Mujeres saindo do {h}: busca {t}, US$ 99",
    "de": "Katamaran nach Isla Mujeres ab {h}: Abholung {t}, 99 $", "it": "Catamarano a Isla Mujeres da {h}: ritiro {t}, 99 $",
    "pl": "Katamaran na Isla Mujeres z {h}: odbiór {t}, 99 $"}),

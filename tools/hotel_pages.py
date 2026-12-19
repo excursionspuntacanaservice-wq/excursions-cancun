@@ -151,7 +151,7 @@ def new_pages(top):
 
 
 TITLE = {  # patrón del título de hotel por idioma (prefijo del archivo, regex con hotel, hora y precio)
-    "": ("isla-mujeres-catamaran-from-", r"^Isla Mujeres Catamaran from (?P<h>.+): pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99$"),
+    "": ("isla-mujeres-catamaran-from-", r"^(?P<h>.+) Excursions: Isla Mujeres Catamaran, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99$"),
     "es/": ("catamaran-isla-mujeres-desde-", r"^Catamarán a Isla Mujeres desde (?P<h>.+): recogida (?P<t>\d{1,2}:\d{2} [AP]M), \$99$"),
     "fr/": ("isla-mujeres-catamaran-from-", r"^Catamaran pour Isla Mujeres depuis (?P<h>.+) : prise en charge (?P<t>\d{1,2}:\d{2} [AP]M), 99 \$$"),
     "pt/": ("isla-mujeres-catamaran-from-", r"^Catamarã a Isla Mujeres saindo do (?P<h>.+): busca (?P<t>\d{1,2}:\d{2} [AP]M), US\$ 99$"),

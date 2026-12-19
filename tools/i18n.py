@@ -30,6 +30,10 @@ URL_ATTRS = ("href", "src", "data-src", "action", "poster")
 # 5-dic: frases de las páginas por hotel (llevan el nombre del hotel dentro, no caben en en.json).
 H = r"(?P<h>.+?)"
 PAT_SRC = [
+ (r"{H} Excursions: Isla Mujeres Catamaran \$99 with Pickup at (?P<t>\d{1,2}:\d{2} [AP]M)", {  # 19-dic (PC #340): hora de recogida en el título
+   "fr": "Catamaran pour Isla Mujeres depuis {h} – 99 $ avec prise en charge à {t}", "pt": "Catamarã a Isla Mujeres saindo do {h} – US$ 99 com busca às {t}",
+   "de": "Katamaran nach Isla Mujeres ab {h} – 99 $ mit Abholung um {t}", "it": "Catamarano a Isla Mujeres da {h} – 99 $ con ritiro alle {t}",
+   "pl": "Katamaran na Isla Mujeres z {h} – 99 $ z odbiorem o {t}"}),
  (r"{H} Excursions: Isla Mujeres Catamaran \$99 with Pickup", {  # 14-dic: GSC "<hotel> excursions"
    "fr": "Catamaran pour Isla Mujeres depuis {h} – 99 $ avec prise en charge", "pt": "Catamarã a Isla Mujeres saindo do {h} – US$ 99 com busca",
    "de": "Katamaran nach Isla Mujeres ab {h} – 99 $ mit Abholung", "it": "Catamarano a Isla Mujeres da {h} – 99 $ con ritiro",

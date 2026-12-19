@@ -201,6 +201,8 @@ def build():
             fn = h["hotel_pre"] + B.slug(disp) + ".html"
             ofn = B.H[other]["hotel_pre"] + B.slug(disp) + ".html"
             title = h["hotel_title"].format(h=disp)
+            # 19-dic (PC #340): la hora de recogida en el título; ChatGPT/Bing eligen la página con hotel + hora + precio
+            title += {"en": " at {t}", "es": " a las {t}"}.get(lang, "").format(t=tm[0]) if tm and tm[0] else ""
             desc = h["hotel_desc"].format(h=disp, t=tm[0])
             hq = hotel_faq(lang, disp, tm)
             ld = [c["agency"], trip_ld(c, lang, fn, f"Isla Mujeres catamaran from {disp}"), faq_ld(hq + k["faq"])]

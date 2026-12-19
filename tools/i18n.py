@@ -30,6 +30,10 @@ URL_ATTRS = ("href", "src", "data-src", "action", "poster")
 # 5-dic: frases de las páginas por hotel (llevan el nombre del hotel dentro, no caben en en.json).
 H = r"(?P<h>.+?)"
 PAT_SRC = [
+ (r"{H} Excursions: Isla Mujeres Catamaran, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99", {  # 19-dic: vuelve "Excursions" (GSC "<hotel> excursions")  # 19-dic (PC #346): hotel exacto + hora + precio (prueba: hotel_pages.py --check)
+   "fr": "Catamaran pour Isla Mujeres depuis {h} : prise en charge {t}, 99 $", "pt": "Catamarã a Isla Mujeres saindo do {h}: busca {t}, US$ 99",
+   "de": "Katamaran nach Isla Mujeres ab {h}: Abholung {t}, 99 $", "it": "Catamarano a Isla Mujeres da {h}: ritiro {t}, 99 $",
+   "pl": "Katamaran na Isla Mujeres z {h}: odbiór {t}, 99 $"}),
  (r"{H} Excursions: Isla Mujeres Catamaran \$99 with Pickup at (?P<t>\d{1,2}:\d{2} [AP]M)", {  # 19-dic (PC #340): hora de recogida en el título
    "fr": "Catamaran pour Isla Mujeres depuis {h} – 99 $ avec prise en charge à {t}", "pt": "Catamarã a Isla Mujeres saindo do {h} – US$ 99 com busca às {t}",
    "de": "Katamaran nach Isla Mujeres ab {h} – 99 $ mit Abholung um {t}", "it": "Catamarano a Isla Mujeres da {h} – 99 $ con ritiro alle {t}",
@@ -56,11 +60,13 @@ PAT_SRC = [
  (r"Pickup time at {H} for each departure\.", {
    "fr": "Heure de prise en charge à {h} pour chaque départ.", "pt": "Horário de busca no {h} para cada saída.", "de": "Abholzeit am {h} für jede Abfahrt.",
    "it": "Orario di ritiro al {h} per ogni partenza.", "pl": "Godzina odbioru z {h} dla każdego rejsu."}),
+ (r"✓ Pickup at {H}: (?P<t>\d{1,2}:\d{2} [AP]M)", {  # 19-dic: hora de recogida en la 1ª pantalla del hotel
+   "fr": "✓ Prise en charge à {h} : {t}", "pt": "✓ Busca no hotel: {h}, {t}", "de": "✓ Abholung am {h}: {t}", "it": "✓ Ritiro al {h}: {t}", "pl": "✓ Odbiór z {h}: {t}"}),
  (r"Pickup · {H}", {"fr": "Prise en charge · {h}", "pt": "Busca · {h}", "de": "Abholung · {h}", "it": "Ritiro · {h}", "pl": "Odbiór · {h}"}),
  (r"What time is pickup from {H}\?", {
    "fr": "À quelle heure est la prise en charge à {h} ?", "pt": "A que horas é a busca no {h}?", "de": "Um wie viel Uhr ist die Abholung am {h}?",
    "it": "A che ora è il ritiro al {h}?", "pl": "O której jest odbiór z {h}?"}),
- (r"Pickup at {H} \((?P<z>[^()]+)\)\. Pick your departure and see your exact pickup time before you pay\.", {
+ (r"Pickup at {H} \((?P<z>[^()]+(?: \([^()]+\))?)\)\. Pick your departure and see your exact pickup time before you pay\.", {
    "fr": "Prise en charge à {h} ({z}). Choisissez votre départ et voyez l’heure exacte de prise en charge avant de payer.",
    "pt": "Busca no {h} ({z}). Escolha a sua saída e veja o horário exato de busca antes de pagar.",
    "de": "Abholung am {h} ({z}). Wählen Sie Ihre Abfahrt und sehen Sie die genaue Abholzeit vor dem Bezahlen.",
@@ -104,6 +110,7 @@ PAT_SRC = [
 ]
 EXACT = {
  "Hotels on the same pickup route (time for the 8:30 AM departure)": {"fr": "Hôtels sur la même route de prise en charge (heure pour le départ de 8:30 AM)", "pt": "Hotéis na mesma rota de busca (horário para a saída das 8:30 AM)", "de": "Hotels auf derselben Abholroute (Zeit für die Abfahrt um 8:30 AM)", "it": "Hotel sullo stesso percorso di ritiro (orario per la partenza delle 8:30 AM)", "pl": "Hotele na tej samej trasie odbioru (godzina dla rejsu o 8:30 AM)"},
+ "Find your hotel by area:": {"fr": "Trouvez votre hôtel par zone :", "pt": "Encontre seu hotel por região:", "de": "Finden Sie Ihr Hotel nach Gebiet:", "it": "Trova il tuo hotel per zona:", "pl": "Znajdź swój hotel według rejonu:"},
  "Going tomorrow?": {"fr": "Vous partez demain ?", "pt": "Vai amanhã?", "de": "Sie fahren morgen?", "it": "Parti domani?", "pl": "Jedziesz jutro?"},
  "Book here tonight, even late, and we pick you up at": {"fr": "Réservez ici ce soir, même tard, et nous venons vous chercher à", "pt": "Reserve aqui hoje à noite, mesmo tarde, e buscamos você no", "de": "Buchen Sie heute Abend hier, auch spät, und wir holen Sie ab am", "it": "Prenota qui stasera, anche tardi, e ti veniamo a prendere al", "pl": "Zarezerwuj tu dziś wieczorem, nawet późno, a odbierzemy Cię z"},
  "at": {"fr": "à", "pt": "às", "de": "um", "it": "alle", "pl": "o"},

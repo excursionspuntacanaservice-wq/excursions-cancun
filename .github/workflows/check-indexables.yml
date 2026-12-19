@@ -30,3 +30,4 @@ jobs:
       - run: python3 tools/check_recogida_zona_19dic.py
       - run: python3 tools/check_precio_arriba_19dic.py
       - run: python3 tools/check_indexnow_solo_cambios.py
+      - run: python3 tools/hotel_pages.py --check

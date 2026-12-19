@@ -11,7 +11,8 @@ for p in pages:
     m = re.search(r'<h2 id="by-area">.*?</table>', s, re.S)
     if not m: bad.append(f"{p}: falta la tabla por zona"); continue
     if "Playa del Carmen" not in m.group(0): bad.append(f"{p}: la tabla por zona no tiene Playa del Carmen")
-    if s.find('id="by-area"') > s.find("<h2>Playa Mujeres"): bad.append(f"{p}: la tabla por zona no va arriba")
+    pm = re.search(r'<h2(?: id="z-playa-mujeres")?>Playa Mujeres', s)  # 19-dic: h2 de zona con ancla (índice por zona)
+    if not pm or s.find('id="by-area"') > pm.start(): bad.append(f"{p}: la tabla por zona no va arriba")
     lds = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', s, re.S)]
     if "Playa del Carmen, Puerto Morelos" not in json.dumps(lds, ensure_ascii=False) and "Playa del Carmen, Playacar" not in json.dumps(lds, ensure_ascii=False):
         bad.append(f"{p}: falta la FAQ de Playa del Carmen en el schema")

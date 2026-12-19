@@ -15,6 +15,7 @@ import dark as DK
 import guides as G
 import paises as PA  # 8-dic: páginas por país (port PC #254)
 import art as AR
+import hotel_pages as HP  # 19-dic: hoteles con página propia además de build.TOP
 
 ROOT = B.ROOT
 V = "ht1616"  # 16-dic: tocar la portada en el móvil lleva a reservar (port PC #332); antes dp1515 15-dic: calendario sin toques muertos (port PC #327); antes kr1212 12-dic: edad de los niños en el mensaje prellenado (port PC #307); antes wb1210 10-dic: botón WhatsApp junto a Pagar en paso 2 (port PC #290); antes fu1209 9-dic: fuente por sesión en el contador (port PC #277); antes hl1208 8-dic: H1 legible + fechas sin " · " (port PC #264); antes rs1208b slug EN/ES; 8-dic: "Retoma tu reserva" (port PC #262); antes tt1208: 8-dic noche: fecha "Mañana" en la primera pantalla del móvil (port PC #256); antes wa1208 atajo WhatsApp paso 2
@@ -66,6 +67,11 @@ HOTEL_TMRW = {
     "es": ("¿Puedo reservar el catamarán a Isla Mujeres para mañana desde {h}?",
            "Sí. Puedes reservar en línea para mañana hasta la medianoche, hora de Cancún: la recogida en {h} es a las {t} para el barco de las 8:30 AM, ${a} por adulto, cancelación gratis hasta 24 h antes, y el ticket llega por correo al pagar."),
 }
+
+
+# 19-dic (PC #346 "Saona Island from Riu Republica: pickup 7:20 AM lobby, $75"): ChatGPT/Perplexity eligen la página con
+# hotel exacto + hora + precio en el título. FR/PT/DE/IT/PL: patrón en tools/i18n.py.
+HOTEL_TITLE = {"en": "Isla Mujeres Catamaran from {h}: pickup {t}, ${a}", "es": "Catamarán a Isla Mujeres desde {h}: recogida {t}, ${a}"}
 
 
 def hotel_faq(lang, disp, tm):
@@ -193,7 +199,9 @@ def build():
     c = ctx(hs)
     by = {n.lower(): (n, z, t) for n, z, t in hs}
     top = [(disp, by[a.lower()]) for a, disp in B.TOP if a.lower() in by]
-    c["top_tm"] = [(disp, B.slug(disp), tm) for disp, (_, _, tm) in top]
+    c["top_tm"] = [(disp, B.slug(disp), tm) for disp, (_, _, tm) in top]  # portada: solo los 43 grandes
+    # 19-dic (PC #346): una página por hotel exacto para todos los hoteles reales de Joel con hora de 8:30 (tools/hotel_pages.py)
+    top += [(disp, by[a.lower()]) for a, disp in HP.new_pages(B.TOP)]
     rt = route(top)  # portada: hora por hotel y salida (como buggy en PC)
     sm = []
     for lang in ("en", "es"):
@@ -217,9 +225,8 @@ def build():
         for disp, (n, z, tm) in top:
             fn = h["hotel_pre"] + B.slug(disp) + ".html"
             ofn = B.H[other]["hotel_pre"] + B.slug(disp) + ".html"
-            title = h["hotel_title"].format(h=disp)
-            # 19-dic (PC #340): la hora de recogida en el título; ChatGPT/Bing eligen la página con hotel + hora + precio
-            title += {"en": " at {t}", "es": " a las {t}"}.get(lang, "").format(t=tm[0]) if tm and tm[0] else ""
+            # 19-dic (PC #346): hotel + hora de recogida (salida 8:30, data/pickups.json) + precio en el título; prueba: hotel_pages.py --check
+            title = HOTEL_TITLE[lang].format(h=disp, t=tm[0], a=B.ADULT)
             desc = h["hotel_desc"].format(h=disp, t=tm[0])
             hq = hotel_faq(lang, disp, tm)
             ld = [c["agency"], trip_ld(c, lang, fn, f"Isla Mujeres catamaran from {disp}"), faq_ld(hq + k["faq"])]
@@ -250,6 +257,9 @@ def build():
         groups = {}
         for n, z, tm in hs:
             groups.setdefault(z, []).append((n, tm))
+        # 19-dic: índice por zona arriba (cada hotel con página propia tiene enlace en su tabla)
+        jl = {"en": "Find your hotel by area:", "es": "Busca tu hotel por zona:"}[lang]
+        body += f'<p class="hint">{jl} ' + " · ".join(f'<a href="#z-{B.slug(z)}">{zname(z, lang)}</a>' for z in ZONE_ORDER if z in groups) + "</p>"
         for z in ZONE_ORDER:
             if z not in groups:
                 continue
@@ -260,7 +270,7 @@ def build():
                     lab = f'<a href="{h["hotel_pre"]}{B.slug(tops[n.lower()])}.html">{lab}</a>'
                 rows += f"<tr><th scope=\"row\">{lab}</th>" + "".join(f"<td class=\"tm\">{x or '—'}</td>" for x in tm) + "</tr>"
             heads = "".join(f"<th scope=\"col\">{dl.split(' · ')[0]}</th>" for dl in DEP_LABELS)
-            body += f"<h2>{zname(z, lang)}</h2><div class=\"tbl\"><table><thead><tr><th scope=\"col\">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div>"
+            body += f"<h2 id=\"z-{B.slug(z)}\">{zname(z, lang)}</h2><div class=\"tbl\"><table><thead><tr><th scope=\"col\">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div>"
         body += AR.extra(lang, "pick", B.ADULT, B.CHILD, None)
         write(d + h["pick_page"], P.plain_page(c, lang, h["pick_page"], B.H[other]["pick_page"], h["pick_title"], h["pick_desc"], body, art=A("pick", h["pick_page"])))
         sm.append(url(lang, h["pick_page"]))

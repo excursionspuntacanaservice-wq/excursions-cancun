@@ -4,9 +4,10 @@ import glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import build as B  # noqa: E402
+import hotel_pages as HP  # noqa: E402  19-dic: también los hoteles nuevos
 by = {n.lower(): t for n, z, t in json.load(open(os.path.join(ROOT, "data", "hotels-web.json"), encoding="utf-8"))}
 bad, n = [], 0
-for disp_src, disp in [(a, d) for a, d in B.TOP]:
+for disp_src, disp in list(B.TOP) + HP.new_pages(B.TOP):
     tm = by.get(disp_src.lower())
     if not tm:
         continue

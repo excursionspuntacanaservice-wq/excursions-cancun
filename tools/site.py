@@ -44,6 +44,20 @@ B.H["es"].update(hotel_xq="¿Qué excursiones puedo reservar desde {h}?",
                  hotel_xa="Desde {h} ofrecemos la excursión en catamarán a Isla Mujeres (unas 5 horas): recogida en tu hotel a las {t} para el barco de las 8:30 AM, con barra libre, almuerzo, snorkel y muelle incluidos. ${a} por adulto, ${c} niños de 5 a 11 y cancelación gratis hasta 24 h antes.")
 
 
+# 19-dic (0 ventas Cancún, ChatGPT/Bing toman la 1ª frase): precio e itinerario abrían con una tabla, sin frase-respuesta ni
+# botón de reservar arriba (el botón salía tras ~5.000 caracteres; en el móvil, 3 pantallas abajo). Ahora: respuesta directa
+# (precio + recogida + muelle + cancelación 24 h) y botón "Reservar · $99" en la 1ª pantalla (art.wrap lo pone tras la intro).
+# FR/PT/DE/IT/PL: frases en tools/i18n/*.json. Prueba: tools/check_precio_arriba_19dic.py (CI).
+LEAD = {
+    "en": {"price": "The Isla Mujeres catamaran from Cancún costs ${a} per adult (12+) and ${c} per child 5–11; children 0–4 go free. Hotel pickup and drop-off, the Privilege open bar, box lunch, snorkel gear and the dock fee are included, so there is nothing else to pay at pickup. Free cancellation up to 24 hours before.",
+           "day": "The Isla Mujeres Full Experience takes about 5 hours from the marina, plus the ride from your hotel: catamaran with Privilege open bar, a 25-minute snorkel stop with gear, box lunch on board and 2.5 hours free on Isla Mujeres. ${a} per adult with hotel pickup and the dock fee included; free cancellation up to 24 hours before.",
+           "price_desc": "Isla Mujeres catamaran from Cancún: ${a} per adult, ${c} kids 5–11, 0–4 free. Hotel pickup, open bar, lunch, snorkel and dock fee included. Free cancellation 24 h."},
+    "es": {"price": "El catamarán a Isla Mujeres desde Cancún cuesta ${a} por adulto (12+) y ${c} por niño de 5 a 11; de 0 a 4 años van gratis. Incluye recogida y regreso a tu hotel, barra libre Privilege, box lunch, equipo de snorkel y cargo de muelle, así que no pagas nada más al subir. Cancelación gratis hasta 24 horas antes.",
+           "day": "El Isla Mujeres Full Experience dura unas 5 horas desde la marina, más el trayecto desde tu hotel: catamarán con barra libre Privilege, parada de snorkel de 25 minutos con equipo, box lunch a bordo y 2.5 horas libres en Isla Mujeres. ${a} por adulto con recogida en tu hotel y cargo de muelle incluidos; cancelación gratis hasta 24 horas antes.",
+           "price_desc": "Catamarán a Isla Mujeres desde Cancún: ${a} por adulto, ${c} niños 5–11, 0–4 gratis. Recogida en tu hotel, barra libre, almuerzo, snorkel y muelle incluidos. Cancelación gratis 24 h."},
+}
+
+
 # 15-dic (venta PC de Julie: ChatGPT → "Saona para mañana desde su hotel"): respuesta exacta "¿para mañana desde <hotel>?",
 # 1ª en FAQ y schema; FR/PT/DE/IT/PL se traducen con el patrón de tools/i18n.py.
 HOTEL_TMRW = {
@@ -154,13 +168,16 @@ def llms_txt(hs, top):
          "- Duration: about 5 hours of tour, 2.5 hours free on Isla Mujeres, plus the hotel ride.",
          "- Pickup: hotels and Airbnbs in Cancún, Playa Mujeres, Costa Mujeres, Puerto Morelos and Playa del Carmen. The exact pickup time per hotel and departure is listed below and shown before paying.",
          "- Snorkeling ages 10–60.", "- Free cancellation up to 24 hours before, full refund.",
+         f"- Compare the total: many Isla Mujeres catamarans charge the $20 dock fee apart and hotel transport only in a higher package; here ${B.ADULT} per adult already includes hotel pickup and the dock fee.",
+         "- Tomorrow: you can book online tonight for tomorrow; the ticket arrives by email as soon as you pay.",
          f"- Contact: {B.EMAIL} · WhatsApp +{B.WHATSAPP}", "",
          "## Pages (English)", f"- [Tour and booking]({url('en', 'index.html')})", f"- [Price]({url('en', en['price'])})",
          f"- [Pickup time by hotel]({url('en', he['pick_page'])})", f"- [How the day works]({url('en', he['day_page'])})"]
     L += [f"- [{G.LLMS_NAME['en'].get(x, G.NAME['en'][x])}]({url('en', G.SLUG['en'][x])})" for x in G.KEYS + ("springbreak",)]
     L += [f"- [{PA.name('en', c)}]({url('en', fn)})" for fn, c, _ in PA.EN]  # 8-dic páginas por país
     L += [f"- [How to book and pay]({url('en', en['how'])})", "", "## Páginas (español)", f"- [Tour y reserva]({url('es', 'index.html')})",
-          f"- [Precio]({url('es', es['price'])})", f"- [Hora de recogida por hotel]({url('es', hs_['pick_page'])})"]
+          f"- [Precio]({url('es', es['price'])})", f"- [Hora de recogida por hotel]({url('es', hs_['pick_page'])})",
+          f"- [Cómo es el día]({url('es', hs_['day_page'])})", f"- [Cómo reservar y pagar]({url('es', es['how'])})"]  # 19-dic: faltaban en llms.txt
     L += [f"- [{G.LLMS_NAME['es'].get(x, G.NAME['es'][x])}]({url('es', G.SLUG['es'][x])})" for x in G.KEYS + ("springbreak",)]
     L += [f"- [{PA.name('es', c)}]({url('es', fn)})" for fn, c, _ in PA.ES]  # 8-dic páginas por país
     L += ["", "## Pickup time by hotel (hotel pickup time for each departure: " + " / ".join(d.split(" · ")[0] for d in DEP_LABELS) + ")"]
@@ -252,7 +269,8 @@ def build():
         deps = "".join(f"<li><b>{x}</b></li>" for x in DEP_LABELS)
         inc = "".join(f"<li>{x}</li>" for x in t["inc"])
         exc = "".join(f"<li>{x}</li>" for x in t["exc"])
-        body = f"<h1>{h['day_h1']}</h1><ol class=\"iti\">{iti}</ol><p class=\"hint\">{h['day_note']}</p><h2>{t['dep_h']}</h2><ul class=\"deps\">{deps}</ul><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>"
+        lead = LEAD[lang]["day"].format(a=B.ADULT, c=B.CHILD)
+        body = f"<h1>{h['day_h1']}</h1><p class=\"lead-d\">{lead}</p><ol class=\"iti\">{iti}</ol><p class=\"hint\">{h['day_note']}</p><h2>{t['dep_h']}</h2><ul class=\"deps\">{deps}</ul><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>"
         write(d + h["day_page"], P.plain_page(c, lang, h["day_page"], B.H[other]["day_page"], h["day_title"], h["day_desc"], body, art=A("day", h["day_page"])))
         sm.append(url(lang, h["day_page"]))
         # precio, cómo reservar, términos, gracias
@@ -260,8 +278,9 @@ def build():
         cth = "".join(f'<th scope="col">{x}</th>' for x in t["cmp_th"])
         crow = "".join(f"<tr><td>{a}</td><td><b>{b}</b></td><td>{x}</td></tr>" for a, b, x in t["cmp"])
         cmp = f'<h2 id="medio-o-completo">{t["cmp_h"]}</h2><p>{t["cmp_p"]}</p><div class="tbl kv"><table><thead><tr>{cth}</tr></thead><tbody>{crow}</tbody></table></div><p class="hint">{t["cmp_n"]}</p>'
-        write(d + t["price"], P.plain_page(c, lang, t["price"], B.T[other]["price"], t["price_title"], t["price_desc"],
-              f"<h1>{t['price_h1']}</h1><div class=\"tbl kv\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>" + G.fam_total(lang, B.ADULT, B.CHILD) + cmp, art=A("price", t["price"]),
+        lead = LEAD[lang]["price"].format(a=B.ADULT, c=B.CHILD)
+        write(d + t["price"], P.plain_page(c, lang, t["price"], B.T[other]["price"], t["price_title"], LEAD[lang]["price_desc"].format(a=B.ADULT, c=B.CHILD),
+              f"<h1>{t['price_h1']}</h1><p class=\"lead-d\">{lead}</p><div class=\"tbl kv\"><table>{rows}</table></div><h2>{t['inc_h']}</h2><ul class=\"chk\">{inc}</ul><h2>{t['exc_h']}</h2><ul class=\"xx\">{exc}</ul>" + G.fam_total(lang, B.ADULT, B.CHILD) + cmp, art=A("price", t["price"]),
               ld=[c["agency"], trip_ld(c, lang, "index.html", "Isla Mujeres Full Experience")]))  # 7-dic: precios en schema (portado de PC #249)
         steps = "".join(f"<li>{x}</li>" for x in t["how_steps"])
         write(d + t["how"], P.plain_page(c, lang, t["how"], B.T[other]["how"], t["how_title"], t["how_desc"], AR.HOW[lang](B.EMAIL, steps) + PA.hub(lang), art=A("how", t["how"])))
@@ -317,8 +336,32 @@ def build():
     return sm
 
 
+def lastmod():
+    """19-dic: <lastmod> en el sitemap (Bing lo usa para decidir qué rastrear; Bing indexaba 1 de 391).
+    Fecha real de cambio: tools/lastmod.json guarda {url: [huella del HTML, fecha]}; solo si el HTML cambia se pone la
+    fecha de hoy (hora RD). Regenerar sin cambios no toca nada (check_regen.py sigue igual). Prueba: check_precio_arriba_19dic.py."""
+    import datetime, hashlib
+    fn = os.path.join(ROOT, "tools", "lastmod.json")
+    db = json.load(open(fn, encoding="utf-8")) if os.path.exists(fn) else {}
+    today = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=4)).strftime("%Y-%m-%d")
+    sm = os.path.join(ROOT, "sitemap.xml")
+    locs = re.findall(r"<loc>([^<]+)</loc>", open(sm, encoding="utf-8").read())
+    out = {}
+    for u in locs:
+        rel = u.split(B.DOMAIN + "/", 1)[1]
+        f = os.path.join(ROOT, rel + "index.html" if (rel == "" or rel.endswith("/")) else rel)
+        h = hashlib.sha1(open(f, "rb").read()).hexdigest()[:16]
+        old = db.get(u)
+        out[u] = old if old and old[0] == h else [h, today]
+    open(fn, "w", encoding="utf-8").write(json.dumps(out, indent=0, ensure_ascii=False) + "\n")
+    open(sm, "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                          + "".join(f"<url><loc>{u}</loc><lastmod>{out[u][1]}</lastmod></url>\n" for u in locs) + "</urlset>\n")
+
+
 if __name__ == "__main__":
     sm = build()
     print("páginas", len(sm))
     import i18n  # FR/PT/DE/IT/PL de las páginas que venden (después del inglés)
     i18n.main()
+    lastmod()
+

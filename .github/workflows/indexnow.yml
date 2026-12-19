@@ -1,12 +1,20 @@
-# Avisa a Bing (IndexNow) de las páginas cambiadas en cada push a main, y de todo el sitemap cada día.
+# Avisa a Bing (IndexNow) SOLO de las páginas nuevas o con cambio real en cada push a main.
+# 19-dic: Bing Webmaster mostraba 16.600 avisos en 20 días para 391 páginas y Bing solo conoce 9.
+# IndexNow: "Submit only when content has changed. Do not resubmit unchanged URLs" y "not designed
+# for submitting every URL on your site"; cada aviso gasta cuota de rastreo. Sin cron diario, sin
+# "--all" al cambiar el sitemap; un cambio de plantilla (>MAX_CAMBIADAS) solo avisa las páginas nuevas.
+# Prueba: tools/check_indexnow_solo_cambios.py. Enviar todo: solo a mano tras migración (workflow_dispatch all=true).
 name: IndexNow
 on:
   push:
     branches: [main]
-    paths: ['**.html', 'sitemap.xml']
-  schedule:
-    - cron: '17 11 * * *'   # 7:17 AM RD
+    paths: ['**.html']
   workflow_dispatch:
+    inputs:
+      all:
+        description: 'Enviar TODO el sitemap (solo tras migración o rediseño real; NO de rutina)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -17,11 +25,19 @@ jobs:
         with:
           fetch-depth: 2
       - name: Enviar a IndexNow
+        env:
+          ALL: ${{ inputs.all == true }}
+          MAX_CAMBIADAS: 100
+          MAX_URLS: 100
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then
-            FILES=$(git diff --name-only HEAD~1 HEAD -- '*.html' | tr '\n' ' ')
-            if git diff --name-only HEAD~1 HEAD | grep -qx sitemap.xml; then FILES="--all"; fi
-            python3 tools/indexnow.py $FILES
-          else
-            python3 tools/indexnow.py --all
-          fi
+          set -euo pipefail
+          if [ "${ALL:-false}" = "true" ]; then python3 tools/indexnow.py --all; exit 0; fi
+          git diff --name-only --diff-filter=A HEAD~1 HEAD -- '*.html' > nuevas.txt
+          git diff --name-only --diff-filter=M HEAD~1 HEAD -- '*.html' > cambiadas.txt
+          nc=$(wc -l < cambiadas.txt)
+          echo "Nuevas: $(wc -l < nuevas.txt) · cambiadas: $nc"
+          cat nuevas.txt > lista.txt
+          if [ "$nc" -le "$MAX_CAMBIADAS" ]; then cat cambiadas.txt >> lista.txt; else echo "Cambio de plantilla ($nc): solo se avisan las nuevas"; fi
+          FILES=$(head -n "$MAX_URLS" lista.txt | tr '\n' ' ')
+          if [ -z "${FILES// /}" ]; then echo "Nada que avisar"; exit 0; fi
+          python3 tools/indexnow.py $FILES

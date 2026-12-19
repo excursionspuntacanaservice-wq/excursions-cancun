@@ -175,6 +175,8 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     hn = hotel[0] if hotel else ""
     h1 = h["hotel_h1"].format(h=hn) if hotel else t["h1"]
     lede = h["hotel_p2"].format(h=hn, z=hotel[1]) if hotel else k["lede"]
+    # 19-dic (PC #346): en la página de hotel la 1ª pantalla dice la hora de recogida de ESE hotel (salida 8:30, datos de Joel)
+    key1 = ((f"Pickup at {e(hn)}: {hotel[2][0]}" if lang == "en" else f"Recogida en {e(hn)}: {hotel[2][0]}") if hotel and hotel[2] and hotel[2][0] else k["key1"])
     crumb = f'<a href="{d}index.html">Isla Mujeres</a><span aria-hidden="true">/</span><span>{e(hn)}</span>' if hotel else f'<a href="{d}index.html">Tours</a><span aria-hidden="true">/</span><span>Isla Mujeres</span>'
     # como Punta Cana (#170): en la página de un hotel, '¿Vas mañana?' con su hora y WhatsApp con el hotel ya escrito
     wa_url = f'https://wa.me/{c["wa"]}'
@@ -240,7 +242,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
 <div class="wrap th-in"><nav class="crumb" aria-label="Breadcrumb">{crumb}</nav><p class="eyebrow">{k['eyebrow']}</p><h1>{e(h1)}</h1><p class="lede{'' if hotel else ' lede-facts'}">{e(lede)}</p></div></section>
 <div class="wrap offer-w"><div class="offer sa-tight"><div class="v2-strip"><img src="{pre}img/jump-snorkel-800.webp" alt=""><img src="{pre}img/cheers-on-deck-800.webp" alt=""><img src="{pre}img/isla-mujeres-beach-800.webp" alt=""></div>
 <div class="offer-top"><div class="offer-p"><b>${c['adult']}</b><span>{t['per']}</span></div><p class="offer-kids">{k['offer_kids']}</p></div>
-<p class="offer-key"><span>✓ {k['key1']}</span><span>✓ {k['key2']}</span></p>
+<p class="offer-key"><span>✓ {key1}</span><span>✓ {k['key2']}</span></p>
 <div class="qk" data-target="bk-m" data-lang="{lang}" data-adult="{c['adult']}" data-child="{c['child']}" data-slug="isla-mujeres" data-tour-l="{k['tour_l']}"><p class="qk-h">{k['qk_h']}</p>
 <div class="fld dp"><span class="lbl" id="qk-dl">{k['date']}</span><button type="button" class="dp-btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="qk-dl qk-dv"><span class="dp-v" id="qk-dv">{k['date_ph']}</span>{CAL_SVG}</button><input type="hidden" name="date" value=""><div class="dp-pop" hidden role="dialog" aria-label="{k['date_ph']}" data-prev="{k['prev']}" data-next="{k['next']}"></div></div>
 <div class="row2">{step('qk-la', k['adults'], 'adults', 2, 1, 30, k['rm'], k['add'])}{step('qk-lc', k['kids'], 'children', 0, 0, 20, k['rm'], k['add'])}</div>

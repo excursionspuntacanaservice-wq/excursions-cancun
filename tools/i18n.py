@@ -43,6 +43,7 @@ PAT_SRC = [
 ] + [(rx, TITLE_TR) for rx in (
  r"{H} Excursions: Isla Mujeres Catamaran, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99",
  r"{H} Excursions: Isla Mujeres, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99",
+ r"{H} Excursions: Isla Mujeres (?P<t>\d{1,2}:\d{2} [AP]M), \$99",
  r"{H}: Isla Mujeres, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99")] + [
  (r"{H} Excursions: Isla Mujeres Catamaran \$99 with Pickup at (?P<t>\d{1,2}:\d{2} [AP]M)", {  # 19-dic (PC #340): hora de recogida en el título
    "fr": "Catamaran pour Isla Mujeres depuis {h} – 99 $ avec prise en charge à {t}", "pt": "Catamarã a Isla Mujeres saindo do {h} – US$ 99 com busca às {t}",

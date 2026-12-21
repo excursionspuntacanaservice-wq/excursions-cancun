@@ -8,7 +8,7 @@ def title(f): m = re.search(r"<title>([^<]*)", open(f, encoding="utf-8").read())
 en = [f for f in glob.glob("isla-mujeres-catamaran-from-*.html") if "riu-caribe" not in f]
 es = [f"es/catamaran-isla-mujeres-desde-{f[len('isla-mujeres-catamaran-from-'):]}" for f in en]  # solo hoteles (no países)
 for f in en:
-    if not re.match(r".+?(?: Excursions)?: Isla Mujeres(?: Catamaran)?, pickup \d{1,2}:\d{2} [AP]M, \$99$", title(f)): bad.append(f)  # 21-dic: patrones cortos (≤ 65)
+    if not re.match(r".+?(?:(?: Excursions)?: Isla Mujeres(?: Catamaran)?, pickup| Excursions: Isla Mujeres) \d{1,2}:\d{2} [AP]M, \$99$", title(f)): bad.append(f)  # 21-dic: patrones cortos (≤ 65); 'Excursions' sin 'pickup' (check_excursions_titulo_21dic.py)
 for f in es:
     if not re.match(r"(?:(?:Catamarán a )?Isla Mujeres desde .+: recogida|.+: Isla Mujeres, recogida) \d{1,2}:\d{2} [AP]M, \$99$", title(f)): bad.append(f)
 for lang in ("fr", "pt", "de", "it", "pl"):

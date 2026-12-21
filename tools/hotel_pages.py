@@ -153,7 +153,7 @@ def new_pages(top):
 T_ = r"(?P<t>\d{1,2}:\d{2} [AP]M)"
 TITLE_MAX = 65  # 21-dic: aviso de Bing "título demasiado largo". Se usa el primer patrón que cabe; el último es el más corto.
 TITLE = {  # idioma -> (prefijo del archivo, patrones del título de más completo a más corto; todos llevan hotel, hora y precio)
-    "": ("isla-mujeres-catamaran-from-", [r"^(?P<h>.+) Excursions: Isla Mujeres Catamaran, pickup " + T_ + r", \$99$", r"^(?P<h>.+) Excursions: Isla Mujeres, pickup " + T_ + r", \$99$", r"^(?P<h>.+): Isla Mujeres, pickup " + T_ + r", \$99$"]),
+    "": ("isla-mujeres-catamaran-from-", [r"^(?P<h>.+) Excursions: Isla Mujeres Catamaran, pickup " + T_ + r", \$99$", r"^(?P<h>.+) Excursions: Isla Mujeres, pickup " + T_ + r", \$99$", r"^(?P<h>.+) Excursions: Isla Mujeres " + T_ + r", \$99$", r"^(?P<h>.+): Isla Mujeres, pickup " + T_ + r", \$99$"]),
     "es/": ("catamaran-isla-mujeres-desde-", [r"^Catamarán a Isla Mujeres desde (?P<h>.+): recogida " + T_ + r", \$99$", r"^Isla Mujeres desde (?P<h>.+): recogida " + T_ + r", \$99$", r"^(?P<h>.+): Isla Mujeres, recogida " + T_ + r", \$99$"]),
     "fr/": ("isla-mujeres-catamaran-from-", [r"^Catamaran pour Isla Mujeres depuis (?P<h>.+) : prise en charge " + T_ + r", 99 \$$", r"^Isla Mujeres depuis (?P<h>.+) : prise en charge " + T_ + r", 99 \$$", r"^(?P<h>.+) : Isla Mujeres, prise en charge " + T_ + r", 99 \$$", r"^(?P<h>.+) : Isla Mujeres, ramassage " + T_ + r", 99 \$$"]),
     "pt/": ("isla-mujeres-catamaran-from-", [r"^Catamarã a Isla Mujeres saindo do (?P<h>.+): busca " + T_ + r", US\$ 99$", r"^Isla Mujeres saindo do (?P<h>.+): busca " + T_ + r", US\$ 99$", r"^(?P<h>.+): Isla Mujeres, busca " + T_ + r", US\$ 99$"]),

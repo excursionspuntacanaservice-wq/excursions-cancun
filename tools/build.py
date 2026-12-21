@@ -27,7 +27,8 @@ T = {
  "en": {
   "dir": "", "home": "index.html", "price": "isla-mujeres-tour-price.html", "how": "how-to-book-and-pay.html",
   "thanks": "thanks.html", "terms": "terms.html",
-  "title": "Isla Mujeres Catamaran Tour from Cancún – $99 Full Experience",
+  "title": "Isla Mujeres Catamaran Tour from Cancún: $99 with Hotel Pickup and Dock Fee",
+  "meta_desc": "Catamaran to Isla Mujeres from Cancún for $99 per adult with hotel pickup and the dock fee included, no extra fees at the marina: Privilege open bar on board, box lunch, 25-minute snorkel with gear and 2.5 hours free on the island. Free cancellation up to 24 h before.",  # 21-dic: solo la meta descripción de la portada; "desc" sigue en el schema de todas las páginas
   "desc": "Catamaran to Isla Mujeres from Cancún: Privilege bar on board, box lunch, 25-minute snorkel with gear and 2.5 hours free on the island. $99 per adult.",
   "h1": "Isla Mujeres catamaran tour from Cancún",
   "lead": "Sail to Isla Mujeres, snorkel in turquoise water and get 2.5 hours free on the island. Pay online and get your ticket by email.",
@@ -72,7 +73,8 @@ T = {
  "es": {
   "dir": "es/", "home": "index.html", "price": "precio-tour-isla-mujeres.html", "how": "como-reservar-y-pagar.html",
   "thanks": "gracias.html", "terms": "terminos.html",
-  "title": "Excursión a Isla Mujeres desde Cancún: tour en catamarán $99",  # 11-dic: GSC "excursion isla mujeres" (17 impr., pos 69,6) = consulta n.º 1 y la portada ES no decía "excursión"
+  "title": "Excursión a Isla Mujeres desde Cancún en catamarán: $99 con recogida y muelle incluidos",
+  "meta_desc": "Excursión a Isla Mujeres desde Cancún en catamarán por $99 por adulto, con recogida en tu hotel e impuesto de muelle incluidos, sin cargos extra en la marina: barra libre Privilege a bordo, box lunch, snorkel de 25 minutos con equipo y 2.5 horas libres en la isla. Cancelación gratis hasta 24 h antes.",  # 21-dic: solo la meta descripción de la portada; "desc" sigue en el schema de todas las páginas  # 11-dic: GSC "excursion isla mujeres" (17 impr., pos 69,6) = consulta n.º 1 y la portada ES no decía "excursión"
   "desc": "Excursión a Isla Mujeres desde Cancún en catamarán con recogida en tu hotel: barra Privilege a bordo, box lunch, snorkel de 25 minutos con equipo y 2.5 horas libres en la isla. $99 por adulto.",
   "h1": "Tour a Isla Mujeres en catamarán desde Cancún",
   "lead": "Navega a Isla Mujeres, haz snorkel en agua turquesa y disfruta 2.5 horas libres en la isla. Pagas en línea y recibes tu ticket por correo.",

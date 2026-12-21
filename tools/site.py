@@ -74,8 +74,10 @@ HOTEL_TMRW = {
 # hotel exacto + hora + precio en el título. FR/PT/DE/IT/PL: patrón en tools/i18n.py.
 # 21-dic: Bing avisó "título demasiado largo" (260 de 275 pasaban de 65 caracteres; Bing conocía 9 URL de 2.100). Se usa el
 # primer patrón que cabe en TITLE_MAX; hotel + hora + precio van SIEMPRE. Prueba: hotel_pages.py --check.
+# 21-dic (agente lun): GSC "hard rock cancun excursions" 19 impr. pos 44–53 y #65 quitó "Excursions" a 173 hoteles EN;
+# patrón intermedio sin la palabra "pickup" (la hora sigue) devuelve "Excursions" a 123. Prueba: check_excursions_titulo_21dic.py.
 TITLE_MAX = 65
-HOTEL_TITLE = {"en": ["{h} Excursions: Isla Mujeres Catamaran, pickup {t}, ${a}", "{h} Excursions: Isla Mujeres, pickup {t}, ${a}", "{h}: Isla Mujeres, pickup {t}, ${a}"],
+HOTEL_TITLE = {"en": ["{h} Excursions: Isla Mujeres Catamaran, pickup {t}, ${a}", "{h} Excursions: Isla Mujeres, pickup {t}, ${a}", "{h} Excursions: Isla Mujeres {t}, ${a}", "{h}: Isla Mujeres, pickup {t}, ${a}"],
                "es": ["Catamarán a Isla Mujeres desde {h}: recogida {t}, ${a}", "Isla Mujeres desde {h}: recogida {t}, ${a}", "{h}: Isla Mujeres, recogida {t}, ${a}"]}
 
 

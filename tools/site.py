@@ -13,7 +13,8 @@ from texts_k import K
 import policies as POL
 import dark as DK
 import guides as G
-import paises as PA  # 8-dic: páginas por país (port PC #254)
+import paises as PA
+import zonas as ZN  # 8-dic: páginas por país (port PC #254)
 import art as AR
 import hotel_pages as HP  # 19-dic: hoteles con página propia además de build.TOP
 
@@ -71,7 +72,16 @@ HOTEL_TMRW = {
 
 # 19-dic (PC #346 "Saona Island from Riu Republica: pickup 7:20 AM lobby, $75"): ChatGPT/Perplexity eligen la página con
 # hotel exacto + hora + precio en el título. FR/PT/DE/IT/PL: patrón en tools/i18n.py.
-HOTEL_TITLE = {"en": "{h} Excursions: Isla Mujeres Catamaran, pickup {t}, ${a}", "es": "Catamarán a Isla Mujeres desde {h}: recogida {t}, ${a}"}
+# 21-dic: Bing avisó "título demasiado largo" (260 de 275 pasaban de 65 caracteres; Bing conocía 9 URL de 2.100). Se usa el
+# primer patrón que cabe en TITLE_MAX; hotel + hora + precio van SIEMPRE. Prueba: hotel_pages.py --check.
+TITLE_MAX = 65
+HOTEL_TITLE = {"en": ["{h} Excursions: Isla Mujeres Catamaran, pickup {t}, ${a}", "{h} Excursions: Isla Mujeres, pickup {t}, ${a}", "{h}: Isla Mujeres, pickup {t}, ${a}"],
+               "es": ["Catamarán a Isla Mujeres desde {h}: recogida {t}, ${a}", "Isla Mujeres desde {h}: recogida {t}, ${a}", "{h}: Isla Mujeres, recogida {t}, ${a}"]}
+
+
+def hotel_title(lang, disp, t):
+    opts = [p.format(h=disp, t=t, a=B.ADULT) for p in HOTEL_TITLE[lang]]
+    return next((x for x in opts if len(x) <= TITLE_MAX), opts[-1])
 
 
 def hotel_faq(lang, disp, tm):
@@ -181,11 +191,13 @@ def llms_txt(hs, top):
          f"- [Pickup time by hotel]({url('en', he['pick_page'])})", f"- [How the day works]({url('en', he['day_page'])})"]
     L += [f"- [{G.LLMS_NAME['en'].get(x, G.NAME['en'][x])}]({url('en', G.SLUG['en'][x])})" for x in G.KEYS + ("springbreak",)]
     L += [f"- [{PA.name('en', c)}]({url('en', fn)})" for fn, c, _ in PA.EN]  # 8-dic páginas por país
+    L += [f"- [Pickup from an {ZN.NAME['en'][k]}]({url('en', f[0])})" for k, f, *_ in ZN.ZONES]  # 21-dic Airbnb por zona
     L += [f"- [How to book and pay]({url('en', en['how'])})", "", "## Páginas (español)", f"- [Tour y reserva]({url('es', 'index.html')})",
           f"- [Precio]({url('es', es['price'])})", f"- [Hora de recogida por hotel]({url('es', hs_['pick_page'])})",
           f"- [Cómo es el día]({url('es', hs_['day_page'])})", f"- [Cómo reservar y pagar]({url('es', es['how'])})"]  # 19-dic: faltaban en llms.txt
     L += [f"- [{G.LLMS_NAME['es'].get(x, G.NAME['es'][x])}]({url('es', G.SLUG['es'][x])})" for x in G.KEYS + ("springbreak",)]
     L += [f"- [{PA.name('es', c)}]({url('es', fn)})" for fn, c, _ in PA.ES]  # 8-dic páginas por país
+    L += [f"- [Recogida desde un {ZN.NAME['es'][k]}]({url('es', f[1])})" for k, f, *_ in ZN.ZONES]  # 21-dic Airbnb por zona
     L += ["", "## Pickup time by hotel (hotel pickup time for each departure: " + " / ".join(d.split(" · ")[0] for d in DEP_LABELS) + ")"]
     for disp, (n, z, tm) in top:
         ts = " / ".join(x or "—" for x in tm)
@@ -226,7 +238,7 @@ def build():
             fn = h["hotel_pre"] + B.slug(disp) + ".html"
             ofn = B.H[other]["hotel_pre"] + B.slug(disp) + ".html"
             # 19-dic (PC #346): hotel + hora de recogida (salida 8:30, data/pickups.json) + precio en el título; prueba: hotel_pages.py --check
-            title = HOTEL_TITLE[lang].format(h=disp, t=tm[0], a=B.ADULT)
+            title = hotel_title(lang, disp, tm[0])
             desc = h["hotel_desc"].format(h=disp, t=tm[0])
             hq = hotel_faq(lang, disp, tm)
             ld = [c["agency"], trip_ld(c, lang, fn, f"Isla Mujeres catamaran from {disp}"), faq_ld(hq + k["faq"])]
@@ -271,6 +283,7 @@ def build():
                 rows += f"<tr><th scope=\"row\">{lab}</th>" + "".join(f"<td class=\"tm\">{x or '—'}</td>" for x in tm) + "</tr>"
             heads = "".join(f"<th scope=\"col\">{dl.split(' · ')[0]}</th>" for dl in DEP_LABELS)
             body += f"<h2 id=\"z-{B.slug(z)}\">{zname(z, lang)}</h2><div class=\"tbl\"><table><thead><tr><th scope=\"col\">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div>"
+        body += ZN.hub(lang, hs)  # 21-dic: Airbnb/condominio por zona
         body += AR.extra(lang, "pick", B.ADULT, B.CHILD, None)
         write(d + h["pick_page"], P.plain_page(c, lang, h["pick_page"], B.H[other]["pick_page"], h["pick_title"], h["pick_desc"], body, art=A("pick", h["pick_page"])))
         sm.append(url(lang, h["pick_page"]))
@@ -309,6 +322,10 @@ def build():
             pg = P.plain_page(c, lang, fn, B.T[other]["how"], ptitle, pdesc, pbody, art={"kick": pkick, "crumb": pcrumb, "more": [x for x in lk_all if x[0] != fn], "faq": pfaq, "final": pfinal})
             pg = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", pg)
             write(d + fn, pg)
+            sm.append(url(lang, fn))
+        # 21-dic: Airbnb/condominio por zona (EN + ES), solo puntos y horas de la lista de Joel; prueba: zonas.py --check
+        for fn, zofn, ptitle, pdesc, pbody, pfaq, pcrumb, pkick, pfinal in ZN.pages(lang, hs, tops, h["hotel_pre"], h["pick_page"], B.ADULT, B.CHILD, B.WHATSAPP, DEP_LABELS):
+            write(d + fn, P.plain_page(c, lang, fn, zofn, ptitle, pdesc, pbody, art={"kick": pkick, "crumb": pcrumb, "more": [x for x in lk_all if x[0] != fn], "faq": pfaq, "final": pfinal}))
             sm.append(url(lang, fn))
         # políticas (términos, cancelación y reembolso, privacidad, quiénes somos) — requisito de Stripe
         pol = POL.pages(lang, B.BRAND, B.LEGAL, B.EMAIL, B.ADULT, B.CHILD, lambda k: POL.SLUG[lang][k])

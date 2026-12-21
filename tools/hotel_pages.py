@@ -150,15 +150,26 @@ def new_pages(top):
     return out
 
 
-TITLE = {  # patrón del título de hotel por idioma (prefijo del archivo, regex con hotel, hora y precio)
-    "": ("isla-mujeres-catamaran-from-", r"^(?P<h>.+) Excursions: Isla Mujeres Catamaran, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99$"),
-    "es/": ("catamaran-isla-mujeres-desde-", r"^Catamarán a Isla Mujeres desde (?P<h>.+): recogida (?P<t>\d{1,2}:\d{2} [AP]M), \$99$"),
-    "fr/": ("isla-mujeres-catamaran-from-", r"^Catamaran pour Isla Mujeres depuis (?P<h>.+) : prise en charge (?P<t>\d{1,2}:\d{2} [AP]M), 99 \$$"),
-    "pt/": ("isla-mujeres-catamaran-from-", r"^Catamarã a Isla Mujeres saindo do (?P<h>.+): busca (?P<t>\d{1,2}:\d{2} [AP]M), US\$ 99$"),
-    "de/": ("isla-mujeres-catamaran-from-", r"^Katamaran nach Isla Mujeres ab (?P<h>.+): Abholung (?P<t>\d{1,2}:\d{2} [AP]M), 99 \$$"),
-    "it/": ("isla-mujeres-catamaran-from-", r"^Catamarano a Isla Mujeres da (?P<h>.+): ritiro (?P<t>\d{1,2}:\d{2} [AP]M), 99 \$$"),
-    "pl/": ("isla-mujeres-catamaran-from-", r"^Katamaran na Isla Mujeres z (?P<h>.+): odbiór (?P<t>\d{1,2}:\d{2} [AP]M), 99 \$$"),
+T_ = r"(?P<t>\d{1,2}:\d{2} [AP]M)"
+TITLE_MAX = 65  # 21-dic: aviso de Bing "título demasiado largo". Se usa el primer patrón que cabe; el último es el más corto.
+TITLE = {  # idioma -> (prefijo del archivo, patrones del título de más completo a más corto; todos llevan hotel, hora y precio)
+    "": ("isla-mujeres-catamaran-from-", [r"^(?P<h>.+) Excursions: Isla Mujeres Catamaran, pickup " + T_ + r", \$99$", r"^(?P<h>.+) Excursions: Isla Mujeres, pickup " + T_ + r", \$99$", r"^(?P<h>.+): Isla Mujeres, pickup " + T_ + r", \$99$"]),
+    "es/": ("catamaran-isla-mujeres-desde-", [r"^Catamarán a Isla Mujeres desde (?P<h>.+): recogida " + T_ + r", \$99$", r"^Isla Mujeres desde (?P<h>.+): recogida " + T_ + r", \$99$", r"^(?P<h>.+): Isla Mujeres, recogida " + T_ + r", \$99$"]),
+    "fr/": ("isla-mujeres-catamaran-from-", [r"^Catamaran pour Isla Mujeres depuis (?P<h>.+) : prise en charge " + T_ + r", 99 \$$", r"^Isla Mujeres depuis (?P<h>.+) : prise en charge " + T_ + r", 99 \$$", r"^(?P<h>.+) : Isla Mujeres, prise en charge " + T_ + r", 99 \$$", r"^(?P<h>.+) : Isla Mujeres, ramassage " + T_ + r", 99 \$$"]),
+    "pt/": ("isla-mujeres-catamaran-from-", [r"^Catamarã a Isla Mujeres saindo do (?P<h>.+): busca " + T_ + r", US\$ 99$", r"^Isla Mujeres saindo do (?P<h>.+): busca " + T_ + r", US\$ 99$", r"^(?P<h>.+): Isla Mujeres, busca " + T_ + r", US\$ 99$"]),
+    "de/": ("isla-mujeres-catamaran-from-", [r"^Katamaran nach Isla Mujeres ab (?P<h>.+): Abholung " + T_ + r", 99 \$$", r"^Isla Mujeres ab (?P<h>.+): Abholung " + T_ + r", 99 \$$", r"^(?P<h>.+): Isla Mujeres, Abholung " + T_ + r", 99 \$$"]),
+    "it/": ("isla-mujeres-catamaran-from-", [r"^Catamarano a Isla Mujeres da (?P<h>.+): ritiro " + T_ + r", 99 \$$", r"^Isla Mujeres da (?P<h>.+): ritiro " + T_ + r", 99 \$$", r"^(?P<h>.+): Isla Mujeres, ritiro " + T_ + r", 99 \$$"]),
+    "pl/": ("isla-mujeres-catamaran-from-", [r"^Katamaran na Isla Mujeres z (?P<h>.+): odbiór " + T_ + r", 99 \$$", r"^Isla Mujeres z (?P<h>.+): odbiór " + T_ + r", 99 \$$", r"^(?P<h>.+): Isla Mujeres, odbiór " + T_ + r", 99 \$$"]),
 }
+
+
+def tmatch(rxs, tt):
+    """(match, es_el_patrón_más_corto) del primer patrón que coincide."""
+    for i, rx in enumerate(rxs):
+        m = re.match(rx, tt)
+        if m:
+            return m, i == len(rxs) - 1
+    return None, False
 
 
 def check():
@@ -176,7 +187,8 @@ def check():
     if len({B.slug(d) for _, d in allh}) != len(allh):
         raise SystemExit("FALLA: dos hoteles con el mismo slug")
     bad, n = [], 0
-    for d, (pre, rx) in TITLE.items():
+    over = 0
+    for d, (pre, rxs) in TITLE.items():
         files = {os.path.basename(f)[len(pre):-5]: f for f in glob.glob(os.path.join(ROOT, d + pre + "*.html"))}
         for s, (disp, t) in exp.items():
             f = files.get(s)
@@ -185,8 +197,14 @@ def check():
             page = open(f, encoding="utf-8").read()
             m = re.search(r"<title>([^<]*)</title>", page)
             tt = H.unescape(m.group(1)) if m else ""
-            mm = re.match(rx, tt)
+            mm, last = tmatch(rxs, tt)
             n += 1
+            if mm and len(tt) > TITLE_MAX:
+                over += 1
+                if not last:
+                    bad.append(f"{d}{pre}{s}.html: título de {len(tt)} caracteres y existe un patrón más corto: {tt!r}")
+            if mm and (mm.group("h") != disp or f'alt=""' in page):
+                bad.append(f"{d}{pre}{s}.html: " + ("imagen sin alt" if 'alt=""' in page else f"hotel del título {mm.group('h')!r} ≠ {disp!r}"))
             if not mm:
                 bad.append(f"{d}{pre}{s}.html: título sin hora + precio: {tt!r}")
             elif mm.group("t") != t:
@@ -202,7 +220,7 @@ def check():
             if s in exp or "riu-caribe" in s:
                 continue
             tt = H.unescape((re.search(r"<title>([^<]*)</title>", open(f, encoding="utf-8").read()) or [None, ""])[1])
-            if re.match(rx, tt):
+            if tmatch(rxs, tt)[0]:
                 bad.append(f"{d}{pre}{s}.html: hora en el título sin hotel en la fuente")
     sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     llms = open(os.path.join(ROOT, "llms.txt"), encoding="utf-8").read()
@@ -220,7 +238,7 @@ def check():
     if bad:
         print(f"FALLA ({len(bad)}):", *bad[:40], sep="\n  ")
         sys.exit(1)
-    print(f"OK hotel exacto: {len(exp)} hoteles × 7 idiomas = {n} títulos con hora (de data/pickups.json) + $99; sitemap, llms.txt y recogida enlazan a todos")
+    print(f"OK hotel exacto: {len(exp)} hoteles × 7 idiomas = {n} títulos con hora (de data/pickups.json) + $99, {n - over} de {n} ≤ {TITLE_MAX} caracteres, imágenes con alt; sitemap, llms.txt y recogida enlazan a todos")
 
 
 if __name__ == "__main__":

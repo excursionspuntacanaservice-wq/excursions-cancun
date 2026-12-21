@@ -29,11 +29,21 @@ URL_ATTRS = ("href", "src", "data-src", "action", "poster")
 
 # 5-dic: frases de las páginas por hotel (llevan el nombre del hotel dentro, no caben en en.json).
 H = r"(?P<h>.+?)"
+TITLE_MAX = 65
+TITLE_TR = {
+ "fr": ["Catamaran pour Isla Mujeres depuis {h} : prise en charge {t}, 99 $", "Isla Mujeres depuis {h} : prise en charge {t}, 99 $", "{h} : Isla Mujeres, prise en charge {t}, 99 $", "{h} : Isla Mujeres, ramassage {t}, 99 $"],
+ "pt": ["Catamarã a Isla Mujeres saindo do {h}: busca {t}, US$ 99", "Isla Mujeres saindo do {h}: busca {t}, US$ 99", "{h}: Isla Mujeres, busca {t}, US$ 99"],
+ "de": ["Katamaran nach Isla Mujeres ab {h}: Abholung {t}, 99 $", "Isla Mujeres ab {h}: Abholung {t}, 99 $", "{h}: Isla Mujeres, Abholung {t}, 99 $"],
+ "it": ["Catamarano a Isla Mujeres da {h}: ritiro {t}, 99 $", "Isla Mujeres da {h}: ritiro {t}, 99 $", "{h}: Isla Mujeres, ritiro {t}, 99 $"],
+ "pl": ["Katamaran na Isla Mujeres z {h}: odbiór {t}, 99 $", "Isla Mujeres z {h}: odbiór {t}, 99 $", "{h}: Isla Mujeres, odbiór {t}, 99 $"],
+}
 PAT_SRC = [
- (r"{H} Excursions: Isla Mujeres Catamaran, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99", {  # 19-dic: vuelve "Excursions" (GSC "<hotel> excursions")  # 19-dic (PC #346): hotel exacto + hora + precio (prueba: hotel_pages.py --check)
-   "fr": "Catamaran pour Isla Mujeres depuis {h} : prise en charge {t}, 99 $", "pt": "Catamarã a Isla Mujeres saindo do {h}: busca {t}, US$ 99",
-   "de": "Katamaran nach Isla Mujeres ab {h}: Abholung {t}, 99 $", "it": "Catamarano a Isla Mujeres da {h}: ritiro {t}, 99 $",
-   "pl": "Katamaran na Isla Mujeres z {h}: odbiór {t}, 99 $"}),
+# 21-dic: títulos de hotel ≤ 65 caracteres (aviso de Bing "título demasiado largo"). Cada idioma tiene su lista de patrones,
+# del más completo al más corto; tr_extra usa el primero que cabe en TITLE_MAX. Hotel + hora + precio van siempre.
+] + [(rx, TITLE_TR) for rx in (
+ r"{H} Excursions: Isla Mujeres Catamaran, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99",
+ r"{H} Excursions: Isla Mujeres, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99",
+ r"{H}: Isla Mujeres, pickup (?P<t>\d{1,2}:\d{2} [AP]M), \$99")] + [
  (r"{H} Excursions: Isla Mujeres Catamaran \$99 with Pickup at (?P<t>\d{1,2}:\d{2} [AP]M)", {  # 19-dic (PC #340): hora de recogida en el título
    "fr": "Catamaran pour Isla Mujeres depuis {h} – 99 $ avec prise en charge à {t}", "pt": "Catamarã a Isla Mujeres saindo do {h} – US$ 99 com busca às {t}",
    "de": "Katamaran nach Isla Mujeres ab {h} – 99 $ mit Abholung um {t}", "it": "Catamarano a Isla Mujeres da {h} – 99 $ con ritiro alle {t}",
@@ -132,6 +142,16 @@ EXACT = {
  "Do you pick up in Playa del Carmen, Puerto Morelos and the Riviera Maya?": {"fr": "Venez-vous chercher à Playa del Carmen, Puerto Morelos et sur la Riviera Maya ?", "pt": "Vocês buscam em Playa del Carmen, Puerto Morelos e na Riviera Maya?", "de": "Holen Sie auch in Playa del Carmen, Puerto Morelos und an der Riviera Maya ab?", "it": "Venite a prendere anche a Playa del Carmen, Puerto Morelos e in Riviera Maya?", "pl": "Czy odbieracie z Playa del Carmen, Puerto Morelos i Riviera Maya?"},
  "Yes. Hotel pickup in Playa del Carmen, Playacar, Puerto Morelos, Puerto Aventuras, the Riviera Maya and Tulum is included in the same price. Pickup there is earlier than in Cancún because of the drive to the marina; the table by area shows the time range for each departure.": {"fr": "Oui. La prise en charge à l'hôtel à Playa del Carmen, Playacar, Puerto Morelos, Puerto Aventuras, sur la Riviera Maya et à Tulum est incluse dans le même prix. Elle a lieu plus tôt qu'à Cancún à cause du trajet jusqu'à la marina ; le tableau par zone indique la plage horaire de chaque départ.", "pt": "Sim. A busca no hotel em Playa del Carmen, Playacar, Puerto Morelos, Puerto Aventuras, na Riviera Maya e em Tulum está incluída no mesmo preço. Lá a busca é mais cedo do que em Cancún por causa do trajeto até a marina; a tabela por região mostra a faixa de horários de cada saída.", "de": "Ja. Die Abholung am Hotel in Playa del Carmen, Playacar, Puerto Morelos, Puerto Aventuras, an der Riviera Maya und in Tulum ist im selben Preis enthalten. Dort ist die Abholung wegen der Fahrt zur Marina früher als in Cancún; die Tabelle nach Gebiet zeigt den Zeitraum für jede Abfahrt.", "it": "Sì. Il ritiro in hotel a Playa del Carmen, Playacar, Puerto Morelos, Puerto Aventuras, in Riviera Maya e a Tulum è incluso nello stesso prezzo. Lì il ritiro è più presto che a Cancún per il tragitto fino alla marina; la tabella per zona mostra la fascia oraria di ogni partenza.", "pl": "Tak. Odbiór z hotelu w Playa del Carmen, Playacar, Puerto Morelos, Puerto Aventuras, na Riviera Maya i w Tulum jest wliczony w tę samą cenę. Odbiór jest tam wcześniej niż w Cancún z powodu dojazdu do mariny; tabela według rejonu pokazuje przedział godzin dla każdego rejsu."},
 }
+# 21-dic: enlaces a las páginas de Airbnb por zona (EN) desde la página de recogida traducida
+EXACT.update({
+ "Staying in an Airbnb or condo? Pickup points by area": {"fr": "Vous logez en Airbnb ou en appartement ? Points de prise en charge par zone", "pt": "Está em um Airbnb ou condomínio? Pontos de busca por região", "de": "Unterkunft im Airbnb oder Apartment? Abholpunkte nach Gebiet", "it": "Alloggi in un Airbnb o in un appartamento? Punti di ritiro per zona", "pl": "Mieszkasz w Airbnb lub apartamencie? Punkty odbioru według rejonu"},
+ "Airbnb in Playa del Carmen": {"fr": "Airbnb à Playa del Carmen", "pt": "Airbnb em Playa del Carmen", "de": "Airbnb in Playa del Carmen", "it": "Airbnb a Playa del Carmen", "pl": "Airbnb w Playa del Carmen"},
+ "Airbnb in Playacar": {"fr": "Airbnb à Playacar", "pt": "Airbnb em Playacar", "de": "Airbnb in Playacar", "it": "Airbnb a Playacar", "pl": "Airbnb w Playacar"},
+ "Airbnb or condo in Cancún": {"fr": "Airbnb ou appartement à Cancún", "pt": "Airbnb ou condomínio em Cancún", "de": "Airbnb oder Apartment in Cancún", "it": "Airbnb o appartamento a Cancún", "pl": "Airbnb lub apartament w Cancún"},
+ "Airbnb in downtown Cancún": {"fr": "Airbnb au centre de Cancún", "pt": "Airbnb no centro de Cancún", "de": "Airbnb im Zentrum von Cancún", "it": "Airbnb nel centro di Cancún", "pl": "Airbnb w centrum Cancún"},
+ "Airbnb in Puerto Morelos": {"fr": "Airbnb à Puerto Morelos", "pt": "Airbnb em Puerto Morelos", "de": "Airbnb in Puerto Morelos", "it": "Airbnb a Puerto Morelos", "pl": "Airbnb w Puerto Morelos"},
+ "Airbnb in Puerto Aventuras or Akumal": {"fr": "Airbnb à Puerto Aventuras ou Akumal", "pt": "Airbnb em Puerto Aventuras ou Akumal", "de": "Airbnb in Puerto Aventuras oder Akumal", "it": "Airbnb a Puerto Aventuras o Akumal", "pl": "Airbnb w Puerto Aventuras lub Akumal"},
+})
 PATTERNS = [(re.compile("^" + r.replace("{H}", H) + "$"), t) for r, t in PAT_SRC]
 
 
@@ -144,6 +164,9 @@ def tr_extra(core, l, base=None):
             g = m.groupdict()
             if base is not None and g.get("z") and dict.__contains__(base, g["z"]):
                 g["z"] = dict.__getitem__(base, g["z"])  # zona traducida (Zone hôtelière de Cancún)
+            if isinstance(t[l], list):  # título de hotel: el primer patrón que cabe
+                opts = [x.format(**g) for x in t[l]]
+                return next((x for x in opts if len(x) <= TITLE_MAX), opts[-1])
             return t[l].format(**g)
     return None
 

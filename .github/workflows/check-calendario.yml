@@ -31,3 +31,5 @@ jobs:
       - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
       # 16-dic (port PC #332): tocar la portada de cada tour en el móvil lleva a reservar
       - run: node tools/check_hero_tap_16dic.js
+      # 23-dic (port PC): páginas de hotel en el móvil con las fechas dentro de la primera pantalla
+      - run: node tools/check_fechas_primera_pantalla_23dic.js

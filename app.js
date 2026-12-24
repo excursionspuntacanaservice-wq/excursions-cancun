@@ -524,11 +524,11 @@
     function nearest(lat, lon, cb) { geoLoad(function (P) { var o = P.map(function (p) { return { n: p[0], d: distM(lat, lon, p[1], p[2]), t: p[3] }; }).sort(function (a, b) { return a.d - b.d; }); cb(o.slice(0, 2)); }); }
     var nearRes = null, nearMsg = null, nearSeq = 0;
     if (grp === 'im' && nearIn && NT) {
-      nearMsg = document.createElement('p'); nearMsg.className = 'pk-time'; nearMsg.setAttribute('aria-live', 'polite'); nearMsg.hidden = true;
+      nearMsg = document.createElement('p'); nearMsg.className = 'pk-time'; nearMsg.setAttribute('aria-live', 'polite'); nearMsg.textContent = '\u00a0'; nearMsg.style.minHeight = '3.2em';
       var gb = document.createElement('button'); gb.type = 'button'; gb.className = 'btn btn-ghost btn-sm'; gb.style.marginTop = '.5rem'; gb.textContent = NT[0];
       nearIn.parentNode.appendChild(gb); nearIn.parentNode.appendChild(nearMsg);
       var nearShow = function () {
-        if (!nearRes) { nearMsg.hidden = true; return; }
+        if (!nearRes) { nearMsg.textContent = '\u00a0'; return; }
         var r = nearRes, ok = r.top && r.top[0] && r.top[0].d <= MAXM && r.top[0].t[shiftIdx | 0];
         r.ok = !!ok;
         nearMsg.textContent = r.err ? NT[4] : ok ? '✓ ' + NT[2].replace('{p}', r.top[0].n).replace('{d}', r.top[0].d).replace('{a}', r.label).replace('{t}', r.top[0].t[shiftIdx | 0]) : NT[3];
@@ -537,15 +537,16 @@
       form._nearShow = nearShow;
       var setFrom = function (lat, lon, label, seq) { nearest(lat, lon, function (top) { if (seq !== nearSeq) return; nearRes = { lat: lat, lon: lon, label: label, top: top }; nearShow(); ev(top[0] && top[0].d <= MAXM ? 'near_auto' : 'near_review'); }); };
       var lookup = function () {
-        var q = nearIn.value.trim(), seq = ++nearSeq; nearRes = null;
-        if (q.length < 4) { nearMsg.hidden = true; return; }
+        var q = nearIn.value.trim(); if (q === nearQ) return; nearQ = q; // 23-dic: al salir del campo no se repite la misma búsqueda (movía el botón y se perdía el clic en Pagar)
+        var seq = ++nearSeq; nearRes = null;
+        if (q.length < 4) { nearMsg.textContent = '\u00a0'; return; }
         nearMsg.textContent = NT[1]; nearMsg.hidden = false;
         fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=mx&viewbox=-87.8,21.6,-86.5,19.9&bounded=1&q=' + encodeURIComponent(q))
           .then(function (r) { return r.json(); })
           .then(function (j) { if (seq !== nearSeq) return; if (!j.length) { nearRes = { err: 1, label: q, top: [] }; nearShow(); ev('near_notfound'); return; } setFrom(+j[0].lat, +j[0].lon, j[0].display_name.split(',').slice(0, 3).join(',').trim(), seq); })
           .catch(function () { if (seq === nearSeq) { nearRes = { err: 1, label: q, top: [] }; nearShow(); } });
       };
-      var nearT = null;
+      var nearT = null, nearQ = null;
       nearIn.addEventListener('input', function () { clearTimeout(nearT); nearT = setTimeout(lookup, 900); });
       nearIn.addEventListener('change', function () { clearTimeout(nearT); lookup(); });
       gb.addEventListener('click', function () {
@@ -554,6 +555,7 @@
         navigator.geolocation.getCurrentPosition(function (p) {
           var la = p.coords.latitude, lo = p.coords.longitude, seq = ++nearSeq;
           if (!nearIn.value.trim()) nearIn.value = la.toFixed(5) + ', ' + lo.toFixed(5);
+          nearQ = nearIn.value.trim();
           setFrom(la, lo, NT[5], seq); ev('near_gps');
         }, function () { nearMsg.textContent = NT[4]; }, { enableHighAccuracy: true, timeout: 10000 });
       });

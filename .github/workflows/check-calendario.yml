@@ -35,3 +35,5 @@ jobs:
       - run: node tools/check_fechas_primera_pantalla_23dic.js
       # 23-dic (port PC): paso 2 con el hotel antes que el correo y la hora de recogida al escribirlo
       - run: (python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2; node tools/check_paso2_hotel_23dic.js
+      # 23-dic: dirección de Airbnb escrita al final y clic en Pagar: el clic no se pierde
+      - run: node tools/check_clic_pagar_direccion_23dic.js

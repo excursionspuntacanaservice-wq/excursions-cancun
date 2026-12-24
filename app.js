@@ -1244,6 +1244,19 @@
       tr.addEventListener('click', go); tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
     });
   });
+  // De PC #388 (24-dic, Clarity PC: clics muertos en la tabla de recogida de las páginas de hotel, 2 días seguidos, una sesión de ChatGPT).
+  // En los artículos (p. ej. "tomorrow", Airbnb, por país) la tabla Area · horas no tenía ningún enlace: tocar una hora no hacía nada.
+  // Ahora cada fila lleva al mismo destino que el botón de arriba (.top-cta). Prueba: tools/check_tabla_articulo_24dic.js.
+  (function () {
+    var art = $('article.art'), cta = $('.top-cta a.btn[href]');
+    if (!art || !cta) return;
+    var dest = cta.getAttribute('href') || '';
+    if (!/^[a-z0-9\/._%-]+\.html(\?[^#]*)?(#[a-z0-9_-]+)?$/i.test(dest)) return;
+    $$('.art-tbl', art).forEach(function (tb) {
+      if ($('a[href],button,input,select', tb)) return;
+      $$('tbody tr', tb).forEach(function (tr) {
+        tr.style.cursor = 'pointer';
+        tr.addEventListener('click', function () { ev('deadtap_arttbl'); window.location.href = dest; }); }); }); })();
   var revT = document.getElementById('reviews');
   $$('.bk-rate').forEach(function (el) { if (!revT || el.closest('a,button')) return; el.style.cursor = 'pointer';
     el.addEventListener('click', function () { try { revT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { revT.scrollIntoView(); } ev('deadtap_stars'); }); });

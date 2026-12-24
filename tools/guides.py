@@ -17,12 +17,12 @@ SLUG = {
            "where": "where-to-book-isla-mujeres-catamaran.html", "ferry": "isla-mujeres-catamaran-or-ferry.html",
            "weather": "isla-mujeres-catamaran-bad-weather.html", "tomorrow": "isla-mujeres-catamaran-tomorrow.html",
            "couples": "isla-mujeres-catamaran-for-couples.html", "safe": "book-cancun-tours-safely.html",
-           "springbreak": "cancun-spring-break-catamaran-groups.html", "holidays": "isla-mujeres-catamaran-christmas-new-year.html"},
+           "springbreak": "cancun-spring-break-catamaran-groups.html", "holidays": "isla-mujeres-catamaran-christmas-new-year.html", "dates": "isla-mujeres-catamaran-dates.html"},
     "es": {"kids": "catamaran-isla-mujeres-con-ninos.html", "deps": "horarios-catamaran-isla-mujeres.html",
            "where": "donde-reservar-catamaran-isla-mujeres.html", "ferry": "catamaran-o-ferry-isla-mujeres.html",
            "weather": "catamaran-isla-mujeres-mal-tiempo.html", "tomorrow": "catamaran-isla-mujeres-manana.html",
            "couples": "catamaran-isla-mujeres-en-pareja.html", "safe": "reservar-tour-cancun-seguro.html",
-           "springbreak": "spring-break-cancun-catamaran-grupos.html", "holidays": "catamaran-isla-mujeres-navidad-ano-nuevo.html"},
+           "springbreak": "spring-break-cancun-catamaran-grupos.html", "holidays": "catamaran-isla-mujeres-navidad-ano-nuevo.html", "dates": "fechas-catamaran-isla-mujeres.html"},
 }
 NAME = {
     "en": {"kids": "Isla Mujeres catamaran with kids: price by age", "deps": "Departure times and which one to choose",
@@ -30,13 +30,15 @@ NAME = {
            "weather": "Isla Mujeres catamaran and bad weather: what happens", "tomorrow": "Isla Mujeres catamaran tomorrow: book tonight",
            "couples": "Isla Mujeres catamaran for couples", "safe": "How to book a Cancún tour safely online",
            "springbreak": "Spring break in Cancún: Isla Mujeres catamaran for groups",
-           "holidays": "Isla Mujeres catamaran at Christmas and New Year 2026"},
+           "holidays": "Isla Mujeres catamaran at Christmas and New Year 2026",
+           "dates": "Isla Mujeres catamaran: every date it sails until Feb 28, 2027"},
     "es": {"kids": "Catamarán a Isla Mujeres con niños: precio por edad", "deps": "Horarios de salida y cuál elegir",
            "where": "Dónde reservar el catamarán a Isla Mujeres", "ferry": "¿Tour en catamarán o ferry a Isla Mujeres?",
            "weather": "Catamarán a Isla Mujeres con mal tiempo: qué pasa", "tomorrow": "Catamarán a Isla Mujeres mañana: reserva hoy",
            "couples": "Catamarán a Isla Mujeres en pareja", "safe": "Cómo reservar un tour en Cancún sin riesgo",
            "springbreak": "Spring break en Cancún: catamarán a Isla Mujeres para grupos",
-           "holidays": "Catamarán a Isla Mujeres en Navidad y Año Nuevo 2026"},
+           "holidays": "Catamarán a Isla Mujeres en Navidad y Año Nuevo 2026",
+           "dates": "Catamarán a Isla Mujeres: todas las fechas de salida hasta el 28 feb 2027"},
 }
 
 # llms.txt: nombre más largo para la guía de mañana
@@ -44,7 +46,7 @@ LLMS_NAME = {"en": {"tomorrow": "Isla Mujeres catamaran tomorrow: book tonight, 
              "es": {"tomorrow": "Catamarán a Isla Mujeres mañana: reserva hoy, recogida por zona"}}
 # orden de guías en listas (portada, hoteles, llms.txt)
 KEYS = ("deps", "kids", "where", "ferry", "weather", "tomorrow", "couples", "safe")
-EXTRA_KEYS = ("holidays", "couples", "safe", "springbreak")  # holidays: 24-dic, fechas exactas (ChatGPT prefiere calendario con fecha)
+EXTRA_KEYS = ("holidays", "dates", "couples", "safe", "springbreak")  # holidays: 24-dic, fechas exactas (ChatGPT prefiere calendario con fecha)
   # springbreak: Carlos 9-dic (grupos spring break)  # guías de PR #15 (orden de llms.txt y de "Más guías" igual que lo publicado)
 UPD_C = {"en": "Updated December 2, 2026", "es": "Actualizado el 2 de diciembre de 2026"}
 TOM_ZONES = {"en": ("Cancún Hotel Zone", "Playa Mujeres", "Playa del Carmen"), "es": ("Zona Hotelera de Cancún", "Playa Mujeres", "Playa del Carmen")}
@@ -203,6 +205,7 @@ def extra_pages(lang, brand, adult, legal, email):
                       ("Can I pay with a card from outside the US?", "Yes, with any card enabled for international purchases. The charge is in US dollars and your bank converts it.")]),
             "springbreak": _springbreak("en", adult, up),
             "holidays": _holidays("en", adult),
+            "dates": _dates("en", adult),
         }
     couples = up + f"""<p class="lead-d">Para una pareja, el catamarán a Isla Mujeres desde Cancún cuesta <b>${two} los dos</b> (${adult} por adulto), con <b>recogida en el hotel, barra libre a bordo, box lunch, 25 minutos de snorkel y 2.5 horas libres en Isla Mujeres</b>. El impuesto de muelle ya está incluido y la cancelación es gratis hasta 24 horas antes.</p><div class="tbl kv"><table><tr><td>Precio para dos adultos</td><td><b>${two}</b></td></tr><tr><td>Duración</td><td><b>Unas 5 horas + traslado</b></td></tr><tr><td>Tiempo libre en la isla</td><td><b>2.5 horas</b></td></tr><tr><td>Cancelación</td><td><b>Gratis hasta 24 h antes</b></td></tr></table></div><h2>Lo que hacen juntos</h2><ul class="chk"><li>Navegar desde Cancún con bebidas de la barra a bordo</li><li>Snorkel juntos 25 minutos, equipo incluido</li><li>2.5 horas libres en Isla Mujeres: playa, paseo por el pueblo o el club de playa IXI opcional ($5 de entrada)</li><li>Box lunch a bordo y anfitrión bilingüe</li></ul><h2>Qué no incluye</h2><p>Entrada al club de playa IXI ($5, opcional), fotos y propinas.</p>"""
     safe = up + f"""<p class="lead-d">Para reservar sin riesgo: paga <b>con tarjeta en una página segura</b>, recibe el <b>ticket por correo</b>, verifica que la <b>cancelación sea gratis</b> y que la <b>recogida en el hotel y el impuesto de muelle</b> estén en el precio y no se cobren ese día. Evita pagar en efectivo a vendedores en la calle.</p><h2>4 cosas a revisar antes de pagar</h2><ol><li><b>Pago con tarjeta en página segura.</b> Con nosotros pagas con tarjeta en dólares en la página de Stripe. Sirve cualquier tarjeta habilitada para compras internacionales.</li><li><b>Ticket por correo</b> con tu fecha y los datos de recogida.</li><li><b>Cancelación gratis</b> hasta 24 horas antes, con reembolso completo.</li><li><b>Sin cobros sorpresa.</b> Muchos tours parecen más baratos porque cobran aparte el traslado y el impuesto de muelle de $20. Nuestros ${adult} ya incluyen los dos.</li></ol><h2>Quién está detrás</h2><p>{brand} la opera {legal}, con correo {email}.</p>"""
@@ -217,6 +220,7 @@ def extra_pages(lang, brand, adult, legal, email):
                   ("¿Puedo pagar con tarjeta de fuera de EE. UU.?", "Sí, con cualquier tarjeta habilitada para compras internacionales. El cobro es en dólares y tu banco hace la conversión.")]),
         "springbreak": _springbreak("es", adult, up),
         "holidays": _holidays("es", adult),
+        "dates": _dates("es", adult),
     }
 
 
@@ -263,3 +267,50 @@ def _holidays(lang, adult):
            ("¿Puedo reservar para el 31 de diciembre?", f"Sí. El 31 de diciembre de 2026 tiene las 5 salidas. ${adult} por adulto, recogida en el hotel e impuesto de muelle incluidos; cancelación gratis hasta 24 horas antes.")]
     return ("Catamarán a Isla Mujeres en Navidad y Año Nuevo 2026: qué días sale", f"Catamarán a Isla Mujeres desde Cancún en las fiestas: no sale el 25 dic 2026 ni el 1 ene 2027; sale del 26 al 31 y desde el 2 de enero. ${adult} con recogida.",
             f"<h1>{NAME['es']['holidays']}</h1>{body}", faq)
+
+
+# 24-dic-2026: fechas exactas escritas en HTML (ChatGPT no lee el calendario que pinta app.js; recomienda a quien publica la fecha).
+# Dato: sistema de cupos del operador consultado 24-dic: 26-dic-2026 a 28-feb-2027 las 5 salidas abiertas salvo 1-ene-2027.
+# Debe coincidir con CLOSED_D de app.js. Prueba: tools/check_fechas_lista_24dic.py. Ampliar el rango antes del 28-feb.
+DATES_FROM, DATES_TO = (2026, 12, 26), (2027, 2, 28)
+DATES_CLOSED = ("2026-12-25", "2027-01-01")
+_MON = {"en": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+        "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]}
+_WD = {"en": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], "es": ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]}
+
+
+def date_list():
+    import datetime as dt
+    d, end, out = dt.date(*DATES_FROM), dt.date(*DATES_TO), []
+    while d <= end:
+        out.append(d); d += dt.timedelta(days=1)
+    return out
+
+
+def _dates(lang, adult):
+    en = lang == "en"
+    up = f'<p class="hint">{"Updated December 24, 2026" if en else "Actualizado el 24 de diciembre de 2026"}</p>'
+    months, cur = [], None
+    for d in date_list():
+        if (d.year, d.month) != cur:
+            cur = (d.year, d.month); months.append((f"{_MON[lang][d.month-1].capitalize() if en else _MON[lang][d.month-1].capitalize()} {d.year}", []))
+        iso = d.isoformat()
+        lab = (f"{_WD[lang][d.weekday()]}, {_MON[lang][d.month-1][:3]} {d.day}, {d.year}" if en else f"{_WD[lang][d.weekday()]} {d.day} {_MON[lang][d.month-1][:3]} {d.year}")
+        if iso in DATES_CLOSED:
+            months[-1][1].append(f'<li data-d="{iso}" data-off="1">{lab} · <b>{"No departures" if en else "Sin salidas"}</b></li>')
+        else:
+            months[-1][1].append(f'<li data-d="{iso}">{lab} · {"5 departures" if en else "5 salidas"} · <a href="index.html?date={iso}#bk-side">{"Book this date" if en else "Reservar esta fecha"}</a></li>')
+    lists = "".join(f"<h2>{m}</h2><ul>{''.join(items)}</ul>" for m, items in months)
+    if en:
+        body = up + f"""<p class="lead-d">The Isla Mujeres catamaran from Cancún sails <b>every day from December 26, 2026 to February 28, 2027, except January 1, 2027</b> (and December 25, 2026). Each day has 5 departures: 8:30, 10:00, 11:30 AM, 1:00 and 2:30 PM. ${adult} per adult with hotel pickup, open bar, box lunch, snorkel gear and the dock fee included. Free cancellation up to 24 hours before.</p><p>Tap a date to open the booking with that day already selected. You see your pickup time when you type your hotel, and the ticket arrives by email as soon as you pay.</p>{lists}"""
+        faq = [("Which days does the Isla Mujeres catamaran sail in January and February 2027?", "Every day from January 2 to February 28, 2027, with 5 departures a day. The only day without departures is January 1, 2027."),
+               ("Do I need to ask if there is space on my date?", "No. The booking calendar only shows days the boat sails; pick your date and departure and pay online."),
+               ("How much is it?", f"${adult} per adult and $69 per child 5 to 11; children 0 to 4 free. Hotel pickup and the $20 dock fee are included.")]
+        return ("Isla Mujeres catamaran dates: every day it sails to Feb 2027", f"Isla Mujeres catamaran from Cancún: sails every day Dec 26, 2026 to Feb 28, 2027 except Jan 1, 5 departures a day. ${adult} with hotel pickup.",
+                f"<h1>{NAME['en']['dates']}</h1>{body}", faq)
+    body = up + f"""<p class="lead-d">El catamarán a Isla Mujeres desde Cancún sale <b>todos los días del 26 de diciembre de 2026 al 28 de febrero de 2027, excepto el 1 de enero de 2027</b> (y el 25 de diciembre de 2026). Cada día tiene 5 salidas: 8:30, 10:00, 11:30 AM, 1:00 y 2:30 PM. ${adult} por adulto con recogida en el hotel, barra libre, box lunch, equipo de snorkel e impuesto de muelle incluidos. Cancelación gratis hasta 24 horas antes.</p><p>Toca una fecha y se abre la reserva con ese día ya elegido. Ves tu hora de recogida al escribir tu hotel y el ticket llega por correo en cuanto pagas.</p>{lists}"""
+    faq = [("¿Qué días sale el catamarán a Isla Mujeres en enero y febrero de 2027?", "Todos los días del 2 de enero al 28 de febrero de 2027, con 5 salidas al día. El único día sin salidas es el 1 de enero de 2027."),
+           ("¿Tengo que preguntar si hay cupo en mi fecha?", "No. El calendario de reserva solo muestra días en que sale el barco; elige fecha y salida y paga en línea."),
+           ("¿Cuánto cuesta?", f"${adult} por adulto y $69 por niño de 5 a 11 años; de 0 a 4 gratis. Recogida en el hotel e impuesto de muelle de $20 incluidos.")]
+    return ("Fechas del catamarán a Isla Mujeres: todos los días hasta feb 2027", f"Catamarán a Isla Mujeres desde Cancún: sale todos los días del 26 dic 2026 al 28 feb 2027 salvo el 1 de enero, 5 salidas al día. ${adult} con recogida.",
+            f"<h1>{NAME['es']['dates']}</h1>{body}", faq)

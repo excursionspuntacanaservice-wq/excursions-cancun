@@ -37,6 +37,10 @@
   var CUTOFF_H = 24; // el operador cierra 2 h antes de cada salida: mañana se puede reservar toda la noche (30-nov)
   function firstDay() { var rd = new Date(Date.now() - 5 * 3600 * 1000);
     return new Date(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate() + (rd.getUTCHours() >= CUTOFF_H ? 2 : 1)); }
+  // 24-dic: días sin salida del operador (API Wellet: todas las salidas CLOSED el 25-dic y el 1-ene). Cerrados en calendario,
+  // atajos, ?date= y validación. Prueba: tools/check_dias_cerrados_24dic.js. Volver a abrir = quitar la fecha de aquí.
+  var CLOSED_D = { '2026-12-25': 1, '2027-01-01': 1 };
+  function isClosed(s) { return !!CLOSED_D[s]; }
   function lateCut() { return new Date(Date.now() - 5 * 3600 * 1000).getUTCHours() >= CUTOFF_H; }
   function tomorrow() { var d = firstDay(); var m = d.getMonth() + 1, day = d.getDate();
     return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day; }
@@ -227,6 +231,8 @@
 
 
   // ---------- calendar (replaces the browser date field) ----------
+  // 24-dic: los n primeros días con salida desde d0 (k = días desde d0: 0 = "Mañana", 1 = "Pasado mañana", más = solo la fecha)
+  function openDays(d0, n) { var out = []; for (var k = 0; out.length < n && k < 10; k++) { var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + k); if (!isClosed(iso(d))) out.push({ k: k, d: d }); } return out; }
   function iso(d) { var m = d.getMonth() + 1, x = d.getDate(); return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (x < 10 ? '0' : '') + x; }
   function picker(root, L, onPick) {
     var btn = $('.dp-btn', root), val = $('.dp-v', root), input = $('input[name=date]', root), pop = $('.dp-pop', root);
@@ -260,7 +266,7 @@
       var first = new Date(y, m, 1), lead = (first.getDay() - weekStart + 7) % 7, days = new Date(y, m + 1, 0).getDate();
       for (i = 0; i < lead; i++) h += '<span></span>';
       for (var d = 1; d <= days; d++) {
-        var dt = new Date(y, m, d), off = dt < min || dt > max || (isSam && dt.getDay() === 0);
+        var dt = new Date(y, m, d), off = dt < min || dt > max || (isSam && dt.getDay() === 0) || isClosed(iso(dt));
         h += '<button type="button" class="dp-d' + (same(dt, sel) ? ' on' : '') + (off ? ' dp-x' : '') + '" data-d="' + iso(dt) + '" tabindex="' + (same(dt, focusDay) ? '0' : '-1') + '"' +
           (off ? ' aria-disabled="true"' : '') + (same(dt, sel) ? ' aria-pressed="true"' : '') + ' aria-label="' + fFull.format(dt) + '">' + d + '</button>';
       }
@@ -285,8 +291,8 @@
     if (btn && !$('.dp-q', root)) {
       var lateQ = lateCut(), qn = [X(L, 'Mañana', 'Tomorrow'), X(L, 'Pasado mañana', 'Day after')];
       qd = document.createElement('div'); qd.className = 'dp-q';
-      [0, 1].forEach(function (k) {
-        var d = new Date(min.getFullYear(), min.getMonth(), min.getDate() + k), b = document.createElement('button'), w = lateQ ? (k ? '' : qn[1]) : qn[k];
+      openDays(min, 2).forEach(function (o) {
+        var k = o.k, d = o.d, b = document.createElement('button'), w = lateQ ? (k ? '' : qn[1]) : (qn[k] || '');
         b.type = 'button'; b.className = 'dp-qb'; b.dataset.d = iso(d); b.setAttribute('aria-pressed', 'false');
         b.textContent = w ? w + ' · ' : ''; var sp = document.createElement('span'); sp.className = 'dp-qd'; sp.textContent = qLabel(d); b.appendChild(sp);
         b.addEventListener('click', function () { pick(b.dataset.d); ev('date_quick'); });
@@ -294,7 +300,8 @@
       });
       btn.parentNode.insertBefore(qd, btn);
       var cut = document.createElement('p'); cut.className = 'dp-cut';
-      if (!lateQ) cut.textContent = X(L, '¿Para mañana? Todavía puedes reservar esta noche, aunque sea tarde.', 'For tomorrow? You can still book tonight, even late.');
+      if (isClosed(iso(min))) cut.textContent = '';
+      else if (!lateQ) cut.textContent = X(L, '¿Para mañana? Todavía puedes reservar esta noche, aunque sea tarde.', 'For tomorrow? You can still book tonight, even late.');
       else { cut.textContent = X(L, '¿Lo necesitas para mañana?', 'Need it for tomorrow?') + ' '; var ca = document.createElement('a');
         ca.href = waLink(X(L, 'Hola, quiero saber si hay cupo para mañana', 'Hi, is there space for tomorrow?')); ca.target = '_blank'; ca.rel = 'noopener';
         ca.textContent = X(L, 'Escríbenos y lo consultamos con el operador', 'Message us and we\u2019ll check with the operator'); cut.appendChild(ca); }
@@ -307,6 +314,7 @@
       var n = $('.dp-xn', pop); if (!n) { n = document.createElement('p'); n.className = 'dp-xn'; n.setAttribute('role', 'status'); var g = $('.dp-g', pop); g.parentNode.insertBefore(n, g.nextSibling); }
       n.textContent = '';
       if (d < today) { n.textContent = X(L, 'Esa fecha ya pasó. Elige otra.', 'That date has passed. Pick another one.'); ev('dp_off_past'); return; }
+      if (isClosed(s)) { n.textContent = X(L, 'Ese día no hay salidas del catamarán (festivo). Elige otra fecha.', 'There are no catamaran departures that day (holiday). Please pick another date.'); ev('dp_off_closed'); return; }
       n.appendChild(document.createTextNode(X(L, 'Esa fecha no se puede reservar en línea.', 'That date can\u2019t be booked online.') + ' '));
       var a = document.createElement('a'); a.target = '_blank'; a.rel = 'noopener';
       a.href = waLink(X(L, 'Hola, quiero saber si hay cupo para ', 'Hi, is there space for ') + (root.closest('[data-tour-l]') ? root.closest('[data-tour-l]').dataset.tourL + ' · ' : '') + fLong.format(d));
@@ -595,10 +603,10 @@
         var ok = i.checkValidity() && i.value.trim().length >= (i.name === 'name' || i.name === 'hotel' || i.name === 'near' ? 2 : 1);
         if (i.name === 'whatsapp') ok = ok && i.value.replace(/\D/g, '').length >= 8;
         if (i.name === 'email') ok = ok && /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(i.value.trim()); // correo sin punto: Make lo rechaza (4-dic, igual que PC)
-        if (i.name === 'date') ok = ok && i.value >= tomorrow();
+        if (i.name === 'date') ok = ok && i.value >= tomorrow() && !isClosed(i.value);
         i.setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok) bad.push(i);
       });
-      if (date && !(date.value && date.value >= tomorrow())) { dp.el.setAttribute('aria-invalid', 'true'); bad.unshift(dp.el); } else if (dp) { dp.el.setAttribute('aria-invalid', 'false'); }
+      if (date && !(date.value && date.value >= tomorrow() && !isClosed(date.value))) { dp.el.setAttribute('aria-invalid', 'true'); bad.unshift(dp.el); } else if (dp) { dp.el.setAttribute('aria-invalid', 'false'); }
       if (bad.length) {
         var lbE = bad[0].id ? $('label[for="' + bad[0].id + '"]', form) : null, fl = bad[0].closest('.fld'), nm = lbE ? lbE.textContent : (fl && $('.lbl', fl) ? $('.lbl', fl).textContent : '');
         // 4-dic: el aviso iba debajo del botón (fuera de pantalla en móvil, botón fijo). Ahora: pista concreta bajo cada campo + aviso justo encima del botón pagar
@@ -939,7 +947,7 @@
     };
     nxt.addEventListener('click', function () {
       var msgE = $('.msg', fm);
-      if (!(dIn.value && dIn.value >= tomorrow())) {
+      if (!(dIn.value && dIn.value >= tomorrow() && !isClosed(dIn.value))) {
         var b = $('.dp-btn', fm); if (b) { b.setAttribute('aria-invalid', 'true'); setTimeout(function () { b.click(); }, 0); }
         if (msgE) { msgE.textContent = T.pick_date; msgE.hidden = false; }
         return;
@@ -1044,7 +1052,7 @@
     var paid = 0; try { paid = +localStorage.getItem('sf_paid') || 0; } catch (e) {}
     if (/thanks\.html$/.test(location.pathname) || paid > o.t) { dropRs(); return; }
     var age = Date.now() - o.t;
-    if (o.d < tomorrow() || age > 14 * 864e5) { dropRs(); return; }
+    if (o.d < tomorrow() || isClosed(o.d) || age > 14 * 864e5) { dropRs(); return; }
     var here = location.pathname === o.p || (!!o.slug && !!$('form.bk[data-mode="pay"][data-slug="' + o.slug + '"]')), qs = new URLSearchParams(location.search);
     var isMob = function () { return window.matchMedia('(max-width:979px)').matches; };
     var restore = function () {
@@ -1434,6 +1442,8 @@
     // 2) portada en móvil: fechas en la primera pantalla, encima de "Reservar"
     var hc = $('.offer .hero-cta');
     if (hc && !$('.qk') && vis(hc)) { var sh = strip('home', PL), ot = $('.offer .offer-top'); if (sh) { if (ot && ot.parentNode === hc.parentNode) ot.parentNode.insertBefore(sh, ot.nextSibling); else hc.parentNode.insertBefore(sh, hc); } }
+    // 24-dic: si mañana no hay salida (festivo), fuera los textos fijos "¿Vas mañana? Reserva esta noche…"
+    if (isClosed(iso(firstDay()))) $$('.v2-tom').forEach(function (e) { e.hidden = true; e.style.display = 'none'; });
     // 3) páginas de hotel: el botón principal lleva la fecha a la página del tour (?date=) con un toque
     $$('.top-cta a.btn-sea[href*="#bk-side"]').forEach(function (a) {
       var href = a.getAttribute('href') || ''; if (/samana|dolphin|delfin|private-boat|barco-privado/.test(href)) return;
@@ -1444,8 +1454,8 @@
       var w = document.createElement('div'); w.className = 'dq dq-hotel';
       var h = document.createElement('p'); h.className = 'dq-h'; h.textContent = a.textContent.trim() + ' · ' + X(L, '¿Cuándo vas?', 'When are you going?'); w.appendChild(h);
       var r = document.createElement('div'); r.className = 'dq-r';
-      [0, 1].forEach(function (k) {
-        var d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() + k), nm = late ? (k ? '' : qn[1]) : qn[k];
+      openDays(d0, 2).forEach(function (q) {
+        var k = q.k, d = q.d, nm = late ? (k ? '' : qn[1]) : (qn[k] || '');
         var b = document.createElement('a'); b.className = 'dq-b'; b.href = href.replace('#', (href.indexOf('?') > -1 ? '&' : '?') + 'date=' + iso(d) + '#');
         b.textContent = nm || ''; /* 8-dic: botón en columna, sin ' · ' colgando */ var sp = document.createElement('span'); sp.className = 'dp-qd'; sp.textContent = lab(d); b.appendChild(sp);
         b.addEventListener('click', function () { ev('dq_hotel'); }); r.appendChild(b);
@@ -1472,7 +1482,7 @@
     // 4) llegada con ?date= (desde la página de hotel): la fecha ya elegida y la reserva a la vista
     try {
       var qd = new URLSearchParams(location.search).get('date');
-      if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd)) {
+      if (qd && /^\d{4}-\d{2}-\d{2}$/.test(qd) && !isClosed(qd)) {
         var sent = false, put = function () { var n = 0; ['.qk', '#bk-m', '#bk-side'].forEach(function (sel) { var r = $(sel), b = r && $('.dp-qb[data-d="' + qd + '"]', r); if (b && b.getAttribute('aria-pressed') !== 'true') { b.click(); n++; } });
           if (!n) $$('form.bk').forEach(function (fm) { var di = $('[name=date]', fm); if (fm._dp && di && !di.value && qd >= tomorrow()) { fm._dp.pick(qd); if (di.value) n++; } });
           if (n && !sent) { sent = true; if (/[?&]utm_source=share(&|$)/.test(location.search)) ev('share_arrive'); else ev('dq_arrive'); } };

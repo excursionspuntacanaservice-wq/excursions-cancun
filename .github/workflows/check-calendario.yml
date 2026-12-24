@@ -37,3 +37,5 @@ jobs:
       - run: (python3 -m http.server 8766 >/dev/null 2>&1 &) ; sleep 2; node tools/check_paso2_hotel_23dic.js
       # 23-dic: dirección de Airbnb escrita al final y clic en Pagar: el clic no se pierde
       - run: node tools/check_clic_pagar_direccion_23dic.js
+      # 24-dic: en el teléfono el botón del paso 1 se ve al abrir la hoja, sin bajar
+      - run: node tools/check_boton_paso1_24dic.js

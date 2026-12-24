@@ -1,8 +1,8 @@
 """Plantilla de la web de Cancún copiada de la página de Saona de Excursions Punta Cana.
 
 Mismo marcado, mismas clases (style.css, app.js y ui.js portados con tools/port_app.py).
-Solo cambian los datos: Isla Mujeres, Cancún, precios y hoteles de la API de Joel.
-Nada inventado: reseñas reales de la empresa sin nota global (ver REVIEWS), sin hora de regreso (pendiente de Joel).
+Solo cambian los datos: Isla Mujeres, Cancún, precios y hoteles de la API del operador.
+Nada inventado: reseñas reales de la empresa sin nota global (ver REVIEWS), sin hora de regreso (pendiente del operador).
 """
 import policies as POL
 import guides as G
@@ -176,7 +176,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
     hn = hotel[0] if hotel else ""
     h1 = h["hotel_h1"].format(h=hn) if hotel else t["h1"]
     lede = h["hotel_p2"].format(h=hn, z=hotel[1]) if hotel else k["lede"]
-    # 19-dic (PC #346): en la página de hotel la 1ª pantalla dice la hora de recogida de ESE hotel (salida 8:30, datos de Joel)
+    # 19-dic (PC #346): en la página de hotel la 1ª pantalla dice la hora de recogida de ESE hotel (salida 8:30, datos del operador)
     key1 = ((f"Pickup at {e(hn)}: {hotel[2][0]}" if lang == "en" else f"Recogida en {e(hn)}: {hotel[2][0]}") if hotel and hotel[2] and hotel[2][0] else k["key1"])
     crumb = f'<a href="{d}index.html">Isla Mujeres</a><span aria-hidden="true">/</span><span>{e(hn)}</span>' if hotel else f'<a href="{d}index.html">Tours</a><span aria-hidden="true">/</span><span>Isla Mujeres</span>'
     # como Punta Cana (#170): en la página de un hotel, '¿Vas mañana?' con su hora y WhatsApp con el hotel ya escrito
@@ -211,7 +211,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
         rows = "".join(f'<tr><th scope="row">{dl}</th><td class="tm">{tm or "—"}</td></tr>' for dl, tm in zip(c["dep_labels"], hotel[2]))
         pk_tbl = f'<table><thead><tr><th scope="col">{k["dep"]}</th><th scope="col">{k["pickup"]} · {e(hn)}</th></tr></thead><tbody>{rows}</tbody></table>'
         pk_intro = k["pk_intro_hotel"].format(h=hn)
-        # 6-dic: lo único de cada hotel (antes la página era igual a las demás salvo 5 horas). Datos del sistema de Joel.
+        # 6-dic: lo único de cada hotel (antes la página era igual a las demás salvo 5 horas). Datos del sistema del operador.
         lead, near = hotel[3] if len(hotel) > 3 else (None, [])
         if lead:
             r = str(lead[0]) if lead[0] == lead[1] else f"{lead[0]}–{lead[1]}"
@@ -222,7 +222,7 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
             nrows = "".join(f'<tr><th scope="row"><a href="{d}{h["hotel_pre"]}{sl}.html">{e(n2)}</a></th><td class="tm">{tm2[0] or "—"}</td></tr>' for n2, sl, tm2 in near)
             pk_tbl += f'<h3 style="margin-top:1rem">{nh}</h3><table><thead><tr><th scope="col">Hotel</th><th scope="col">{c["dep_labels"][0]}</th></tr></thead><tbody>{nrows}</tbody></table>'
     else:
-        # como los buggys de Punta Cana: tabla plegable hotel × salida, con las horas del sistema de Joel
+        # como los buggys de Punta Cana: tabla plegable hotel × salida, con las horas del sistema del operador
         heads = "".join(f'<th scope="col">{dl.split(" · ")[0]}</th>' for dl in c["dep_labels"])
         rows = "".join(f'<tr><th scope="row"><a href="{d}{h["hotel_pre"]}{sl}.html">{e(n)}</a></th>' + "".join(f'<td class="tm">{x or "—"}</td>' for x in tm) + "</tr>" for n, sl, tm in c["top_tm"])
         pk_tbl = f'<details class="pkt"><summary>{k["pk_sum"]}</summary><div class="tbl"><table><thead><tr><th scope="col">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div></details>'

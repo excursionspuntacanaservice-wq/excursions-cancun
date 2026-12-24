@@ -1,6 +1,6 @@
 """Guías SEO/AEO de Cancún (EN/ES), como las de Punta Cana: respuesta primero, datos propios, solo hechos confirmados.
 - con niños (precio por edad y ejemplos de total)
-- qué salida elegir (5 salidas, muelle y rango de recogida por zona, datos de Wellet)
+- qué salida elegir (5 salidas, muelle y rango de recogida por zona, datos del operador)
 - dónde reservar (qué revisar antes de pagar)
 - catamarán o ferry (qué incluye cada uno, sin precios de terceros)
 - mal tiempo (Capitanía cierra el puerto → otra fecha o reembolso; política de 24 h)

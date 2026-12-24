@@ -33,7 +33,7 @@ B.H["en"].update(hotel_p2="Pickup at {h} ({z}). Pick your departure and see your
 B.H["es"].update(hotel_p2="Recogida en {h} ({z}). Elige tu salida y mira la hora exacta de recogida antes de pagar.",
                  hotel_a2="Recogida en {h} según la salida: {t}. La hora también llega con tu ticket.")
 # 9-dic agente diario: GSC 28 d = páginas de hotel en pos. 5–11 con ~130 impresiones y 0 clics. El snippet decía lo mismo
-# en las 43 (bar, lunch, snorkel). Ahora lleva la hora real de recogida de ESE hotel (salida 8:30, datos de Joel) + todo
+# en las 43 (bar, lunch, snorkel). Ahora lleva la hora real de recogida de ESE hotel (salida 8:30, datos del operador) + todo
 # incluido (muelle) + cancelación gratis 24 h. FR/PT/DE/IT/PL: patrón en tools/i18n.py. Medir clics de hoteles el 23-dic.
 B.H["en"]["hotel_desc"] = "Pickup at {h} at {t} for the 8:30 AM boat. $99 with open bar, lunch, snorkel and dock fee included. Free cancellation up to 24 h."
 B.H["es"]["hotel_desc"] = "Recogida en {h} a las {t} para el barco de las 8:30 AM. $99 con barra libre, almuerzo, snorkel y muelle incluidos. Cancelación gratis hasta 24 h antes."
@@ -132,7 +132,7 @@ def mins(x):
 
 def route(top):
     """6-dic: bloque único por hotel (90 páginas 'rastreadas sin indexar' en GSC = casi iguales entre sí).
-    Datos reales del sistema de Joel: minutos entre recogida y salida, y hoteles con horas de recogida más parecidas
+    Datos reales del sistema del operador: minutos entre recogida y salida, y hoteles con horas de recogida más parecidas
     (misma ruta de la van). Nada inventado: sin distancias ni minutos de viaje."""
     dm = [mins(x.split(" · ")[0]) for x in DEP_LABELS]
     out = {}
@@ -214,7 +214,7 @@ def build():
     by = {n.lower(): (n, z, t) for n, z, t in hs}
     top = [(disp, by[a.lower()]) for a, disp in B.TOP if a.lower() in by]
     c["top_tm"] = [(disp, B.slug(disp), tm) for disp, (_, _, tm) in top]  # portada: solo los 43 grandes
-    # 19-dic (PC #346): una página por hotel exacto para todos los hoteles reales de Joel con hora de 8:30 (tools/hotel_pages.py)
+    # 19-dic (PC #346): una página por hotel exacto para todos los hoteles reales del operador con hora de 8:30 (tools/hotel_pages.py)
     top += [(disp, by[a.lower()]) for a, disp in HP.new_pages(B.TOP)]
     rt = route(top)  # portada: hora por hotel y salida (como buggy en PC)
     sm = []
@@ -325,7 +325,7 @@ def build():
             pg = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', "", pg)
             write(d + fn, pg)
             sm.append(url(lang, fn))
-        # 21-dic: Airbnb/condominio por zona (EN + ES), solo puntos y horas de la lista de Joel; prueba: zonas.py --check
+        # 21-dic: Airbnb/condominio por zona (EN + ES), solo puntos y horas de la lista del operador; prueba: zonas.py --check
         for fn, zofn, ptitle, pdesc, pbody, pfaq, pcrumb, pkick, pfinal in ZN.pages(lang, hs, tops, h["hotel_pre"], h["pick_page"], B.ADULT, B.CHILD, B.WHATSAPP, DEP_LABELS):
             write(d + fn, P.plain_page(c, lang, fn, zofn, ptitle, pdesc, pbody, art={"kick": pkick, "crumb": pcrumb, "more": [x for x in lk_all if x[0] != fn], "faq": pfaq, "final": pfinal}))
             sm.append(url(lang, fn))

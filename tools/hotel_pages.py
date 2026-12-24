@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""19-dic: una página por HOTEL EXACTO para todos los hoteles reales de la lista de recogidas de Joel (como PC #346).
+"""19-dic: una página por HOTEL EXACTO para todos los hoteles reales de la lista de recogidas del operador (como PC #346).
 
 ChatGPT/Perplexity/Bing eligen la página que tiene hotel + hora de recogida + precio en el título. Antes solo 43 hoteles
 (build.TOP) tenían página; el resto solo salía en la tabla de recogida. Aquí se decide cuáles más reciben página.
 
-FUENTE DE LA HORA: data/pickups.json (API de producción de Joel, hora exacta por hotel y salida), limpiado por
+FUENTE DE LA HORA: data/pickups.json (API de producción del operador, hora exacta por hotel y salida), limpiado por
 tools/port_app.py a data/hotels-web.json. NUNCA se inventa ni se calcula una hora: si el hotel no tiene hora para la salida
 de 8:30 AM en pickups.json, no tiene página.
 
 Cada punto de recogida de hotels-web.json que no está en build.TOP tiene que estar en DISPLAY (recibe página, con su nombre
-visible) o en EXCLUDE (con el motivo). Si Joel añade un punto nuevo, --check falla hasta decidir.
+visible) o en EXCLUDE (con el motivo). Si el operador añade un punto nuevo, --check falla hasta decidir.
 
 Uso:  python3 tools/hotel_pages.py --check   (CI: títulos con hora + precio y horas iguales a pickups.json)
 """
@@ -32,7 +32,7 @@ EXCLUDE = {
     "H10 Ocean Maya Royal Pluma": "duplicado (pluma de Ocean Maya Royal)", "Ocean Riviera Paradise Pluma": "duplicado (pluma de Ocean Riviera Paradise)",
     "Secrets Capri Pluma": "duplicado (pluma de Secrets Capri)", "Princess Pluma": "pluma genérica Princess", "Marea Azul Pluma": "pluma de condominio",
     "Suites Brisas Pluma": "pluma de condominio", "Villas Las Cupulas Pluma": "pluma de condominio",
-    # duplicados del mismo hotel con otro nombre en la lista de Joel
+    # duplicados del mismo hotel con otro nombre en la lista del operador
     "Cancun Plaza": "duplicado de BSEA Cancún Plaza", "The Westin Regina": "duplicado de The Westin Resort & Spa Cancún (misma hora)",
     "Palladium Costa Travel Club": "duplicado (club de Grand Palladium Costa Mujeres)", "Hard Rock (aventuras Palace)": "duplicado (Hard Rock Riviera Maya, nombre viejo)",
     "Royal Lagoon": "posible duplicado de Grand Royal Lagoon", "Oasis Riviera Maya (tulum)": "posible duplicado de Oasis Tulum",
@@ -41,7 +41,7 @@ EXCLUDE = {
     "Hotel Hm": "no identificable", "Hotel Mvngata": "no identificable", "Vr Club (pavo Real)": "no identificable",
 }
 
-DISPLAY = {  # nombre en la API de Joel -> nombre visible
+DISPLAY = {  # nombre en la API del operador -> nombre visible
     # Cancún (Zona Hotelera y centro)
     "Riu Ventura": "Riu Ventura", "Aloft Cancun": "Aloft Cancún", "Aquamarina Beach": "Aquamarina Beach Cancún", "Ava Resort Cancun": "AVA Resort Cancún",
     "Bay View Grand Porto Fino": "Bay View Grand Portofino Cancún", "Beach Scape": "BeachScape Kin Ha Cancún", "Bel Air Collection Cancun": "Bel Air Collection Cancún",
@@ -96,7 +96,7 @@ DISPLAY = {  # nombre en la API de Joel -> nombre visible
     "Iberostar Tucan": "Iberostar Tucán Playacar", "Reef Playacar": "The Reef Playacar", "Riu Lupita": "Riu Lupita", "Riu Palace Mexico": "Riu Palace Mexico",
     "Riu Palace Riviera Maya": "Riu Palace Riviera Maya", "Riu Playacar": "Riu Playacar", "Riu Tequila": "Riu Tequila", "Riu Yucatan": "Riu Yucatán",
     "Royal Hideaway": "Royal Hideaway Playacar", "Sandos Playacar": "Sandos Playacar", "Viva Azteca": "Viva Azteca Playacar", "Viva Wyndham Maya": "Viva Maya by Wyndham",
-    # Mayakoba, Playa del Carmen norte y Puerto Aventuras (zona "Puerto Aventuras" de Joel)
+    # Mayakoba, Playa del Carmen norte y Puerto Aventuras (zona "Puerto Aventuras" del operador)
     "Blue Bay Grand Esmeralda": "Blue Bay Grand Esmeralda", "Blue Diamond": "Blue Diamond Riviera Maya", "Catalonia Playa Maroma": "Catalonia Playa Maroma",
     "Fairmont Mayakoba": "Fairmont Mayakoba", "Generation Riviera": "Generations Riviera Maya", "Gran Velas": "Grand Velas Riviera Maya",
     "Haciendas Tres Rios": "Hacienda Tres Ríos", "Iberostar Paraiso Beach": "Iberostar Paraíso Beach", "Iberostar Paraiso Del Mar": "Iberostar Paraíso del Mar",

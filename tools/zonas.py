@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """21-dic: páginas "Isla Mujeres desde un Airbnb en <zona>" (EN + ES), como PC #341 (Airbnb Los Corales).
 
-Quien se queda en un Airbnb o condominio no tiene lobby de hotel: pregunta "¿dónde me recogen?". La lista de Joel
+Quien se queda en un Airbnb o condominio no tiene lobby de hotel: pregunta "¿dónde me recogen?". La lista del operador
 (data/pickups.json → data/hotels-web.json) trae puntos que NO son hoteles (esquinas de la Av. 10 de Playa del Carmen,
 plazas, condominios, casetas) y que no tienen página propia (tools/hotel_pages.py EXCLUDE / STREET). Aquí se publican
 por zona, con su hora para cada salida.
 
-REGLAS: solo puntos y horas que están en la lista de Joel. Nada de distancias a pie, minutos de viaje ni horas calculadas.
-Una zona sin punto en los datos no tiene página (Tulum pueblo: no hay). Si Joel quita un punto, la fila desaparece sola;
+REGLAS: solo puntos y horas que están en la lista del operador. Nada de distancias a pie, minutos de viaje ni horas calculadas.
+Una zona sin punto en los datos no tiene página (Tulum pueblo: no hay). Si el operador quita un punto, la fila desaparece sola;
 si una zona se queda sin puntos, --check falla.
 
 Uso:  python3 tools/zonas.py --check   (CI: cada hora de las páginas = data/pickups.json; títulos, sitemap, llms.txt, enlaces)
@@ -19,12 +19,12 @@ e = html.escape
 UPD = {"en": "Updated December 21, 2026", "es": "Actualizado el 21 de diciembre de 2026"}
 CORNER = re.compile(r"^av\.? ?10 con (?:calle |av\. )?(.+)$", re.I)
 
-# nombre en la lista de Joel -> nombre visible (en, es). Solo puntos que no son hoteles.
+# nombre en la lista del operador -> nombre visible (en, es). Solo puntos que no son hoteles.
 POINTS = {
     "Centro Maya (starbucks)": ("Centro Maya mall (Starbucks)", "Plaza Centro Maya (Starbucks)"),
     "Plaza Antigua": ("Plaza Antigua", "Plaza Antigua"),
     "Coco Bongo": ("Coco Bongo Playa del Carmen", "Coco Bongo Playa del Carmen"),
-    # "5ta Con 34 Bodeguita" NO se publica: en la lista de Joel su hora para el barco de 2:30 PM (1:40 PM) no cuadra con la ruta (12:45 PM); preguntar a Joel.
+    # "5ta Con 34 Bodeguita" NO se publica: en la lista del operador su hora para el barco de 2:30 PM (1:40 PM) no cuadra con la ruta (12:45 PM); preguntar al operador.
     "The Elements Condominios": ("The Elements condos", "Condominios The Elements"),
     "Gran Coral Residencial": ("Gran Coral residential", "Residencial Gran Coral"),
     "Marea Azul Pluma": ("Marea Azul condos (entrance gate)", "Condominios Marea Azul (caseta de entrada)"),
@@ -42,11 +42,11 @@ POINTS = {
     "Subway Puerto Aventuras": ("Subway at Puerto Aventuras", "Subway de Puerto Aventuras"),
     "Bahia Principe Glorieta Del Caballito": ("Bahia Principe roundabout (Glorieta del Caballito)", "Glorieta del Caballito (Bahia Principe)"),
 }
-# hoteles del centro de Cancún (ciudad, no Zona Hotelera) de la lista de Joel
+# hoteles del centro de Cancún (ciudad, no Zona Hotelera) de la lista del operador
 DOWNTOWN = ["Ibis Cancun", "Krystal Urban", "City Express Cancun", "Wyndham Garden Cancun (quinta Inn)", "Oasis Smart", "Oasis Urban", "Selina Centro",
             "Four Points By Sheraton", "Hampton Inn By Hilton", "Hotel Xbalanque", "Hotel Adhara Cancun", "Hotel Terra Caribe", "Grand City Hotel"]
 
-# clave, (archivo en, archivo es), (zona en, zona es), zona(s) de Joel para los hoteles, puntos no-hotel, ¿esquinas Av. 10?, lista fija de hoteles
+# clave, (archivo en, archivo es), (zona en, zona es), zona(s) del operador para los hoteles, puntos no-hotel, ¿esquinas Av. 10?, lista fija de hoteles
 ZONES = [
     ("pdc", ("isla-mujeres-catamaran-airbnb-playa-del-carmen.html", "catamaran-isla-mujeres-airbnb-playa-del-carmen.html"), ("Playa del Carmen", "Playa del Carmen"),
      [], ["Centro Maya (starbucks)", "Plaza Antigua", "Coco Bongo", "The Elements Condominios", "Gran Coral Residencial", "Marea Azul Pluma",
@@ -87,14 +87,14 @@ def corner_label(x, lang):
 
 
 def all_tops():
-    """nombre de Joel (minúsculas) -> nombre visible, de los hoteles con página propia."""
+    """nombre del operador (minúsculas) -> nombre visible, de los hoteles con página propia."""
     import build as B
     import hotel_pages as HP
     return {a.lower(): d for a, d in list(B.TOP) + HP.new_pages(B.TOP)}
 
 
 def data(hs, tops=None):
-    """Filas por zona a partir de hotels-web.json: [(etiqueta_en, etiqueta_es, horas[5], nombre de Joel o None)].
+    """Filas por zona a partir de hotels-web.json: [(etiqueta_en, etiqueta_es, horas[5], nombre del operador o None)].
     Hoteles: solo los que tienen página propia (nombre identificable)."""
     tops = all_tops() if tops is None else tops
     by = {n: (z, tm) for n, z, tm in hs}
@@ -227,7 +227,7 @@ def hub(lang, hs):
 
 
 def check():
-    src = {}  # nombre de Joel -> horas de las 5 salidas, directo de pickups.json (no de hotels-web.json)
+    src = {}  # nombre del operador -> horas de las 5 salidas, directo de pickups.json (no de hotels-web.json)
     for r in json.load(open(os.path.join(ROOT, "data", "pickups.json"), encoding="utf-8")):
         tm = r.get("times", {})
         src.setdefault(re.sub(r"\s+", " ", r["name"]).strip().lower(), [tm.get(k) for k in ("08:30", "10:00", "11:30", "13:00", "14:30")])
@@ -246,7 +246,7 @@ def check():
     for key, fns, zn, *_ in ZONES:
         t = first_time(D[key])
         if not t:
-            bad.append(f"zona {key}: sin puntos en los datos de Joel (quitarla de ZONES o revisar pickups.json)"); continue
+            bad.append(f"zona {key}: sin puntos en los datos del operador (quitarla de ZONES o revisar pickups.json)"); continue
         # cada fila sale de pickups.json
         for part in D[key]:
             for en, es, tm, api in part:
@@ -272,7 +272,7 @@ def check():
             if '"FAQPage"' not in page:
                 bad.append(f"{d}{fn}: falta FAQPage")
             if re.search(r"\b\d+ ?(min|minutos|minutes|metros|meters)\b(?! snorkel| de snorkel|-minute)", re.sub(r"25[- ](minute|minutos)", "", re.search(r"<main.*?</main>", page, re.S).group(0))):
-                bad.append(f"{d}{fn}: distancia o minutos (no están en los datos de Joel)")
+                bad.append(f"{d}{fn}: distancia o minutos (no están en los datos del operador)")
             for bw in ("se llena", "fill up", "sell out", "plazas limitadas", "limited spots", "descuento", "discount"):
                 if bw in page.lower():
                     bad.append(f"{d}{fn}: '{bw}'")

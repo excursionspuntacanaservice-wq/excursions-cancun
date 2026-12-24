@@ -3,7 +3,7 @@
 
 Uso: python3 tools/port_app.py /ruta/a/excursions-web
 - Ningún hook de Make ni número de WhatsApp de Punta Cana pasa a Cancún: salen de cfg.js (window.EIM_CFG).
-- Hoteles y horas de recogida salen de data/pickups.json (API de Joel, producción).
+- Hoteles y horas de recogida salen de data/pickups.json (API del operador, producción).
 """
 import json, os, re, sys, unicodedata
 
@@ -106,7 +106,7 @@ def port_app(s, hs):
     # 7) página de gracias de Cancún (gracias.html) y referencia de reserva de Cancún
     s = s.replace("/thanks\\.html$/.test(location.pathname)", "/(thanks|gracias)\\.html$/.test(location.pathname)")
     s = s.replace("/^EPC-[0-9]{12}-[0-9]{1,3}$/", "/^[A-Z]{2,4}-[0-9A-Z]{4,16}(-[0-9]{1,3})?$/")
-    # 6) Airbnb/casa: punto de Joel más cercano a la dirección del cliente (tools/near.js, data/pickup-geo.json)
+    # 6) Airbnb/casa: punto del operador más cercano a la dirección del cliente (tools/near.js, data/pickup-geo.json)
     s = sub(s, "    function sunset() {", open(os.path.join(ROOT, "tools", "near.js"), encoding="utf-8").read() + "    function sunset() {")
     s = sub(s, "function curTime() { return grp && pkMode() === 'hotel'", "function curTime() { if (grp === 'im' && pkMode() !== 'hotel') return nearRes && nearRes.ok ? nearRes.top[0].t[shiftIdx | 0] : ''; return grp && pkMode() === 'hotel'")
     s = sub(s, "shiftIdx = +r.value; showTime(); refresh();", "shiftIdx = +r.value; showTime(); if (form._nearShow) form._nearShow(); refresh();")

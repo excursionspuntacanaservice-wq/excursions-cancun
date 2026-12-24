@@ -34,7 +34,7 @@
   function money(n) { return '$' + (n % 1 ? n.toFixed(2) : String(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   // Earliest bookable day, in Cancún time (UTC-4, no DST): tomorrow, or the day after once it's past CUTOFF_H.
   // The operator needs the booking the evening before, so late-night bookings for the next morning are blocked.
-  var CUTOFF_H = 24; // Joel (API Wellet) cierra 2 h antes de cada salida: mañana se puede reservar toda la noche (30-nov)
+  var CUTOFF_H = 24; // el operador cierra 2 h antes de cada salida: mañana se puede reservar toda la noche (30-nov)
   function firstDay() { var rd = new Date(Date.now() - 5 * 3600 * 1000);
     return new Date(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate() + (rd.getUTCHours() >= CUTOFF_H ? 2 : 1)); }
   function lateCut() { return new Date(Date.now() - 5 * 3600 * 1000).getUTCHours() >= CUTOFF_H; }
@@ -507,7 +507,7 @@
       pkTime = document.createElement('p'); pkTime.className = 'pk-time'; pkTime.setAttribute('aria-live', 'polite'); pkTime.hidden = true;
       hotelIn.parentNode.appendChild(pkTime);
     }
-    // Cancún (Carlos 28-nov): cliente en Airbnb/casa → buscamos su dirección y el punto de Joel más cercano (hotel u Oxxo/plaza) con la hora de su salida.
+    // Cancún (Carlos 28-nov): cliente en Airbnb/casa → buscamos su dirección y el punto del operador más cercano (hotel u Oxxo/plaza) con la hora de su salida.
     // Si el punto está a más de 1 km o no encontramos la dirección: NO adivinamos → "REVISAR" (lo confirma una persona por correo).
     var NT = {
       es: ['📍 Usar mi ubicación', 'Buscando…', 'Recogida: {p} (a {d} m de {a}) · {t}', 'No encontramos un punto de recogida cerca de esa dirección. Te confirmamos el punto y la hora por correo antes del tour.', 'No pudimos ubicar esa dirección. Te confirmamos el punto y la hora por correo antes del tour.', 'tu ubicación'],

@@ -42,5 +42,5 @@ jobs:
       - run: node tools/check_compartir_24dic.js  # 24-dic: link para tu gente tras pagar
       # 24-dic (de PC #388): tocar la tabla sin enlaces de los artículos lleva a reservar (antes clic muerto)
       - run: node tools/check_tabla_articulo_24dic.js
-      # 24-dic: el operador no sale el 25-dic ni el 1-ene (API Wellet): cerrados en calendario, atajos, ?date= y "¿Vas mañana?"
+      # 24-dic: el operador no sale el 25-dic ni el 1-ene (API del operador): cerrados en calendario, atajos, ?date= y "¿Vas mañana?"
       - run: node tools/check_dias_cerrados_24dic.js

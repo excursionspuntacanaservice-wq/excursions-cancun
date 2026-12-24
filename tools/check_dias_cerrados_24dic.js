@@ -1,4 +1,4 @@
-// Anti-regreso 24-dic: el operador no sale el 25-dic ni el 1-ene (API Wellet: todas las salidas CLOSED).
+// Anti-regreso 24-dic: el operador no sale el 25-dic ni el 1-ene (API del operador: todas las salidas CLOSED).
 // Con el reloj puesto el 24-dic por la tarde (hora de Cancún) en una página de hotel:
 // 1) "¿Vas mañana? Reserva esta noche…" oculto; 2) atajos de fecha sin el 25 y sin la palabra "Tomorrow" en el 26;
 // 3) en el calendario el 25 está cerrado y al tocarlo dice que no hay salidas; 4) ?date=2026-12-25 no se pone.

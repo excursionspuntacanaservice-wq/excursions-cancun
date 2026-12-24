@@ -37,7 +37,7 @@
   var CUTOFF_H = 24; // el operador cierra 2 h antes de cada salida: mañana se puede reservar toda la noche (30-nov)
   function firstDay() { var rd = new Date(Date.now() - 5 * 3600 * 1000);
     return new Date(rd.getUTCFullYear(), rd.getUTCMonth(), rd.getUTCDate() + (rd.getUTCHours() >= CUTOFF_H ? 2 : 1)); }
-  // 24-dic: días sin salida del operador (API Wellet: todas las salidas CLOSED el 25-dic y el 1-ene). Cerrados en calendario,
+  // 24-dic: días sin salida del operador (API del operador: todas las salidas CLOSED el 25-dic y el 1-ene). Cerrados en calendario,
   // atajos, ?date= y validación. Prueba: tools/check_dias_cerrados_24dic.js. Volver a abrir = quitar la fecha de aquí.
   var CLOSED_D = { '2026-12-25': 1, '2027-01-01': 1 };
   function isClosed(s) { return !!CLOSED_D[s]; }

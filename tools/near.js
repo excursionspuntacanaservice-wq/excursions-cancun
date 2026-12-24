@@ -1,4 +1,4 @@
-    // Cancún (Carlos 28-nov): cliente en Airbnb/casa → buscamos su dirección y el punto de Joel más cercano (hotel u Oxxo/plaza) con la hora de su salida.
+    // Cancún (Carlos 28-nov): cliente en Airbnb/casa → buscamos su dirección y el punto del operador más cercano (hotel u Oxxo/plaza) con la hora de su salida.
     // Si el punto está a más de 1 km o no encontramos la dirección: NO adivinamos → "REVISAR" (lo confirma una persona por correo).
     var NT = {
       es: ['📍 Usar mi ubicación', 'Buscando…', 'Recogida: {p} (a {d} m de {a}) · {t}', 'No encontramos un punto de recogida cerca de esa dirección. Te confirmamos el punto y la hora por correo antes del tour.', 'No pudimos ubicar esa dirección. Te confirmamos el punto y la hora por correo antes del tour.', 'tu ubicación'],

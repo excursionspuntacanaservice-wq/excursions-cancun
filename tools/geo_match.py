@@ -1,4 +1,4 @@
-"""Ubica en el mapa los puntos de recogida de Joel (data/pickups.json) a partir de resultados de geocodificación
+"""Ubica en el mapa los puntos de recogida del operador (data/pickups.json) a partir de resultados de geocodificación
 (Photon/Nominatim, guardados en data/geo-raw.json) y escribe data/pickup-geo.json solo con coincidencias SEGURAS:
 el nombre del resultado debe coincidir con el del punto (≥ 80 % de palabras clave) y caer en la zona correcta.
 Los que no coinciden NO se usan: un cliente cerca solo de esos queda en REVISAR (lo confirma una persona)."""
@@ -6,7 +6,7 @@ import json, os, re, unicodedata, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 STOP = {"hotel", "hotels", "resort", "resorts", "spa", "the", "by", "and", "&", "de", "del", "la", "el", "los", "las", "y", "all", "inclusive", "suites", "suite", "cancun", "beach", "playa", "riviera", "maya", "carmen", "mexico", "adults", "only", "club", "&amp;"}
-# zona de Joel → caja aproximada (lat_min, lat_max, lon_min, lon_max)
+# zona del operador → caja aproximada (lat_min, lat_max, lon_min, lon_max)
 BOX = {"cancun": (21.0, 21.25, -86.95, -86.73), "zona hotelera": (21.03, 21.17, -86.80, -86.73), "playa mujeres": (21.2, 21.32, -86.85, -86.78),
        "costa mujeres": (21.2, 21.35, -86.85, -86.77), "puerto morelos": (20.78, 20.95, -86.95, -86.85), "playa del carmen": (20.58, 20.72, -87.13, -87.0),
        "playacar": (20.58, 20.64, -87.1, -87.06)}

@@ -1,5 +1,5 @@
 """9-dic: cada página de hotel (7 idiomas) lleva en su meta description la hora real de recogida de ESE hotel
-para la salida de 8:30 AM (data/hotels-web.json, datos de Joel). Evita volver al snippet genérico (0 clics en GSC)."""
+para la salida de 8:30 AM (data/hotels-web.json, datos del operador). Evita volver al snippet genérico (0 clics en GSC)."""
 import glob, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))

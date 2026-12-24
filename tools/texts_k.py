@@ -62,7 +62,7 @@ def K(ADULT, CHILD, EMAIL):
    ("Can I cancel?", "Yes. Free cancellation up to 24 hours before, with a full refund to your card."),
    ("What if the weather is bad?", "If the port authority closes the port for weather, you choose a new date or get a full refund."),
    ("Can I pay with a card from outside the US?", "Yes, with any card enabled for international purchases. The charge is in US dollars and your bank converts it."),
-   ("Can I book the Isla Mujeres catamaran for tomorrow?", "Yes. You can book online for tomorrow until midnight, Canc\u00fan time. Pick tomorrow's date, type your hotel and you see your exact pickup time before paying. Your ticket arrives by email as soon as you pay."),  # 4-dic: reservar para mañana (corte web 12 de la noche Cancún; Joel cierra 2 h antes de cada salida)
+   ("Can I book the Isla Mujeres catamaran for tomorrow?", "Yes. You can book online for tomorrow until midnight, Canc\u00fan time. Pick tomorrow's date, type your hotel and you see your exact pickup time before paying. Your ticket arrives by email as soon as you pay."),  # 4-dic: reservar para mañana (corte web 12 de la noche Cancún; el operador cierra 2 h antes de cada salida)
    ('Is the Isla Mujeres catamaran all-inclusive?', f"Yes. The ${ADULT} includes hotel pickup and drop-off, the catamaran, the Privilege open bar on board, a box lunch, snorkel gear and the dock fee, so you pay nothing at pickup. Only optional extras are not included: IXI beach club entry ($5), photos and tips."),  # 8-dic agente diario: búsqueda "isla mujeres catamaran all inclusive"
   ],
   "ready": "Ready for Isla Mujeres?", "ready_p": f"${ADULT} per adult with hotel pickup. Free cancellation up to 24 h.", "close": "Close",

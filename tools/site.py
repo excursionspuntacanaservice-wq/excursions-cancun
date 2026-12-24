@@ -191,13 +191,13 @@ def llms_txt(hs, top):
          f"- Contact: {B.EMAIL} · WhatsApp +{B.WHATSAPP}", "",
          "## Pages (English)", f"- [Tour and booking]({url('en', 'index.html')})", f"- [Price]({url('en', en['price'])})",
          f"- [Pickup time by hotel]({url('en', he['pick_page'])})", f"- [How the day works]({url('en', he['day_page'])})"]
-    L += [f"- [{G.LLMS_NAME['en'].get(x, G.NAME['en'][x])}]({url('en', G.SLUG['en'][x])})" for x in G.KEYS + ("springbreak", "holidays")]
+    L += [f"- [{G.LLMS_NAME['en'].get(x, G.NAME['en'][x])}]({url('en', G.SLUG['en'][x])})" for x in G.KEYS + ("springbreak", "holidays", "dates")]
     L += [f"- [{PA.name('en', c)}]({url('en', fn)})" for fn, c, _ in PA.EN]  # 8-dic páginas por país
     L += [f"- [Pickup from an {ZN.NAME['en'][k]}]({url('en', f[0])})" for k, f, *_ in ZN.ZONES]  # 21-dic Airbnb por zona
     L += [f"- [How to book and pay]({url('en', en['how'])})", "", "## Páginas (español)", f"- [Tour y reserva]({url('es', 'index.html')})",
           f"- [Precio]({url('es', es['price'])})", f"- [Hora de recogida por hotel]({url('es', hs_['pick_page'])})",
           f"- [Cómo es el día]({url('es', hs_['day_page'])})", f"- [Cómo reservar y pagar]({url('es', es['how'])})"]  # 19-dic: faltaban en llms.txt
-    L += [f"- [{G.LLMS_NAME['es'].get(x, G.NAME['es'][x])}]({url('es', G.SLUG['es'][x])})" for x in G.KEYS + ("springbreak", "holidays")]
+    L += [f"- [{G.LLMS_NAME['es'].get(x, G.NAME['es'][x])}]({url('es', G.SLUG['es'][x])})" for x in G.KEYS + ("springbreak", "holidays", "dates")]
     L += [f"- [{PA.name('es', c)}]({url('es', fn)})" for fn, c, _ in PA.ES]  # 8-dic páginas por país
     L += [f"- [Recogida desde un {ZN.NAME['es'][k]}]({url('es', f[1])})" for k, f, *_ in ZN.ZONES]  # 21-dic Airbnb por zona
     L += ["", "## Pickup time by hotel (hotel pickup time for each departure: " + " / ".join(d.split(" · ")[0] for d in DEP_LABELS) + ")"]

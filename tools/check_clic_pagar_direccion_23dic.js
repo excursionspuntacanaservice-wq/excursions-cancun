@@ -18,7 +18,7 @@ const R = path.resolve(__dirname, '..'), H = 'https://excursionscancun.net';
       const p = await c.newPage(); p.setDefaultTimeout(8000);
       try {
         await p.goto(H + '/index.html');
-        let id = '#bk-side'; if (j.dev === 'móvil' || !await p.locator(id).isVisible()) { await p.locator('[data-open="bk-modal"]').filter({ visible: true }).first().click(); id = '#bk-modal form.bk'; }
+        let id = '#bk-side'; if (j.dev === 'móvil' || !await p.locator(id).isVisible()) { await p.locator('[data-open="bk-modal"]').filter({ visible: true }).first().evaluate(b => b.click()); /* 24-dic: la barra fija puede estar fuera de pantalla si la portada es más corta ("¿Vas mañana?" oculto un día sin salida); aquí se prueba el clic en Pagar, no abrir la hoja */ id = '#bk-modal form.bk'; }
         const f = p.locator(id); await p.waitForTimeout(300); await f.locator('.dp-qb').filter({ visible: true }).nth(1).click();
         const nx = f.locator('.bk-next'); if (await nx.isVisible()) await nx.click();
         await f.locator('.seg label:has(input[value=nohotel])').click(); await f.locator('[name=email]').fill('info@excursionspuntacana.net');

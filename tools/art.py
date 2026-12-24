@@ -28,7 +28,8 @@ META = {
            "tomorrow": ("Isla Mujeres · tomorrow", "Tomorrow", []),
            "couples": ("Isla Mujeres · couples", "For couples", []),
            "safe": ("Cancún · booking", "Book safely", []),
-           "springbreak": ("Isla Mujeres · spring break groups", "Spring break groups", [])},
+           "springbreak": ("Isla Mujeres · spring break groups", "Spring break groups", []),
+           "holidays": ("Isla Mujeres · holidays", "Christmas & New Year", [])},
     "es": {"price": ("Precio · Isla Mujeres", "Precio", [0, 2, 3, 11, 13]),
            "day": ("Itinerario · Isla Mujeres", "Cómo es el día", [2, 4, 7, 10]),
            "pick": ("Recogida · por hotel", "Recogida por hotel", [5, 6]),
@@ -42,7 +43,8 @@ META = {
            "tomorrow": ("Isla Mujeres · mañana", "Mañana", []),
            "couples": ("Isla Mujeres · parejas", "En pareja", []),
            "safe": ("Cancún · reservas", "Reservar seguro", []),
-           "springbreak": ("Isla Mujeres · grupos de spring break", "Spring break", [])},
+           "springbreak": ("Isla Mujeres · grupos de spring break", "Spring break", []),
+           "holidays": ("Isla Mujeres · fiestas", "Navidad y Año Nuevo", [])},
 }
 
 # preguntas propias de cada página

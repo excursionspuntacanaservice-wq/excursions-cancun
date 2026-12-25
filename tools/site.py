@@ -368,11 +368,28 @@ def build():
     return sm
 
 
+def huella(raw):
+    """25-dic: huella del CONTENIDO de la página (título, descripción y texto de <main>), con prefijo "t:".
+    Antes era la huella del HTML entero: un cambio de plantilla (pie, script, versión de un .css) ponía la fecha de hoy
+    en las 1.857 URL a la vez. Bing Webmaster (25-dic): 1,9K URL descubiertas, 9 indexadas y las guías "Discovered but
+    not crawled" desde el 29-nov; Bing deja de fiarse de <lastmod> cuando todo el sitio "cambia" cada día.
+    Ahora <lastmod> solo se mueve cuando cambia lo que lee el visitante."""
+    import hashlib
+    s = raw.decode("utf-8")
+    t = re.search(r"<title>([^<]*)</title>", s)
+    d = re.search(r'<meta name="description" content="([^"]*)"', s)
+    m = re.search(r"<main\b.*?</main>", s, re.S)
+    body = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", " ", m.group(0) if m else s, flags=re.S)
+    body = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", body)).strip()
+    return "t:" + hashlib.sha1("\n".join([t.group(1) if t else "", d.group(1) if d else "", body]).encode("utf-8")).hexdigest()[:14]
+
+
 def lastmod():
     """19-dic: <lastmod> en el sitemap (Bing lo usa para decidir qué rastrear; Bing indexaba 1 de 391).
-    Fecha real de cambio: tools/lastmod.json guarda {url: [huella del HTML, fecha]}; solo si el HTML cambia se pone la
-    fecha de hoy (hora RD). Regenerar sin cambios no toca nada (check_regen.py sigue igual). Prueba: check_precio_arriba_19dic.py."""
-    import datetime, hashlib
+    Fecha real de cambio: tools/lastmod.json guarda {url: [huella del contenido, fecha]}; solo si el contenido cambia se
+    pone la fecha de hoy (hora RD). Regenerar sin cambios no toca nada (check_regen.py sigue igual). Prueba: check_precio_arriba_19dic.py
+    y check_lastmod_contenido_25dic.py. Una huella vieja (HTML entero, sin prefijo "t:") se migra conservando su fecha."""
+    import datetime
     fn = os.path.join(ROOT, "tools", "lastmod.json")
     db = json.load(open(fn, encoding="utf-8")) if os.path.exists(fn) else {}
     today = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=4)).strftime("%Y-%m-%d")
@@ -382,8 +399,10 @@ def lastmod():
     for u in locs:
         rel = u.split(B.DOMAIN + "/", 1)[1]
         f = os.path.join(ROOT, rel + "index.html" if (rel == "" or rel.endswith("/")) else rel)
-        h = hashlib.sha1(open(f, "rb").read()).hexdigest()[:16]
+        h = huella(open(f, "rb").read())
         old = db.get(u)
+        if old and not old[0].startswith("t:"):
+            old = [h, old[1]]  # migración 25-dic: misma fecha, huella nueva
         out[u] = old if old and old[0] == h else [h, today]
     open(fn, "w", encoding="utf-8").write(json.dumps(out, indent=0, ensure_ascii=False) + "\n")
     open(sm, "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

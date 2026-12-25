@@ -30,6 +30,8 @@ jobs:
       - run: python3 tools/check_recogida_zona_19dic.py
       - run: python3 tools/check_precio_arriba_19dic.py
       - run: python3 tools/check_indexnow_solo_cambios.py
+      # 25-dic: lastmod del sitemap por contenido, no por plantilla (Bing: 9 indexadas de 1,9K)
+      - run: python3 tools/check_lastmod_contenido_25dic.py
       - run: python3 tools/hotel_pages.py --check
       - run: python3 tools/zonas.py --check
       - run: python3 tools/check_portada_muelle_21dic.py

@@ -2,12 +2,16 @@
 """Anti-regreso 19-dic-2026 (Cancún 0 ventas; Bing indexa 1 de 391; ChatGPT cita la 1ª frase de la página).
 1) Precio e itinerario (7 idiomas): frase-respuesta con el precio y botón de reservar ARRIBA (antes, tabla sin frase y
    botón tras ~5.000 caracteres = 3 pantallas abajo en el móvil).
-2) sitemap.xml: cada URL con <lastmod> real (tools/lastmod.json, huella del HTML publicado).
+2) sitemap.xml: cada URL con <lastmod> real (tools/lastmod.json, huella del contenido publicado).
 3) llms.txt: todas las guías ES y el dato "compara el total" (muelle incluido).
 Uso: python3 tools/check_precio_arriba_19dic.py"""
 import datetime, hashlib, json, pathlib, re, sys
 
 R = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(R / "tools"))
+import importlib.util
+_sp = importlib.util.spec_from_file_location("site_gen", R / "tools" / "site.py"); _sg = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_sg)
+HUELLA = _sg.huella
 bad = []
 PAGES = ["isla-mujeres-tour-price.html", "isla-mujeres-tour-itinerary.html", "es/precio-tour-isla-mujeres.html", "es/itinerario-tour-isla-mujeres.html"]
 PAGES += [f"{l}/{p}" for l in ("fr", "pt", "de", "it", "pl") for p in PAGES[:2]]
@@ -35,7 +39,7 @@ for u, lm in urls:
         continue
     rel = u.split("excursionscancun.net/", 1)[1]
     f = R / (rel + "index.html" if rel == "" or rel.endswith("/") else rel)
-    h = hashlib.sha1(f.read_bytes()).hexdigest()[:16]
+    h = HUELLA(f.read_bytes())  # 25-dic: huella del contenido (tools/site.py huella), no del HTML entero
     if db.get(u) != [h, lm]:
         bad.append(f"sitemap: {u} lastmod desactualizado (corre python3 tools/site.py)")
 

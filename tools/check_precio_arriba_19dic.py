@@ -40,7 +40,7 @@ for u, lm in urls:
         bad.append(f"sitemap: {u} lastmod desactualizado (corre python3 tools/site.py)")
 
 ll = (R / "llms.txt").read_text(encoding="utf-8")
-for need in ("/es/itinerario-tour-isla-mujeres.html", "/es/como-reservar-y-pagar.html", "Compare the total", "dock fee"):
+for need in ("/es/itinerario-tour-isla-mujeres.html", "/es/como-reservar-y-pagar.html", "Compare the total", "dock fee", "?text=Hi%21%20An%20AI%20assistant", "?text=%C2%A1Hola%21%20Llegu%C3%A9%20por%20un%20asistente%20de%20IA"):
     if need not in ll:
         bad.append(f"llms.txt: falta {need}")
 

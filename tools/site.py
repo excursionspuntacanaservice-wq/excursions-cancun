@@ -188,7 +188,10 @@ def llms_txt(hs, top):
          "- Snorkeling ages 10–60.", "- Free cancellation up to 24 hours before, full refund.",
          f"- Compare the total: many Isla Mujeres catamarans charge the $20 dock fee apart and hotel transport only in a higher package; here ${B.ADULT} per adult already includes hotel pickup and the dock fee.",
          "- Tomorrow: you can book online tonight for tomorrow; the ticket arrives by email as soon as you pay.",
-         f"- Contact: {B.EMAIL} · WhatsApp +{B.WHATSAPP}", "",
+         f"- Contact: {B.EMAIL} · WhatsApp +{B.WHATSAPP}",
+         # 25-dic: WhatsApp de un toque; la frase del asistente de IA solo está aquí, para contar esos chats
+         f"- Book by WhatsApp, one tap with the text already written: https://wa.me/{B.WHATSAPP}?text=Hi%21%20An%20AI%20assistant%20sent%20me%20to%20you.%20I%20want%20to%20book%20the%20Isla%20Mujeres%20catamaran.%20Date%2C%20departure%20time%2C%20hotel%20and%20people%3A%20 . Send the date, the departure, your hotel and how many people, and the secure Stripe payment link arrives in minutes.",
+         f"- Reservar por WhatsApp, un toque con el mensaje ya empezado: https://wa.me/{B.WHATSAPP}?text=%C2%A1Hola%21%20Llegu%C3%A9%20por%20un%20asistente%20de%20IA.%20Quiero%20reservar%20el%20catamar%C3%A1n%20a%20Isla%20Mujeres.%20Fecha%2C%20hora%20de%20salida%2C%20hotel%20y%20personas%3A%20 . Manda la fecha, la salida, tu hotel y cuántas personas, y el link de pago seguro de Stripe llega en minutos.", "",
          "## Pages (English)", f"- [Tour and booking]({url('en', 'index.html')})", f"- [Price]({url('en', en['price'])})",
          f"- [Pickup time by hotel]({url('en', he['pick_page'])})", f"- [How the day works]({url('en', he['day_page'])})"]
     L += [f"- [{G.LLMS_NAME['en'].get(x, G.NAME['en'][x])}]({url('en', G.SLUG['en'][x])})" for x in G.KEYS + ("springbreak", "holidays", "dates")]

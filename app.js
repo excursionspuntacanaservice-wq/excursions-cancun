@@ -1230,6 +1230,17 @@
     if (el.matches('ol.day li, ol.iti li') && !pkT) return;
     el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
     el.addEventListener('click', goPk); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') goPk(); }); });
+  // De PC #406 (26-dic, Clarity PC: snorkel EN desde ChatGPT, 16 clics muertos en 2 de 7 sesiones): en la tarjeta de oferta
+  // (.offer) el precio, "Kids…" y las filas "incluye" parecian tocables y no hacian nada. Ahora abren el calendario de la
+  // misma tarjeta; si no se ve, la reserva (hoja en movil, formulario en PC). Las de recogida ya van a la tabla (tienen role).
+  $$('.offer .offer-p, .offer .offer-kids, .offer .offer-key span, .offer ul.offer-inc li').forEach(function (el) {
+    if (el.hasAttribute('role') || el.closest('a,button') || el.querySelector('a,button,input,select') || !bkT) return;
+    var go = function () { var off = el.closest('.offer'), db = off ? $('.qk .dp-btn', off) : null;
+      if (db && db.offsetParent !== null) { db.click(); ev('deadtap_offer_date'); return; }
+      if (modal && window.matchMedia('(max-width:979px)').matches) openM(); else { try { bkT.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) { bkT.scrollIntoView(); } }
+      ev('deadtap_offer'); };
+    el.style.cursor = 'pointer'; el.setAttribute('role', 'link'); el.setAttribute('tabindex', '0');
+    el.addEventListener('click', go); el.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); }); });
   // De PC #247 (7-dic, Clarity: 13 clics muertos en tablas de hotel que llegan de ChatGPT). En "Pickup time by hotel" la fila
   // de una salida no hacia nada al tocarla: ahora marca esa salida en el formulario y abre la reserva (hoja en movil, formulario en PC).
   // La fila de otro hotel de la misma ruta lleva a la pagina de ese hotel.

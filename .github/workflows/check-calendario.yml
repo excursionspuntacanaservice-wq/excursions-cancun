@@ -20,6 +20,7 @@ jobs:
           node-version: '20'
       - run: npm i --no-save playwright@1.48.2 && npx playwright install --with-deps chromium
       - run: node tools/check_calendario_15dic.js
+      - run: node tools/check_oferta_tap_26dic.js  # 26-dic: precio e 'incluye' de la tarjeta de oferta abren el calendario (antes clic muerto)
   portada:
     runs-on: ubuntu-latest
     timeout-minutes: 50

@@ -21,6 +21,8 @@ const CASOS = [ // página, modo, lo que escribe, lo que se manda, ¿hora?
   ['index.html', 'hotel', 'Casa Luna, Calle 10 Norte 123, Playa del Carmen', 'Casa Luna, Calle 10 Norte 123, Playa del Carmen' + SAL, false],
   ['es/index.html', 'hotel', 'Riu Cancun, Blvd. Kukulcan Km 8.5, Cancún', 'Riu Cancun' + SAL, true],
   ['es/index.html', 'hotel', 'Riu Cancun', 'Riu Cancun' + SAL, true],
+  // hora recibida del operador el 28-dic: 8:30 → 7:55 AM
+  ...['Riu Caribe', 'Casa Maya Cancún', 'Dos Playas', 'Sunset Marina'].map(h => ['index.html', 'hotel', h, h + SAL, true]),
   ['index.html', 'near', 'Calle-10-Norte-123,Playa-del-Carmen', 'REVISAR · Address: Calle 10 Norte 123, Playa del Carmen (no ubicada)' + SAL, false],
   ['es/index.html', 'near', 'Calle 10 Norte 123', 'REVISAR · Dirección: Calle 10 Norte 123 (no ubicada)' + SAL, false],
 ];
@@ -49,7 +51,7 @@ const CASOS = [ // página, modo, lo que escribe, lo que se manda, ¿hora?
         if (hora ? !/✓.*\d:\d\d AM/.test(t) : (modo === 'hotel' ? !DICE[pg].test(t) : !/(email and WhatsApp the day before|correo y WhatsApp el día antes)/.test(t))) bad.push(`${pg} "${txt}": en pantalla dice "${t}"`);
         await f.locator('button.pay').evaluate(e => e.click()); await p.waitForTimeout(500);
         if (!env) bad.push(`${pg} "${txt}": no se pudo pagar`);
-        else { if (env.get('hotel') !== espera) bad.push(`${pg} "${txt}": manda "${env.get('hotel')}"`); if (!!env.get('pickup_time') !== hora) bad.push(`${pg} "${txt}": hora "${env.get('pickup_time')}"`); }
+        else { if (env.get('hotel') !== espera) bad.push(`${pg} "${txt}": manda "${env.get('hotel')}"`); if (!!env.get('pickup_time') !== hora || (/^(Riu Caribe|Casa Maya|Dos Playas|Sunset Marina)/.test(txt) && env.get('pickup_time') !== '7:55 AM')) bad.push(`${pg} "${txt}": hora "${env.get('pickup_time')}"`); }
         ok++;
       } catch (e) { bad.push(`${pg} "${txt}": ${String(e).split('\n')[0]}`); }
       await c.close();

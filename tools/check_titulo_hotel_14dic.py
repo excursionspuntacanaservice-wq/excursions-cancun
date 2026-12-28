@@ -5,7 +5,7 @@ la hora la comprueba tools/hotel_pages.py --check contra data/pickups.json. FR/P
 import glob, re, sys
 bad = []
 def title(f): m = re.search(r"<title>([^<]*)", open(f, encoding="utf-8").read()); return m.group(1) if m else ""
-en = [f for f in glob.glob("isla-mujeres-catamaran-from-*.html") if "riu-caribe" not in f]
+en = [f for f in glob.glob("isla-mujeres-catamaran-from-*.html")]
 es = [f"es/catamaran-isla-mujeres-desde-{f[len('isla-mujeres-catamaran-from-'):]}" for f in en]  # solo hoteles (no países)
 for f in en:
     if not re.match(r".+?(?:(?: Excursions)?: Isla Mujeres(?: Catamaran)?, pickup| Excursions: Isla Mujeres) \d{1,2}:\d{2} [AP]M, \$99$", title(f)): bad.append(f)  # 21-dic: patrones cortos (≤ 65); 'Excursions' sin 'pickup' (check_excursions_titulo_21dic.py)

@@ -352,10 +352,6 @@ def build():
         pg = re.sub(r'<main id="main">.*?</main>', lambda _m: thx, pg, count=1, flags=re.S)
         write(d + t["thanks"], pg)
         sm += [url(lang, t["price"]), url(lang, t["how"])]
-    # hoteles que ya no están en la tabla de recogidas de producción: redirigir a la tabla por hotel
-    for lang, fn in (("en", "isla-mujeres-catamaran-from-riu-caribe.html"), ("es", "catamaran-isla-mujeres-desde-riu-caribe.html")):
-        dest = url(lang, B.H[lang]["pick_page"])
-        write(B.T[lang]["dir"] + fn, f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>Redirect</title><meta name="robots" content="noindex"><link rel="canonical" href="{dest}"><meta http-equiv="refresh" content="0; url={dest}"></head><body><a href="{dest}">{dest}</a></body></html>\n')
     # 404: como Punta Cana, muestra la portada (base / para que las rutas relativas sirvan en cualquier URL)
     p404 = P.tour_page(c, "en", "index.html", "index.html", B.T["en"]["title"], B.T["en"]["desc"], [c["agency"]])
     write("404.html", p404.replace("<head>", '<head><base href="/"><meta name="robots" content="noindex">', 1))

@@ -43,6 +43,7 @@ EXCLUDE = {
 
 DISPLAY = {  # nombre en la API del operador -> nombre visible
     # Cancún (Zona Hotelera y centro)
+    "Melia Casa Maya": "Casa Maya Cancún", "Dos Playas": "Dos Playas Cancún", "Sunset Marina": "Sunset Marina Resort Cancún",  # hora del operador desde el 28-dic
     "Riu Ventura": "Riu Ventura", "Aloft Cancun": "Aloft Cancún", "Aquamarina Beach": "Aquamarina Beach Cancún", "Ava Resort Cancun": "AVA Resort Cancún",
     "Bay View Grand Porto Fino": "Bay View Grand Portofino Cancún", "Beach Scape": "BeachScape Kin Ha Cancún", "Bel Air Collection Cancun": "Bel Air Collection Cancún",
     "Bellevue Beach Paradise": "Bellevue Beach Paradise Cancún", "Bsea Cancun Plaza": "BSEA Cancún Plaza", "Calypso": "Calypso Hotel Cancún",
@@ -217,7 +218,7 @@ def check():
                 bad.append(f"{d}{pre}{s}.html: noindex")
         # cualquier otra página de hotel con hora en el título debe tener una hora de la fuente
         for s, f in files.items():
-            if s in exp or "riu-caribe" in s:
+            if s in exp:
                 continue
             tt = H.unescape((re.search(r"<title>([^<]*)</title>", open(f, encoding="utf-8").read()) or [None, ""])[1])
             if tmatch(rxs, tt)[0]:

@@ -9,7 +9,7 @@ Q = {"": "Can I book the Isla Mujeres catamaran for tomorrow from", "es/": "¿Pu
      "pl/": "Czy mogę zarezerwować katamaran na Isla Mujeres na jutro z"}
 bad, n = [], 0
 for d, q in Q.items():
-    fs = [f for f in glob.glob(os.path.join(R, d + "*catamaran*-*.html")) if re.search(r"-(from|desde)-", os.path.basename(f)) and "riu-caribe" not in f and not re.search(r"-(colombia|espana|argentina|peru|mexico|chile|usa|canada|uk)\.html$", f)]
+    fs = [f for f in glob.glob(os.path.join(R, d + "*catamaran*-*.html")) if re.search(r"-(from|desde)-", os.path.basename(f)) and not re.search(r"-(colombia|espana|argentina|peru|mexico|chile|usa|canada|uk)\.html$", f)]
     if len(fs) < 40: bad.append(f"{d or 'en/'}: solo {len(fs)} páginas de hotel")
     for f in fs:
         t = open(f, encoding="utf-8").read(); n += 1

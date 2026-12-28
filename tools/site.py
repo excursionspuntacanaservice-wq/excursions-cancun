@@ -228,7 +228,7 @@ def build():
         lk_all = [(G.SLUG[lang][x], G.NAME[lang][x]) for x in G.EXTRA_KEYS] + [(G.SLUG[lang]["tomorrow"], G.NAME[lang]["tomorrow"]), (t["price"], t["price_h1"]), (h["day_page"], h["nav_day"]), (h["pick_page"], h["nav_pick"])] + \
                  [(G.SLUG[lang][x], G.NAME[lang][x]) for x in ("deps", "kids", "where", "ferry", "weather")] + \
                  [(t["how"], t["how_h1"]), (POL.SLUG[lang]["about"], POL.NAME[lang]["about"]), (POL.SLUG[lang]["cancel"], POL.NAME[lang]["cancel"])]
-        fmt = {"brand": B.BRAND, "legal": B.LEGAL, "email": B.EMAIL}
+        fmt = {"brand": B.BRAND, "legal": B.LEGAL, "email": B.EMAIL, "adult": B.ADULT}
 
         def A(key, fn, lang=lang, k=k, lk_all=lk_all, fmt=fmt, faq_x=(), final=None):
             kick, crumb, idx = AR.META[lang][key]

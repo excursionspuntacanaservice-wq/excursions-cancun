@@ -41,3 +41,4 @@ jobs:
       - run: python3 tools/check_itinerario_fr_24dic.py
       - run: python3 tools/check_fechas_lista_24dic.py
       - run: python3 tools/check_donde_faq_28dic.py  # 28-dic: dónde reservar con muelle incluido y zonas (ChatGPT)
+      - run: python3 tools/check_fuente_amp_29dic.py  # 29-dic: enlaces de ChatGPT con &amp;

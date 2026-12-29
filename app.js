@@ -52,7 +52,7 @@
   var SRC = (function () {
     var cur = '';
     try {
-      var u = new URLSearchParams(window.location.search), r = document.referrer, h = '';
+      var u = new URLSearchParams(window.location.search.replace(/&amp;/g, '&')), r = document.referrer, h = ''; // 29-dic: ChatGPT a veces copia el enlace con &amp;utm_source
       try { h = r ? new URL(r).hostname.replace(/^www\./, '') : ''; } catch (e) {}
       if (u.get('gclid') || u.get('gbraid') || u.get('wbraid') || u.get('gad_source')) cur = 'google-ads' + (u.get('gad_campaignid') ? ' ' + u.get('gad_campaignid') : '');
       else if (u.get('fbclid')) cur = 'meta';

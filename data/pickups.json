@@ -1498,7 +1498,9 @@
  {
   "zone": "Cancun",
   "name": "Secrets Mirabel Cancun Resort",
-  "times": {}
+  "times": {
+   "10:00": "08:30"
+  }
  },
  {
   "zone": "Cancun",

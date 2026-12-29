@@ -21,8 +21,11 @@ const CASOS = [ // página, modo, lo que escribe, lo que se manda, ¿hora?
   ['index.html', 'hotel', 'Casa Luna, Calle 10 Norte 123, Playa del Carmen', 'Casa Luna, Calle 10 Norte 123, Playa del Carmen' + SAL, false],
   ['es/index.html', 'hotel', 'Riu Cancun, Blvd. Kukulcan Km 8.5, Cancún', 'Riu Cancun' + SAL, true],
   ['es/index.html', 'hotel', 'Riu Cancun', 'Riu Cancun' + SAL, true],
+  // Secrets Mirabel: el operador solo dio la salida de 10:00 (8:30 AM); al elegirla sale la hora, también con la dirección pegada
+  ['index.html', 'hotel', 'Secrets-Mirabel-Cancun,Blvd.-Kukulcan-Km-19.5,Cancun,Room-12', 'Secrets Mirabel Cancun, Room 12 · Salida 10:00 AM · Las Perlas', '8:30 AM', 1],
+  ['es/index.html', 'hotel', 'Secrets Mirabel Cancun Resort', 'Secrets Mirabel Cancun Resort · Salida 11:30 AM · Punta Norte', false, 2],
   // hora recibida del operador el 28-dic: 8:30 → 7:55 AM
-  ...['Riu Caribe', 'Casa Maya Cancún', 'Dos Playas', 'Sunset Marina'].map(h => ['index.html', 'hotel', h, h + SAL, true]),
+  ...['Riu Caribe', 'Casa Maya Cancún', 'Dos Playas', 'Sunset Marina'].map(h => ['index.html', 'hotel', h, h + SAL, '7:55 AM']),
   ['index.html', 'near', 'Calle-10-Norte-123,Playa-del-Carmen', 'REVISAR · Address: Calle 10 Norte 123, Playa del Carmen (no ubicada)' + SAL, false],
   ['es/index.html', 'near', 'Calle 10 Norte 123', 'REVISAR · Dirección: Calle 10 Norte 123 (no ubicada)' + SAL, false],
 ];
@@ -30,7 +33,7 @@ const CASOS = [ // página, modo, lo que escribe, lo que se manda, ¿hora?
   const b = await chromium.launch(), jobs = CASOS.slice(); let ok = 0;
   await Promise.all([1, 2, 3, 4].map(async () => {
     let j; while ((j = jobs.shift())) {
-      const [pg, modo, txt, espera, hora] = j, c = await b.newContext({ viewport: { width: 390, height: 780 }, locale: 'en-US' }); let env = null;
+      const [pg, modo, txt, espera, hora, salida] = j, c = await b.newContext({ viewport: { width: 390, height: 780 }, locale: 'en-US' }); let env = null;
       await c.route('**/*', rt => {
         const u = new URL(rt.request().url()), h = { 'access-control-allow-origin': '*' };
         if (u.origin === H) { const f = path.join(R, u.pathname); return fs.existsSync(f) ? rt.fulfill({ path: f }) : rt.fulfill({ status: 404, body: '' }); }
@@ -44,6 +47,7 @@ const CASOS = [ // página, modo, lo que escribe, lo que se manda, ¿hora?
         await p.locator('[data-open="bk-modal"]').first().evaluate(e => e.click());
         const f = p.locator('#bk-modal form.bk'); await f.locator('.dp-qb').filter({ visible: true }).nth(1).click();
         const nx = f.locator('.bk-next'); if (await nx.isVisible()) await nx.click();
+        if (salida) await f.locator('.pk-shift input').nth(salida).evaluate(e => e.click());
         if (modo === 'near') await f.locator('.seg label:has(input[value=nohotel])').click();
         await f.locator('[name=email]').fill('prueba@example.com');
         const i = f.locator(`[name=${modo}]`); await i.fill(txt); await i.blur(); await p.waitForTimeout(1200);
@@ -51,7 +55,7 @@ const CASOS = [ // página, modo, lo que escribe, lo que se manda, ¿hora?
         if (hora ? !/✓.*\d:\d\d AM/.test(t) : (modo === 'hotel' ? !DICE[pg].test(t) : !/(email and WhatsApp the day before|correo y WhatsApp el día antes)/.test(t))) bad.push(`${pg} "${txt}": en pantalla dice "${t}"`);
         await f.locator('button.pay').evaluate(e => e.click()); await p.waitForTimeout(500);
         if (!env) bad.push(`${pg} "${txt}": no se pudo pagar`);
-        else { if (env.get('hotel') !== espera) bad.push(`${pg} "${txt}": manda "${env.get('hotel')}"`); if (!!env.get('pickup_time') !== hora || (/^(Riu Caribe|Casa Maya|Dos Playas|Sunset Marina)/.test(txt) && env.get('pickup_time') !== '7:55 AM')) bad.push(`${pg} "${txt}": hora "${env.get('pickup_time')}"`); }
+        else { if (env.get('hotel') !== espera) bad.push(`${pg} "${txt}": manda "${env.get('hotel')}"`); const pt = env.get('pickup_time'); if (hora === true ? !pt : pt !== (hora || '')) bad.push(`${pg} "${txt}": hora "${env.get('pickup_time')}"`); }
         ok++;
       } catch (e) { bad.push(`${pg} "${txt}": ${String(e).split('\n')[0]}`); }
       await c.close();

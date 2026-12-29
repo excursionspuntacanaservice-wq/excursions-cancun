@@ -280,12 +280,12 @@ def build():
         for z in ZONE_ORDER:
             if z not in groups:
                 continue
-            rows = ""
+            rows, tbc = "", "To be confirmed" if lang == "en" else "Por confirmar"  # 28-dic: salida sin hora del operador
             for n, tm in sorted(groups[z], key=lambda x: x[0].lower()):
                 lab = P.e(tops.get(n.lower(), n))
                 if n.lower() in tops:
                     lab = f'<a href="{h["hotel_pre"]}{B.slug(tops[n.lower()])}.html">{lab}</a>'
-                rows += f"<tr><th scope=\"row\">{lab}</th>" + "".join(f"<td class=\"tm\">{x or '—'}</td>" for x in tm) + "</tr>"
+                rows += f"<tr><th scope=\"row\">{lab}</th>" + "".join(f"<td class=\"tm\">{x or tbc}</td>" for x in tm) + "</tr>"
             heads = "".join(f"<th scope=\"col\">{dl.split(' · ')[0]}</th>" for dl in DEP_LABELS)
             body += f"<h2 id=\"z-{B.slug(z)}\">{zname(z, lang)}</h2><div class=\"tbl\"><table><thead><tr><th scope=\"col\">Hotel</th>{heads}</tr></thead><tbody>{rows}</tbody></table></div>"
         body += ZN.hub(lang, hs)  # 21-dic: Airbnb/condominio por zona

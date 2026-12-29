@@ -47,6 +47,7 @@ jobs:
       # 28-dic: hotel sin hora del operador o dirección a mano = se vende, se dice "por confirmar" y el hotel sale limpio
       - run: node tools/check_hora_por_confirmar_28dic.js
       - run: node tools/check_compartir_24dic.js  # 24-dic: link para tu gente tras pagar
+      - run: node tools/check_clics_wa_29dic.js  # 29-dic: cada clic a WhatsApp se registra en la hoja de Cancún
       # 24-dic (de PC #388): tocar la tabla sin enlaces de los artículos lleva a reservar (antes clic muerto)
       - run: node tools/check_tabla_articulo_24dic.js
       # 24-dic: el operador no sale el 25-dic ni el 1-ene (API del operador): cerrados en calendario, atajos, ?date= y "¿Vas mañana?"

@@ -360,7 +360,7 @@ def build():
     write("llms.txt", llms_txt(hs, top))
     # 28-dic: checkout v2 (Make 7630343): la página de pago ya no enseña "REVISAR" al cliente. Volver atrás: el hook de 7220314 (…qyh4p3c6), sigue activo.
     write("cfg.js", "/* Configuración Cancún. checkout vacío = reserva en línea aún no abierta (muestra aviso). whatsapp vacío = se ocultan botones de WhatsApp. */\n"
-          f"window.EIM_CFG={{checkout:'https://hook.us2.make.com/tkwi5fn4mf611b2g10lvc3px76x89u2u',lead:'https://hook.us2.make.com/iddf4mz2bibs6wwzd726jhqi6by6jsrf',walog:'',half:'https://hook.us2.make.com/rtqdidsel0iy1s7m22oftfb7hwu8fgmj',whatsapp:'{B.WHATSAPP}',email:'{B.EMAIL}'}};\n"
+          f"window.EIM_CFG={{checkout:'https://hook.us2.make.com/tkwi5fn4mf611b2g10lvc3px76x89u2u',lead:'https://hook.us2.make.com/iddf4mz2bibs6wwzd726jhqi6by6jsrf',walog:'https://hook.us2.make.com/honduetcds4u6ytqhkj1snkobu28f6wx',half:'https://hook.us2.make.com/rtqdidsel0iy1s7m22oftfb7hwu8fgmj',whatsapp:'{B.WHATSAPP}',email:'{B.EMAIL}'}};\n"
           + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "contador.js"), encoding="utf-8").read())
     return sm
 

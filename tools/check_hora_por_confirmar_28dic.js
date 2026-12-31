@@ -7,7 +7,7 @@ const src = fs.readFileSync(R + '/app.js', 'utf8'), arr = re => JSON.parse(src.m
 const NT = arr(/var HOTELS_NT = (\[\[.*?\]\]);/), PK = arr(/PK\.im = (\[\[.*?\]\]);/), LISTA = arr(/var HOTELS = (\[\[.*?\]\]);/);
 const n = s => ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ', nt = s => NT.some(r => n(s).includes(' ' + r[2] + ' '));
 // a) cada hotel sin hora está en la lista (los que no son hoteles se nombran aquí; Sensira ya sale con hora con su nombre)
-const NO = /directo|custom_|oficinas|meeting point|oxxo|super aki|^sensira|^margarita ville/i;
+const NO = /directo|custom_|oficinas|meeting point|oxxo|super aki|^sensira|^margarita ville|^residence inn marriot pdc/i; // 31-dic: ese está como "Residence Inn Marriott Playa del Carmen"; el de Cancún sí tiene hora
 for (const r of JSON.parse(fs.readFileSync(R + '/data/pickups.json', 'utf8'))) if (!Object.keys(r.times || {}).length && !NO.test(r.name) && !nt(r.name)) bad.push('sin hora y fuera de HOTELS_NT: ' + r.name);
 // b) ninguna clave le quita la hora a un hotel que sí la tiene
 for (const r of [...PK, ...LISTA]) if (nt(r[0])) bad.push('HOTELS_NT tapa un hotel con hora: ' + r[0]);

@@ -45,6 +45,7 @@ jobs:
       - run: node tools/check_hotel_resumido_31dic.js
       # 28-dic: la fecha y las personas de la tarjeta de arriba no se pierden al abrir la hoja desde la barra (antes se elegían dos veces)
       - run: (python3 -m http.server 8790 >/dev/null 2>&1 &) ; sleep 2; BASE=http://localhost:8790/ node tools/check_fecha_hoja_28dic.js
+      - run: node tools/check_barra_fecha_1ene.js  # 1-ene: la barra del móvil dice total y fecha y pasa a Continuar
       # 28-dic: hotel sin hora del operador o dirección a mano = se vende, se dice "por confirmar" y el hotel sale limpio
       - run: node tools/check_hora_por_confirmar_28dic.js
       - run: node tools/check_compartir_24dic.js  # 24-dic: link para tu gente tras pagar

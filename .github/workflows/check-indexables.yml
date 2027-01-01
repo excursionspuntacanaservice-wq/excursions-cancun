@@ -41,6 +41,7 @@ jobs:
       - run: python3 tools/check_itinerario_fr_24dic.py
       - run: python3 tools/check_fechas_lista_24dic.py
       - run: python3 tools/check_donde_faq_28dic.py  # 28-dic: dónde reservar con muelle incluido y zonas (ChatGPT)
+      - run: python3 tools/check_hoy_01ene.py  # 1-ene: página 'catamarán hoy', cierre real 2 h antes de cada salida
       - run: python3 tools/check_ano_nuevo_31dic.py  # 31-dic: Año Nuevo 2027, primera salida 2-ene con fecha exacta
       - run: python3 tools/check_fuente_amp_29dic.py  # 29-dic: enlaces de ChatGPT con &amp;
       - run: python3 tools/hora_pagina_hotel_31dic.py --check  # 31-dic: la reserva de cada página de hotel dice la misma hora que la página

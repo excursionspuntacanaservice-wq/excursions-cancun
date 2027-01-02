@@ -11,4 +11,7 @@ for f in (G.SLUG["en"]["today"], "es/" + G.SLUG["es"]["today"]):
         if x not in s: bad.append(f"{f} sin {x}")
     if f not in (R / "sitemap.xml").read_text(): bad.append(f + " fuera del sitemap")
     if f not in (R / "llms.txt").read_text(encoding="utf-8"): bad.append(f + " fuera de llms.txt")
+for l, g, t in (("", "isla-mujeres-catamaran-from-*.html", "Want to go today?"), ("es/", "catamaran-isla-mujeres-desde-*.html", "¿Quieres ir hoy?")):  # 2-ene: cada hotel dice la última salida de hoy
+    n = sum(t in f.read_text(encoding="utf-8") for f in (R / l).glob(g))
+    if n < 200: bad.append(f"{l or 'en/'}: solo {n} páginas de hotel con «hoy»")
 print("MAL: " + "; ".join(bad) if bad else "OK catamarán hoy EN/ES"); sys.exit(1 if bad else 0)

@@ -190,6 +190,11 @@ def tour_page(c, lang, fn, ofn, title, desc, ld, hotel=None):
         if first:
             tom_html = (f'<p class="v2-tom tmrw"><b>Going tomorrow?</b> Book here tonight, even late, and we pick you up at <b>{e(hn)}</b> at <b>{first[1]}</b> for the {first[0].split(" · ")[0]} departure. Your ticket arrives by email as soon as you pay.</p>' if lang == "en" else
                         f'<p class="v2-tom tmrw"><b>¿Vas mañana?</b> Reserva aquí esta noche, aunque sea tarde, y te recogemos en <b>{e(hn)}</b> a las <b>{first[1]}</b> para la salida de las {first[0].split(" · ")[0]}. El ticket te llega por correo apenas pagas.</p>')
+            # 2-ene: para hoy, la última salida con recogida en este hotel (solo EN y ES; i18n.py quita este bloque)
+            dl, tm = [(x, y) for x, y in zip(c["dep_labels"], hotel[2]) if y][-1]; dl = dl.split(" · ")[0]
+            wh = "https://wa.me/" + c["wa"] + "?text=" + quote(f"Hi! I want the Isla Mujeres catamaran today. My hotel is {hn}. Adults and kids (ages): " if lang == "en" else f"¡Hola! Quiero el catamarán a Isla Mujeres hoy. Mi hotel es {hn}. Adultos y niños (edades): ", safe="")
+            tom_html += "<!--hoy-->" + (f'<p class="v2-tom"><b>Want to go today?</b> The last boat is at {dl}, with pickup at {e(hn)} at <b>{tm}</b>. Bookings close 2 hours before each departure. <a href="{wh}" target="_blank" rel="noopener">Ask for a seat today on WhatsApp</a> or see <a href="isla-mujeres-catamaran-today.html">until what time you can book</a>.</p>' if lang == "en" else
+                         f'<p class="v2-tom"><b>¿Quieres ir hoy?</b> El último barco sale a las {dl}, con recogida en {e(hn)} a las <b>{tm}</b>. Las reservas cierran 2 horas antes de cada salida. <a href="{wh}" target="_blank" rel="noopener">Pregunta por WhatsApp si hay lugar hoy</a> o mira <a href="catamaran-isla-mujeres-hoy.html">hasta qué hora puedes reservar</a>.</p>').replace("a las 1:", "a la 1:").replace("a las <b>1:", "a la <b>1:") + "<!--/hoy-->"
     wa_q = (f'<p class="qk-n">{k["q_first"]} <a class="qk-wa" href="{wa_url}" target="_blank" rel="noopener">{k["ask_wa"]}</a></p>' if c["wa"] else "")
     inc_icons = [I_BUS, I_BOAT, I_DRINK, I_FOOD, I_WAVE, I_CLOCK]
     offer_inc = "".join(f"<li>{ic}<span>{a}<small>{b}</small></span></li>" for ic, (a, b) in zip([I_BOAT, I_WAVE, I_FOOD, I_BUS], k["offer_inc"]))

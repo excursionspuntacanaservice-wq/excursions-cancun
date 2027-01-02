@@ -341,7 +341,7 @@ def main():
         open(fes, "w", encoding="utf-8").write(ses)
         for l in LANGS:
             miss = set()
-            out = translate(src, tr[l], l, p, miss)
+            out = translate(re.sub(r"<!--hoy-->.*?<!--/hoy-->", "", src, flags=re.S), tr[l], l, p, miss)  # 2-ene: «hoy» solo en EN y ES
             out, n = FTR_RE.subn(lang_row(l, es_map, p), out, count=1)
             assert n == 1, p
             os.makedirs(os.path.join(ROOT, l), exist_ok=True)

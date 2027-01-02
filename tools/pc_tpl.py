@@ -114,19 +114,23 @@ REVIEWS = [
     ("S", "Susana C.", "Excelente servicio y buena comunicación..me gustó la experiencia",
      "Excellent service and good communication..I liked the experience"),
 ]
-REV_T = {"en": ("Reviews", "What our customers say", "Google review, translated from Spanish"),
-         "es": ("Opiniones", "Lo que dicen nuestros clientes", "Opinión de Google")}
+# 2-ene-2027 (regla Carlos 27-nov): Cancún aún no tiene reseñas propias; estas son de Google de clientes de Punta Cana
+# (misma empresa). Se dice siempre, nunca se presentan como del tour a Isla Mujeres. Prueba: check_resenas_origen_2ene.py
+REV_T = {"en": ("Reviews", "What our customers say", "Google review, Punta Cana, translated from Spanish",
+                "Google reviews from our customers in Punta Cana, Dominican Republic. Same company, new in Cancún."),
+         "es": ("Opiniones", "Lo que dicen nuestros clientes", "Opinión de Google, Punta Cana",
+                "Opiniones de Google de nuestros clientes en Punta Cana, República Dominicana. Misma empresa, nueva en Cancún.")}
 
 
 def reviews_html(lang):
-    kk, hh, src = REV_T[lang]
+    kk, hh, src, note = REV_T[lang]
     cards = "".join(
         f'<div class="rv"><span class="g-stars" aria-hidden="true">★★★★★</span><q>{e(es if lang == "es" else en)}</q>'
         f'<span class="rv-by"><span class="{"av av-" + str(i + 1) if i else "av"}" aria-hidden="true">{ini}</span><span><b>{e(name)}</b>'
         f'<span class="g-src">{G_SVG}{src}</span></span></span></div>'
         for i, (ini, name, es, en) in enumerate(REVIEWS))
     return (f'<section class="sec band revs-sec" id="reviews"><div class="wrap"><div class="rev-head"><div><p class="kick">{kk}</p>'
-            f'<h2>{hh}</h2></div></div><div class="rev-g">{cards}</div></div></section>')
+            f'<h2>{hh}</h2><p class="intro rev-src">{note}</p></div></div><div class="rev-g">{cards}</div></div></section>')
 
 
 LEAD = {
